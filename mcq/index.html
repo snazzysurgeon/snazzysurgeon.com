@@ -8,6 +8,11 @@
 <meta name="theme-color" content="#0B0F0B" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#F7F9F3" media="(prefers-color-scheme: light)">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="manifest" href="/mcq/manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SS MCQs">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -62,7 +67,7 @@ h1,h2,h3{font-family:var(--font-display);letter-spacing:-.02em;margin:0;line-hei
 .press:active{transform:scale(.97)}
 
 /* ---------- App bar ---------- */
-.appbar{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+.appbar{position:sticky;top:0;z-index:30;padding-top:env(safe-area-inset-top,0px);background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
 .appbar-in{max-width:var(--maxw);margin:0 auto;height:64px;display:flex;align-items:center;gap:12px;padding:0 20px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);min-width:0}
 .brand img{width:40px;height:auto}
@@ -178,6 +183,8 @@ main{max-width:var(--maxw);margin:0 auto;padding:28px 20px 72px}
 .qb-title small{color:var(--ink-3);font-size:.84rem;font-variant-numeric:tabular-nums}
 .timer{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 12px;border-radius:999px;background:var(--surface-2);font-weight:600;font-variant-numeric:tabular-nums;font-size:.95rem}
 .timer.warn{background:var(--bad-soft);color:var(--bad)}
+:fullscreen body,:-webkit-full-screen body{background-attachment:scroll}
+.fs-btn[hidden]{display:none}
 .qtime{height:4px;background:transparent}
 .qtime i{display:block;height:100%;background:var(--lime);transform-origin:left;transition:transform 200ms linear,background-color 200ms ease}
 .qtime.warn i{background:var(--bad)}
@@ -433,6 +440,8 @@ main{max-width:var(--maxw);margin:0 auto;padding:28px 20px 72px}
   <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></symbol>
   <symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></symbol>
   <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M17.5 19H8a5 5 0 1 1 1.6-9.74A6 6 0 0 1 21 12.5 3.5 3.5 0 0 1 17.5 19z"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></symbol>
+  <symbol id="i-shrink" viewBox="0 0 24 24"><path d="M8 3v3a2 2 0 0 1-2 2H3M16 3v3a2 2 0 0 0 2 2h3M8 21v-3a2 2 0 0 0-2-2H3M16 21v-3a2 2 0 0 1 2-2h3"/></symbol>
   <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
   <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
 </svg>
@@ -452,6 +461,38 @@ const ic = (id, cls = "icon") => `<svg class="${cls}" aria-hidden="true"><use hr
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const LET = ["A", "B", "C", "D", "E", "F", "G", "H"];
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- Full screen ----------
+   Quizzes open full screen (hides the browser bars and, on Android, the status bar).
+   iPhone Safari has no full-screen API for pages; there, "Add to Home Screen" opens the
+   MCQ Bank as an app without browser bars (see manifest.webmanifest). */
+const FS = {
+  byApp: false,
+  el() { return document.fullscreenElement || document.webkitFullscreenElement || null; },
+  supported() { const d = document.documentElement; return !!(d.requestFullscreen || d.webkitRequestFullscreen); },
+  standalone() { return matchMedia("(display-mode: fullscreen), (display-mode: standalone)").matches || navigator.standalone === true; },
+  enter() {
+    if (this.el() || this.standalone() || !this.supported()) return;
+    const d = document.documentElement;
+    try {
+      const r = d.requestFullscreen ? d.requestFullscreen({ navigationUI: "hide" }) : d.webkitRequestFullscreen();
+      this.byApp = true;
+      if (r && r.catch) r.catch(() => { this.byApp = false; });
+    } catch (e) { this.byApp = false; }
+  },
+  exit() {
+    if (!this.el()) { this.byApp = false; return; }
+    try { (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch (e) {}
+    this.byApp = false;
+  },
+  toggle() { if (this.el()) this.exit(); else this.enter(); }
+};
+["fullscreenchange", "webkitfullscreenchange"].forEach(ev => document.addEventListener(ev, () => {
+  const b = $("#qFs"); if (!b) return;
+  const on = !!FS.el();
+  b.innerHTML = ic(on ? "shrink" : "expand");
+  b.setAttribute("aria-label", on ? "Exit full screen" : "Full screen");
+}));
 
 /* ---------- Haptics ----------
    Android/Chrome: navigator.vibrate patterns.
@@ -1232,16 +1273,19 @@ function resetDialog() {
 function startPractice({ order, pos = 0, label }) {
   if (!order.length) { toast("No questions to show here."); return; }
   S.session = { mode: "practice", order, pos, label };
+  FS.enter();
   go("#/quiz/" + encodeURIComponent(S.bank.id));
 }
 function startTimed(order, perQ) {
   if (!order.length) { toast("No questions to show here."); return; }
   S.session = { mode: "timed", order, pos: 0, label: "Timed test", answers: {}, used: {}, perQ, total: order.length * perQ, startedAt: Date.now(), qStart: Date.now(), maxPos: 0 };
+  FS.enter();
   go("#/quiz/" + encodeURIComponent(S.bank.id));
 }
 function startReview(order, label, answers) {
   if (!order.length) { toast("No questions to show here."); return; }
   S.session = { mode: "review", order, pos: 0, label, answers };
+  FS.enter();
   go("#/quiz/" + encodeURIComponent(S.bank.id));
 }
 
@@ -1255,6 +1299,7 @@ async function renderQuiz(id) {
     <button class="icon-btn press" id="qExit" aria-label="Leave">${ic("close")}</button>
     <div class="qb-title"><b>${esc(ss.label)}</b><small id="qPos"></small></div>
     ${ss.mode === "timed" ? `<span class="timer" id="timer" role="timer" aria-live="off">${ic("timer")}<span></span></span>` : ""}
+    <button class="icon-btn press fs-btn" id="qFs" aria-label="${FS.el() ? "Exit full screen" : "Full screen"}" ${FS.supported() && !FS.standalone() ? "" : "hidden"}>${ic(FS.el() ? "shrink" : "expand")}</button>
     <button class="icon-btn press only-m" id="qGridBtn" aria-label="All questions">${ic("grid")}</button>
     <button class="icon-btn press" id="qMark" aria-label="Bookmark this question" aria-pressed="false">${ic("mark")}</button>
   </div><div class="qprog"><i id="qBar"></i></div>${ss.mode === "timed" ? `<div class="qtime" id="qTime"><i id="qTimeBar"></i></div>` : ""}`;
@@ -1270,6 +1315,7 @@ async function renderQuiz(id) {
   $("#qNext").onclick = () => move(1);
   $("#qMark").onclick = toggleMark;
   $("#qGridBtn").onclick = openNavSheet;
+  $("#qFs").onclick = () => FS.toggle();
   if (ss.mode === "timed") { $("#qPrev").style.display = "none"; $(".kbd-hint") && ($(".kbd-hint").innerHTML = "<kbd>A</kbd>–<kbd>D</kbd> answer &nbsp; <kbd>→</kbd> skip"); stopTimer(); if (!ss.qStart) ss.qStart = Date.now(); tick(); S.timerId = setInterval(tick, 200); }
   drawQuestion();
 }
@@ -1556,6 +1602,7 @@ document.addEventListener("keydown", e => {
 async function render() {
   const r = route();
   if (r.name !== "quiz") stopTimer();
+  if (r.name !== "quiz" && r.name !== "results" && FS.byApp) FS.exit();
   if (r.name === "bank" && r.id) return renderBank(r.id);
   if (r.name === "quiz" && r.id) return renderQuiz(r.id);
   if (r.name === "results" && r.id) return renderResults(r.id);
