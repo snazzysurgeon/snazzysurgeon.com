@@ -1308,6 +1308,55 @@
     @media (max-width: 400px) {
       .platforms-grid { grid-template-columns: 1fr; }
     }
+  
+    /* ═══════════════════════════════════════════════════
+       MCQ BANK (nav pill + section)
+    ═══════════════════════════════════════════════════ */
+    .nav-links a.nav-mcq {
+      display: inline-flex; align-items: center; gap: 7px;
+      color: var(--brand-darker);
+      background: var(--brand-light);
+      border-radius: var(--r-full);
+      padding: 6px 14px; margin: 4px 8px;
+    }
+    [data-theme="dark"] .nav-links a.nav-mcq { color: var(--brand); }
+    .nav-links a.nav-mcq::after { display: none; }
+    .nav-links a.nav-mcq:hover { background: var(--brand); color: #fff; }
+
+    .hero-cta .hero-more { flex-basis: 100%; display: inline-flex; align-items: center; gap: 8px; font-size: .9rem; font-weight: 600; color: var(--text-muted); padding: 4px 2px; transition: color var(--duration); }
+    .hero-cta .hero-more:hover { color: var(--brand-dark); }
+    @media (max-width: 1024px) { .hero-cta .hero-more { justify-content: center; } }
+    #mcq { padding: 96px 0; background: var(--bg-alt); }
+    .mcq-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px; align-items: center; }
+    .mcq-feats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 28px 0 32px; }
+    .mcq-feat { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--r-md); }
+    .mcq-feat i { color: var(--brand-dark); font-size: 1.05rem; margin-top: 3px; width: 20px; text-align: center; }
+    .mcq-feat strong { display: block; font-size: .92rem; }
+    .mcq-feat span { font-size: .84rem; color: var(--text-muted); line-height: 1.5; }
+    .mcq-cta { display: flex; gap: 12px; flex-wrap: wrap; }
+    .mcq-demo { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--r-xl); padding: 26px; box-shadow: var(--shadow-lg); }
+    .mcq-demo-top { display: flex; justify-content: space-between; align-items: center; font-size: .8rem; color: var(--text-faint); font-weight: 600; margin-bottom: 12px; }
+    .mcq-demo-top b { font-family: 'Space Grotesk', system-ui, sans-serif; color: var(--brand-dark); font-size: .9rem; }
+    .mcq-demo-q { font-weight: 500; font-size: 1.02rem; line-height: 1.5; margin-bottom: 16px; }
+    .mcq-opt { display: flex; align-items: center; gap: 12px; padding: 11px 14px; border: 1.5px solid var(--border); border-radius: var(--r-md); margin-top: 8px; font-size: .92rem; }
+    .mcq-opt span { width: 28px; height: 28px; border-radius: 9px; display: grid; place-items: center; background: var(--bg-subtle); font-weight: 700; font-size: .8rem; flex: none; }
+    .mcq-opt.ok { border-color: var(--brand); background: var(--brand-light); }
+    .mcq-opt.ok span { background: var(--brand); color: #fff; }
+    .mcq-opt.ok i { margin-left: auto; color: var(--brand-dark); }
+    .mcq-demo-foot { display: flex; align-items: center; gap: 10px; margin-top: 16px; font-size: .82rem; color: var(--text-muted); }
+    .mcq-demo-bar { flex: 1; height: 6px; border-radius: 99px; background: var(--bg-subtle); overflow: hidden; }
+    .mcq-demo-bar i { display: block; height: 100%; width: 62%; background: var(--brand); border-radius: 99px; }
+    @media (max-width: 900px) {
+      .hero-cta .hero-more { flex-basis: 100%; display: inline-flex; align-items: center; gap: 8px; font-size: .9rem; font-weight: 600; color: var(--text-muted); padding: 4px 2px; transition: color var(--duration); }
+    .hero-cta .hero-more:hover { color: var(--brand-dark); }
+    @media (max-width: 1024px) { .hero-cta .hero-more { justify-content: center; } }
+    #mcq { padding: 72px 0; }
+      .mcq-grid { grid-template-columns: 1fr; gap: 36px; }
+    }
+    @media (max-width: 520px) {
+      .mcq-feats { grid-template-columns: 1fr; }
+      .mcq-cta .btn { width: 100%; }
+    }
   </style>
 </head>
 <body>
@@ -1334,6 +1383,7 @@
     <a href="#about">About</a>
     <a href="#platforms">Platforms</a>
     <a href="#content">Content</a>
+    <a href="/mcq/" class="nav-mcq"><i class="fas fa-list-check"></i> MCQs</a>
     <a href="#why">Why Us</a>
     <a href="#cta">Follow Us</a>
   </nav>
@@ -1370,7 +1420,10 @@
           <a href="https://open.spotify.com/show/3dDzaR3h1OLL0jsz7pV1KM?si=df6635f30d864447" target="_blank" rel="noopener" class="btn btn-brand">
             <i class="fab fa-spotify"></i> Listen to Podcasts
           </a>
-          <a href="#content" class="btn btn-ghost">
+          <a href="/mcq/" class="btn btn-ghost">
+            <i class="fas fa-list-check"></i> Practice MCQs
+          </a>
+          <a href="#content" class="hero-more">
             Explore Content <i class="fas fa-arrow-right" style="font-size:.8em;"></i>
           </a>
         </div>
@@ -1779,6 +1832,39 @@
 </section>
 
 <!-- ═══════════════════════════════════════════════════
+     MCQ BANK
+═══════════════════════════════════════════════════ -->
+<section id="mcq">
+  <div class="container">
+    <div class="mcq-grid">
+      <div class="sr sr-left">
+        <span class="section-eyebrow">MCQ Bank</span>
+        <h2 class="section-title">Test Yourself With <span class="accent">High-Yield MCQs</span></h2>
+        <p class="section-lead">Plastic surgery question decks with image-based items and textbook-referenced explanations. Practise, take timed tests, and review your misses.</p>
+        <div class="mcq-feats">
+          <div class="mcq-feat"><i class="fas fa-book-medical"></i><div><strong>Referenced answers</strong><span>Every explanation cites the textbook it comes from.</span></div></div>
+          <div class="mcq-feat"><i class="fas fa-image"></i><div><strong>Image-based items</strong><span>Clinical photos and figures, with zoom.</span></div></div>
+          <div class="mcq-feat"><i class="fas fa-stopwatch"></i><div><strong>Practice or timed</strong><span>Learn as you go, or sit a timed test.</span></div></div>
+          <div class="mcq-feat"><i class="fab fa-google"></i><div><strong>Resume anywhere</strong><span>Sign in with Google to sync progress across devices.</span></div></div>
+        </div>
+        <div class="mcq-cta">
+          <a href="/mcq/" class="btn btn-brand"><i class="fas fa-list-check"></i> Open MCQ Bank</a>
+        </div>
+      </div>
+      <a href="/mcq/" class="mcq-demo sr sr-right" aria-label="Open the MCQ Bank">
+        <div class="mcq-demo-top"><b>Q12</b><span>Practice</span></div>
+        <div class="mcq-demo-q">Which flap is based on the descending branch of the lateral circumflex femoral artery?</div>
+        <div class="mcq-opt"><span>A</span>Gracilis flap</div>
+        <div class="mcq-opt ok"><span>B</span>Anterolateral thigh flap<i class="fas fa-check"></i></div>
+        <div class="mcq-opt"><span>C</span>Tensor fascia lata flap</div>
+        <div class="mcq-opt"><span>D</span>Deep inferior epigastric perforator flap</div>
+        <div class="mcq-demo-foot"><span>62% complete</span><div class="mcq-demo-bar"><i></i></div></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
      WHY
 ═══════════════════════════════════════════════════ -->
 <section id="why">
@@ -1949,6 +2035,7 @@
           <li><a href="#content">Concept Bites</a></li>
           <li><a href="#content">Revision Shorts</a></li>
           <li><a href="#content">PDFs & Notes</a></li>
+          <li><a href="/mcq/">MCQ Bank</a></li>
           <li><a href="#newsletter">Newsletter</a></li>
         </ul>
       </div>

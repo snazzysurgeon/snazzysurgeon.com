@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MCQ Bank | SnazzySurgeon</title>
+<meta name="description" content="High-yield plastic surgery MCQs by SnazzySurgeon. Practice, timed tests and review with textbook-referenced explanations. Sign in with Google to sync progress across devices.">
+<meta name="theme-color" content="#0B0F0B" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F7F9F3" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<script>
+  // Apply the saved theme before first paint to avoid a flash.
+  (function(){try{var t=localStorage.getItem('ss-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='dark';}})();
+</script>
+<style>
+:root{
+  --font-display:"Space Grotesk",system-ui,sans-serif;
+  --font-body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease-out:cubic-bezier(0.23,1,0.32,1);
+  --ease-in-out:cubic-bezier(0.77,0,0.175,1);
+  --ease-drawer:cubic-bezier(0.32,0.72,0,1);
+  --r-sm:10px; --r-md:16px; --r-lg:26px; --r-pill:999px;
+  --maxw:1180px;
+  --safe-b:env(safe-area-inset-bottom,0px);
+}
+[data-theme="light"]{
+  --bg:#F7F9F3; --surface:#FFFFFF; --surface-2:#EFF3E8; --surface-3:#E4EBD9;
+  --line:#DCE4D0; --ink:#131A10; --ink-2:#465240; --ink-3:#6E7A67;
+  --lime:#98C242; --lime-strong:#7BA832; --lime-ink:#4A7414; --on-lime:#10180A; --lime-soft:#EAF5DA;
+  --bad:#C8372F; --bad-line:#E7908A; --bad-soft:#FCECEA;
+  --amber:#B7791F;
+  --grid:rgba(19,26,16,.045);
+  --shadow:0 1px 2px rgba(19,26,16,.05),0 8px 24px -12px rgba(19,26,16,.12);
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  --bg:#0B0F0B; --surface:#121812; --surface-2:#192019; --surface-3:#222B21;
+  --line:#253024; --ink:#E9F1E2; --ink-2:#ABB8A3; --ink-3:#7C8975;
+  --lime:#A8D44E; --lime-strong:#B5E06C; --lime-ink:#B5E06C; --on-lime:#0E1508; --lime-soft:#1B2913;
+  --bad:#F0726B; --bad-line:#8A3B36; --bad-soft:#2A1615;
+  --amber:#E7B252;
+  --grid:rgba(233,241,226,.035);
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px -14px rgba(0,0,0,.6);
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--font-body);min-height:100dvh;-webkit-font-smoothing:antialiased;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:56px 56px;background-attachment:fixed;
+  transition:background-color 200ms ease,color 200ms ease}
+img{max-width:100%;display:block}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+a{color:var(--lime-ink)}
+:focus-visible{outline:2px solid var(--lime);outline-offset:3px;border-radius:8px}
+h1,h2,h3{font-family:var(--font-display);letter-spacing:-.02em;margin:0;line-height:1.15}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.icon{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.press{transition:transform 160ms var(--ease-out),background-color 160ms ease,border-color 160ms ease,color 160ms ease,opacity 160ms ease}
+.press:active{transform:scale(.97)}
+
+/* ---------- App bar ---------- */
+.appbar{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+.appbar-in{max-width:var(--maxw);margin:0 auto;height:64px;display:flex;align-items:center;gap:12px;padding:0 20px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);min-width:0}
+.brand img{width:40px;height:auto}
+.brand-name{font-family:var(--font-display);font-weight:700;color:var(--lime-ink);font-size:1.12rem;letter-spacing:-.01em;white-space:nowrap}
+.brand-sub{color:var(--ink-3);font-weight:500;font-size:.95rem;white-space:nowrap;padding-left:10px;border-left:1px solid var(--line)}
+.spacer{flex:1}
+.theme-btn{display:flex;align-items:center;gap:8px;height:40px;padding:0 12px 0 6px;border-radius:var(--r-pill);border:1px solid var(--line);background:var(--surface);font-size:.85rem;font-weight:600;color:var(--ink-2)}
+.theme-track{width:34px;height:20px;border-radius:999px;background:var(--surface-3);position:relative}
+.theme-track::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:var(--lime);transition:transform 220ms var(--ease-out)}
+[data-theme="dark"] .theme-track::after{transform:translateX(14px)}
+.back-site{font-size:.9rem;font-weight:600;color:var(--ink-2);text-decoration:none;padding:8px 10px;border-radius:10px}
+@media (hover:hover) and (pointer:fine){.back-site:hover{color:var(--ink);background:var(--surface-2)}}
+
+main{max-width:var(--maxw);margin:0 auto;padding:28px 20px 72px}
+
+/* ---------- Buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:var(--r-pill);font-weight:600;font-size:.97rem;white-space:nowrap}
+.btn-lime{background:var(--lime);color:var(--on-lime);box-shadow:0 8px 22px -10px color-mix(in srgb,var(--lime) 80%,transparent)}
+@media (hover:hover) and (pointer:fine){.btn-lime:hover{background:var(--lime-strong)}}
+.btn-ghost{border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+@media (hover:hover) and (pointer:fine){.btn-ghost:hover{border-color:var(--ink-3)}}
+.btn-text{min-height:40px;padding:0 10px;border-radius:10px;color:var(--ink-2);font-weight:600;font-size:.92rem}
+@media (hover:hover) and (pointer:fine){.btn-text:hover{background:var(--surface-2);color:var(--ink)}}
+.btn-danger{color:var(--bad)}
+.icon-btn{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:var(--ink-2)}
+@media (hover:hover) and (pointer:fine){.icon-btn:hover{background:var(--surface-2);color:var(--ink)}}
+.icon-btn[aria-pressed="true"]{color:var(--lime-ink)}
+.icon-btn[aria-pressed="true"] .icon{fill:currentColor}
+
+/* ---------- Library ---------- */
+.lib-head{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;margin:12px 0 28px}
+.lib-head h1{font-size:clamp(2.1rem,5vw,3.4rem);font-weight:700}
+.lib-head h1 span{display:block;color:var(--lime-ink)}
+.lib-head p{margin:12px 0 0;color:var(--ink-2);max-width:56ch;font-size:1.05rem}
+.bank-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.bank-tile{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;text-align:left;padding:18px 18px 18px 18px;border-radius:var(--r-lg);background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);width:100%}
+@media (hover:hover) and (pointer:fine){.bank-tile:hover{border-color:color-mix(in srgb,var(--lime) 55%,var(--line))}}
+.bank-tile h2{font-size:1.08rem;font-weight:600;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bank-meta{margin-top:4px;font-size:.88rem;color:var(--ink-3)}
+.bank-meta b{color:var(--ink-2);font-weight:600}
+.chev{color:var(--ink-3)}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--surface-2);color:var(--ink-2);margin-top:8px}
+
+.drop{margin-top:18px;border:1.5px dashed color-mix(in srgb,var(--lime) 45%,var(--line));border-radius:var(--r-lg);padding:28px 22px;display:flex;align-items:center;gap:18px;background:color-mix(in srgb,var(--lime-soft) 45%,transparent);transition:background-color 160ms ease,border-color 160ms ease}
+.drop.is-over{background:var(--lime-soft);border-color:var(--lime)}
+.drop-ic{width:52px;height:52px;border-radius:16px;background:var(--lime);color:var(--on-lime);display:grid;place-items:center;flex:none}
+.drop h3{font-size:1.05rem;font-weight:600}
+.drop p{margin:2px 0 0;color:var(--ink-2);font-size:.92rem}
+.drop .btn{margin-left:auto}
+.empty{padding:56px 24px;text-align:center}
+.empty .drop{flex-direction:column;text-align:center;padding:44px 24px;max-width:560px;margin:0 auto}
+.empty .drop .btn{margin:6px 0 0}
+.lib-foot{margin-top:28px;color:var(--ink-3);font-size:.86rem;max-width:70ch}
+
+/* ---------- Progress ring ---------- */
+.ring{position:relative;display:grid;place-items:center;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring .trk{stroke:var(--surface-3)}
+.ring .bar{stroke:var(--lime);transition:stroke-dashoffset 900ms var(--ease-out)}
+.ring span{position:absolute;font-family:var(--font-display);font-weight:600;letter-spacing:-.02em}
+
+/* ---------- Bank page ---------- */
+.crumb{display:flex;align-items:center;gap:6px;margin:-6px 0 18px}
+.bank-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);grid-template-areas:"head prog" "acts prog";gap:0 40px;align-items:start}
+.bh-head{grid-area:head}.bh-acts{grid-area:acts}.prog-card{grid-area:prog}
+.q-tile{width:88px;height:88px;border-radius:28px;background:var(--lime);color:var(--on-lime);display:grid;place-items:center;font-family:var(--font-display);font-weight:700;font-size:2.6rem;box-shadow:0 14px 34px -16px color-mix(in srgb,var(--lime) 90%,transparent)}
+.bank-title{font-size:clamp(1.8rem,4vw,2.7rem);font-weight:700;margin-top:22px}
+.bank-sub{color:var(--ink-2);margin-top:10px;font-size:1.02rem}
+.prog-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:24px;box-shadow:var(--shadow)}
+.prog-top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.prog-label{font-size:.85rem;font-weight:600;color:var(--ink-3)}
+.prog-big{font-family:var(--font-display);font-size:2.1rem;font-weight:700;letter-spacing:-.03em;margin-top:2px}
+.prog-small{color:var(--ink-3);font-size:.93rem}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:22px;border-top:1px solid var(--line);padding-top:18px}
+.stat{padding:0 14px}
+.stat:first-child{padding-left:0}
+.stat+.stat{border-left:1px solid var(--line)}
+.stat-l{font-size:.82rem;font-weight:600;color:var(--ink-3)}
+.stat-v{font-family:var(--font-display);font-size:1.9rem;font-weight:600;letter-spacing:-.03em;line-height:1.1;margin-top:4px}
+.stat-v.good{color:var(--lime-ink)} .stat-v.bad{color:var(--bad)}
+.actions{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:30px;max-width:620px}
+.act{display:flex;flex-direction:column;align-items:center;gap:10px;font-weight:600;font-size:.92rem;color:var(--ink)}
+.act-c{width:min(78px,16vw);aspect-ratio:1;border-radius:50%;background:var(--surface-2);border:1px solid var(--line);display:grid;place-items:center;color:var(--ink);transition:transform 160ms var(--ease-out),background-color 160ms ease,border-color 160ms ease}
+.act-c .icon{width:26px;height:26px}
+.act:active .act-c{transform:scale(.95)}
+.act.primary .act-c{background:var(--lime);border-color:var(--lime);color:var(--on-lime)}
+.act.primary .act-c .icon{fill:currentColor;stroke:none}
+@media (hover:hover) and (pointer:fine){.act:hover .act-c{border-color:var(--lime)}}
+.resume-note{margin-top:14px;color:var(--ink-3);font-size:.9rem}
+.sec{margin-top:40px}
+.sec h2{font-size:1.2rem;font-weight:600}
+.sec-sub{color:var(--ink-3);font-size:.92rem;margin-top:2px}
+.focus-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:14px}
+.focus{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:var(--r-md);background:var(--surface);border:1px solid var(--line);text-align:left;min-height:64px}
+.focus[disabled]{opacity:.5;cursor:default}
+.focus .dot{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;flex:none}
+.focus .dot.bad{background:var(--bad-soft);color:var(--bad)}
+.focus .dot.mark{background:var(--lime-soft);color:var(--lime-ink)}
+.focus .dot.new{background:var(--surface-2);color:var(--ink-2)}
+.focus b{display:block;font-weight:600}
+.focus small{color:var(--ink-3);font-size:.86rem}
+@media (hover:hover) and (pointer:fine){.focus:not([disabled]):hover{border-color:var(--ink-3)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 14px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:.9rem;font-weight:500;color:var(--ink-2)}
+.chip em{font-style:normal;color:var(--ink-3);font-size:.82rem}
+@media (hover:hover) and (pointer:fine){.chip:hover{border-color:var(--lime);color:var(--ink)}}
+.manage{display:flex;gap:6px;flex-wrap:wrap;margin-top:36px;padding-top:18px;border-top:1px solid var(--line)}
+
+/* ---------- Quiz ---------- */
+.quiz-bar .appbar-in{gap:6px}
+.qb-title{min-width:0;flex:1;display:flex;flex-direction:column;line-height:1.2;padding-left:4px}
+.qb-title b{font-family:var(--font-display);font-weight:600;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qb-title small{color:var(--ink-3);font-size:.84rem;font-variant-numeric:tabular-nums}
+.timer{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 12px;border-radius:999px;background:var(--surface-2);font-weight:600;font-variant-numeric:tabular-nums;font-size:.95rem}
+.timer.warn{background:var(--bad-soft);color:var(--bad)}
+.qprog{height:3px;background:var(--surface-3)}
+.qprog i{display:block;height:100%;background:var(--lime);transform-origin:left;transition:transform 240ms var(--ease-out)}
+.quiz{max-width:var(--maxw);margin:0 auto;padding:24px 20px 140px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
+.qcard{min-width:0}
+.q-meta{display:flex;align-items:center;gap:10px;color:var(--ink-3);font-size:.9rem;font-weight:500}
+.q-num{font-family:var(--font-display);font-weight:700;color:var(--lime-ink);font-size:.95rem}
+.q-stem{font-size:clamp(1.12rem,2.1vw,1.32rem);line-height:1.5;font-weight:500;margin:10px 0 0;max-width:68ch;color:var(--ink)}
+.q-fig{margin:20px 0 0;position:relative;border-radius:var(--r-md);overflow:hidden;background:#fff;border:1px solid var(--line);max-width:720px}
+.q-fig img{margin:0 auto;max-height:min(58vh,560px);width:auto;object-fit:contain;cursor:zoom-in}
+.zoom-btn{position:absolute;right:10px;bottom:10px;height:36px;padding:0 12px;border-radius:999px;background:rgba(14,21,8,.78);color:#fff;font-size:.82rem;font-weight:600;display:flex;align-items:center;gap:6px}
+.zoom-btn .icon{width:16px;height:16px}
+.img-missing{padding:26px;text-align:center;color:#6E7A67;font-size:.9rem}
+.opts{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:10px;max-width:720px}
+.opt{width:100%;display:grid;grid-template-columns:36px 1fr 24px;align-items:center;gap:14px;text-align:left;padding:14px 16px;min-height:60px;border-radius:var(--r-md);background:var(--surface);border:1.5px solid var(--line);font-size:1.02rem;line-height:1.4;transition:transform 160ms var(--ease-out),background-color 200ms ease,border-color 200ms ease,opacity 200ms ease}
+.opt:active:not([aria-disabled="true"]){transform:scale(.985)}
+@media (hover:hover) and (pointer:fine){.opt:not([aria-disabled="true"]):hover{border-color:color-mix(in srgb,var(--lime) 70%,var(--line))}}
+.opt .L{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:var(--surface-2);font-family:var(--font-display);font-weight:600;font-size:.95rem;color:var(--ink-2);transition:background-color 200ms ease,color 200ms ease}
+.opt .mk{width:24px;height:24px;display:grid;place-items:center}
+.opt.sel{border-color:var(--lime);background:var(--lime-soft)}
+.opt.sel .L{background:var(--lime);color:var(--on-lime)}
+.opt.ok{border-color:var(--lime);background:var(--lime-soft)}
+.opt.ok .L{background:var(--lime);color:var(--on-lime)}
+.opt.ok .mk{color:var(--lime-ink)}
+.opt.no{border-color:var(--bad-line);background:var(--bad-soft)}
+.opt.no .L{background:var(--bad);color:#fff}
+.opt.no .mk{color:var(--bad)}
+.opt.dim{opacity:.55}
+.opt[aria-disabled="true"]{cursor:default}
+.verdict{display:flex;align-items:center;gap:12px;margin:20px 0 0;max-width:720px;padding:14px 16px;border-radius:var(--r-md);font-weight:600;animation:rise 260ms var(--ease-out)}
+.verdict.ok{background:var(--lime-soft);color:var(--lime-ink)}
+.verdict.no{background:var(--bad-soft);color:var(--bad)}
+.verdict.skip{background:var(--surface-2);color:var(--ink-2)}
+.verdict .spacer{flex:1}
+.verdict .btn-text{color:inherit;min-height:36px}
+
+.expl{margin-top:16px;max-width:720px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:6px 24px 22px;animation:rise 300ms var(--ease-out)}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+.expl h2{font-size:1.25rem;font-weight:700;margin:20px 0 4px}
+.expl h3{font-family:var(--font-display);font-size:1.02rem;font-weight:600;margin:22px 0 8px;color:var(--lime-ink)}
+.expl ul{margin:6px 0;padding-left:20px}
+.expl ul ul{margin:4px 0 4px;padding-left:18px}
+.expl li{margin:6px 0;line-height:1.6;color:var(--ink)}
+.expl li::marker{color:var(--lime)}
+.expl ul ul li::marker{color:var(--ink-3)}
+.expl p{margin:8px 0;line-height:1.6}
+.ans-line{margin:12px 0 4px;padding:12px 14px;border-radius:var(--r-sm);background:var(--lime-soft);color:var(--ink);font-weight:500;border-left:3px solid var(--lime)}
+.ans-line b{color:var(--lime-ink)}
+.ref{display:inline-flex;align-items:center;justify-content:center;min-width:1.45em;height:1.45em;padding:0 4px;margin-left:2px;border-radius:6px;background:var(--surface-2);color:var(--ink-2);font-size:.72em;font-weight:600;vertical-align:.25em;text-decoration:none;line-height:1}
+@media (hover:hover) and (pointer:fine){.ref:hover{background:var(--lime);color:var(--on-lime)}}
+.tbl{overflow-x:auto;margin:10px 0;border:1px solid var(--line);border-radius:var(--r-sm)}
+.tbl table{border-collapse:collapse;width:100%;font-size:.92rem}
+.tbl th,.tbl td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tbl th{background:var(--surface-2);font-weight:600}
+.tbl tr:last-child td{border-bottom:0}
+.ex-fig{margin:18px 0 6px;border-radius:var(--r-md);overflow:hidden;border:1px solid var(--line);background:#fff}
+.ex-fig img{margin:0 auto;cursor:zoom-in;max-height:70vh;width:auto}
+.ex-fig figcaption{background:var(--surface-2);color:var(--ink-3);font-size:.84rem;padding:8px 12px;display:flex;justify-content:space-between;gap:8px}
+.refs{margin-top:18px;border-top:1px solid var(--line);padding-top:6px}
+.refs summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;min-height:44px;font-weight:600;color:var(--ink-2);font-size:.95rem}
+.refs summary::-webkit-details-marker{display:none}
+.refs summary .icon{width:16px;height:16px;transition:transform 200ms var(--ease-out)}
+.refs[open] summary .icon{transform:rotate(90deg)}
+.refs ol{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.refs li{display:grid;grid-template-columns:2.2em 1fr;font-size:.88rem;color:var(--ink-2);padding:4px 6px;border-radius:8px;transition:background-color 600ms ease}
+.refs li.flash{background:var(--lime-soft);transition:none}
+.refs li span{font-weight:600;color:var(--ink-3)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.tag{font-size:.8rem;padding:3px 9px;border-radius:999px;background:var(--surface-2);color:var(--ink-3)}
+
+/* side navigator */
+.side{position:sticky;top:92px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:18px;box-shadow:var(--shadow);max-height:calc(100dvh - 112px);display:flex;flex-direction:column}
+.side h3{font-size:1rem;font-weight:600}
+.side-stats{display:flex;gap:14px;font-size:.85rem;color:var(--ink-3);margin:6px 0 14px}
+.side-stats b{color:var(--ink);font-weight:600}
+.navgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:6px;overflow-y:auto;padding:3px;margin:-3px;overscroll-behavior:contain}
+.nv{height:40px;border-radius:10px;background:var(--surface-2);font-size:.86rem;font-weight:600;color:var(--ink-2);position:relative;font-variant-numeric:tabular-nums;transition:transform 160ms var(--ease-out),background-color 160ms ease}
+.nv:active{transform:scale(.94)}
+.nv.done{background:var(--surface-3);color:var(--ink)}
+.nv.ok{background:var(--lime-soft);color:var(--lime-ink)}
+.nv.no{background:var(--bad-soft);color:var(--bad)}
+.nv.cur{box-shadow:0 0 0 2px var(--ink)}
+.nv.bm::after{content:"";position:absolute;top:4px;right:4px;width:6px;height:6px;border-radius:50%;background:var(--amber)}
+.legend{display:flex;flex-wrap:wrap;gap:10px 14px;margin-top:14px;font-size:.8rem;color:var(--ink-3)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.side-foot{margin-top:14px;display:grid;gap:8px}
+
+/* bottom bar */
+.qfoot{position:fixed;left:0;right:0;bottom:0;z-index:25;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:10px 16px calc(10px + var(--safe-b))}
+.qfoot-in{max-width:var(--maxw);margin:0 auto;display:flex;align-items:center;gap:10px;padding-right:328px}
+.qfoot .btn{min-width:120px}
+.kbd-hint{color:var(--ink-3);font-size:.82rem;margin:0 auto}
+.kbd-hint kbd{font-family:var(--font-body);font-size:.75rem;padding:1px 6px;border-radius:5px;border:1px solid var(--line);background:var(--surface)}
+.only-m{display:none!important}
+
+/* ---------- Results ---------- */
+.res{max-width:720px;margin:20px auto 0;text-align:center}
+.res h1{font-size:clamp(1.9rem,4vw,2.6rem);font-weight:700;margin-top:22px}
+.res p{color:var(--ink-2)}
+.res .ring{margin:0 auto}
+.res-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:28px 0}
+.res-grid div{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:14px}
+.res-grid b{display:block;font-family:var(--font-display);font-size:1.6rem;font-weight:600}
+.res-grid span{font-size:.84rem;color:var(--ink-3)}
+.res-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+
+/* ---------- Overlays ---------- */
+.scrim{position:fixed;inset:0;z-index:60;background:rgba(5,8,4,.55);opacity:0;transition:opacity 240ms ease}
+.scrim.on{opacity:1}
+.sheet{position:fixed;z-index:61;left:50%;top:50%;width:min(460px,calc(100vw - 32px));max-height:calc(100dvh - 48px);overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:24px;box-shadow:0 30px 80px -20px rgba(0,0,0,.5);transform:translate(-50%,-48%) scale(.97);opacity:0;transition:transform 260ms var(--ease-out),opacity 200ms ease}
+.sheet.on{transform:translate(-50%,-50%) scale(1);opacity:1}
+.sheet h2{font-size:1.3rem;font-weight:700}
+.sheet p{color:var(--ink-2);margin:8px 0 0}
+.sheet .row{display:flex;gap:10px;justify-content:flex-end;margin-top:22px;flex-wrap:wrap}
+.field{margin-top:18px}
+.field>label,.field>.lbl{display:block;font-weight:600;font-size:.92rem;margin-bottom:8px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{min-height:42px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);font-weight:600;font-size:.9rem;color:var(--ink-2)}
+.seg button[aria-pressed="true"]{background:var(--lime);border-color:var(--lime);color:var(--on-lime)}
+.seg button:disabled{opacity:.4;cursor:default}
+.input{width:100%;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);padding:0 14px;font:inherit}
+.input:focus{outline:2px solid var(--lime);outline-offset:1px}
+.hint{font-size:.85rem;color:var(--ink-3);margin-top:8px}
+
+.lightbox{position:fixed;inset:0;z-index:70;background:rgba(4,6,3,.94);display:flex;flex-direction:column;opacity:0;transition:opacity 200ms ease}
+.lightbox.on{opacity:1}
+.lb-bar{display:flex;align-items:center;gap:8px;padding:10px 12px;color:#e9f1e2}
+.lb-bar .icon-btn{color:#e9f1e2}
+.lb-bar .icon-btn:hover{background:rgba(255,255,255,.08)}
+.lb-cap{flex:1;font-size:.9rem;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lb-stage{flex:1;overflow:auto;display:grid;place-items:center;padding:12px;touch-action:pan-x pan-y pinch-zoom}
+.lb-stage img{max-width:100%;max-height:100%;width:auto;background:#fff;border-radius:8px;cursor:zoom-in;transition:max-width 220ms var(--ease-out)}
+.lb-stage.z img{max-width:none;max-height:none;width:220%;cursor:zoom-out}
+
+.toast-wrap{position:fixed;z-index:80;left:50%;bottom:calc(90px + var(--safe-b));transform:translateX(-50%);display:grid;gap:8px;width:min(440px,calc(100vw - 32px));pointer-events:none}
+.toast{background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:14px;font-size:.92rem;font-weight:500;box-shadow:0 12px 30px -10px rgba(0,0,0,.4);transition:transform 400ms ease,opacity 400ms ease;pointer-events:auto}
+@starting-style{.toast{transform:translateY(100%);opacity:0}}
+.toast.out{opacity:0;transform:translateY(30%);transition-duration:200ms}
+.loading{display:flex;align-items:center;justify-content:center;gap:12px;padding:80px 0;color:var(--ink-2)}
+.spin{width:22px;height:22px;border-radius:50%;border:2.5px solid var(--surface-3);border-top-color:var(--lime);animation:sp 600ms linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1023px){
+  .quiz{grid-template-columns:1fr;padding-bottom:130px}
+  .side{display:none}
+  .qfoot-in{padding-right:0}
+  .only-m{display:inline-flex!important}
+  .only-d{display:none!important}
+  .bank-hero{grid-template-columns:1fr;grid-template-areas:"head" "prog" "acts"}
+  .prog-card{margin-top:24px}
+  .sheet.bottom{left:0;right:0;top:auto;bottom:0;width:100%;max-height:82dvh;border-radius:var(--r-lg) var(--r-lg) 0 0;border-bottom:0;transform:translateY(100%);opacity:1;padding-bottom:calc(24px + var(--safe-b));transition:transform 340ms var(--ease-drawer)}
+  .sheet.bottom.on{transform:translateY(0)}
+  .sheet.bottom::before{content:"";display:block;width:40px;height:4px;border-radius:4px;background:var(--surface-3);margin:-10px auto 16px}
+  .sheet.bottom .navgrid{grid-template-columns:repeat(auto-fill,minmax(44px,1fr))}
+  .sheet.bottom .nv{height:44px}
+}
+@media (max-width:640px){
+  .appbar-in{padding:0 12px;height:58px}
+  .brand-sub,.back-site{display:none}
+  .theme-btn span.t{display:none}
+  .theme-btn{padding:0 8px}
+  main{padding:20px 16px 64px}
+  .lib-head{grid-template-columns:1fr}
+  .bank-list{grid-template-columns:1fr}
+  .drop{flex-wrap:wrap}
+  .drop .btn{margin-left:0;width:100%}
+  .q-tile{width:72px;height:72px;border-radius:22px;font-size:2.1rem}
+  .bank-title{margin-top:18px}
+  .prog-card{padding:20px}
+  .prog-big{font-size:1.8rem}
+  .stat{padding:0 10px}
+  .stat-v{font-size:1.6rem}
+  .actions{gap:4px;margin-top:26px}
+  .act{font-size:.84rem;gap:8px}
+  .quiz{padding:18px 16px 130px}
+  .opt{padding:12px 12px;gap:12px;grid-template-columns:34px 1fr 22px;font-size:.98rem}
+  .opt .L{width:34px;height:34px}
+  .expl{padding:4px 16px 18px;border-radius:var(--r-md)}
+  .qfoot .btn{min-width:0;flex:1;padding:0 12px}
+  .kbd-hint{display:none}
+  .res-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:1ms!important;animation-iteration-count:1!important;transition-property:opacity,background-color,border-color,color!important}
+  .spin{animation:sp 1.2s linear infinite!important}
+}
+
+/* ---------- Account, banners, admin ---------- */
+.btn-sm{min-height:40px;padding:0 16px;font-size:.9rem}
+.acct{display:flex;align-items:center;gap:8px;height:40px;padding:0 6px 0 4px;border-radius:999px;border:1px solid var(--line);background:var(--surface);max-width:220px}
+.acct img,.acct .ini{width:30px;height:30px;border-radius:50%;flex:none;object-fit:cover;background:var(--lime);color:var(--on-lime);display:grid;place-items:center;font-weight:700;font-size:.85rem}
+.acct span{font-size:.88rem;font-weight:600;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:6px}
+.acct-head{display:flex;align-items:center;gap:14px}
+.acct-head img,.acct-head .ini{width:52px;height:52px;border-radius:50%;object-fit:cover;background:var(--lime);color:var(--on-lime);display:grid;place-items:center;font-weight:700;font-size:1.3rem;flex:none}
+.acct-head b{display:block;font-size:1.05rem}
+.acct-head small{color:var(--ink-3);font-size:.9rem;word-break:break-all}
+.pill-admin{display:inline-flex;align-items:center;gap:6px;font-size:.75rem;font-weight:700;letter-spacing:.02em;padding:3px 9px;border-radius:999px;background:var(--lime-soft);color:var(--lime-ink);margin-top:6px}
+.banner{display:flex;align-items:center;gap:16px;margin:0 0 22px;padding:16px 18px;border-radius:var(--r-lg);background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+.banner .drop-ic{width:44px;height:44px;border-radius:14px}
+.banner b{display:block;font-weight:600}
+.banner small{color:var(--ink-3);font-size:.9rem}
+.banner .btn{margin-left:auto}
+.badge.draft{background:var(--bad-soft);color:var(--bad)}
+.badge.admin{background:var(--lime-soft);color:var(--lime-ink)}
+.admin-sec{margin-top:34px}
+.admin-sec h2{font-size:1.1rem;font-weight:600;display:flex;align-items:center;gap:10px}
+.upbar{height:8px;border-radius:999px;background:var(--surface-3);overflow:hidden;margin-top:18px}
+.upbar i{display:block;height:100%;width:0;background:var(--lime);transition:width 200ms ease}
+.up-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.up-sum div{background:var(--surface-2);border-radius:12px;padding:10px 12px}
+.up-sum b{display:block;font-family:var(--font-display);font-size:1.3rem}
+.up-sum span{font-size:.8rem;color:var(--ink-3)}
+.warn-line{margin-top:12px;color:var(--amber);font-size:.88rem;font-weight:500}
+.sync-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--lime);margin-right:6px;vertical-align:1px}
+.err-box{max-width:560px;margin:40px auto;text-align:center}
+.err-box p{color:var(--ink-2)}
+@media (max-width:640px){
+  .acct span{display:none}
+  .acct{padding:0 4px}
+  .banner{flex-wrap:wrap}
+  .banner .btn{margin-left:0;width:100%}
+}
+</style>
+</head>
+<body>
+<header class="appbar" id="appbar"></header>
+<div id="app"></div>
+<div class="toast-wrap" id="toasts" aria-live="polite"></div>
+<input type="file" id="file" accept=".zip,application/zip" hidden>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></symbol>
+  <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></symbol>
+  <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 4.5h6a4 4 0 0 1 4 4V21a3 3 0 0 0-3-3H2zM22 4.5h-6a4 4 0 0 0-4 4V21a3 3 0 0 1 3-3h7z"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-mark" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></symbol>
+  <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></symbol>
+  <symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M17.5 19H8a5 5 0 1 1 1.6-9.74A6 6 0 0 1 21 12.5 3.5 3.5 0 0 1 17.5 19z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+</svg>
+
+<script>
+"use strict";
+/* =========================================================
+   SnazzySurgeon MCQ Bank
+   Decks live in the cloud (Cloudflare R2 via /api).
+   Anyone can practise; signing in with Google syncs progress.
+   Only admins (set on the server) can add, replace or delete decks.
+   ========================================================= */
+
+const API = "/api";
+const $ = (s, el = document) => el.querySelector(s);
+const ic = (id, cls = "icon") => `<svg class="${cls}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const LET = ["A", "B", "C", "D", "E", "F", "G", "H"];
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- API ---------- */
+async function api(path, opts = {}) {
+  const o = { credentials: "same-origin", method: "GET", ...opts, headers: { ...(opts.headers || {}) } };
+  if (o.method !== "GET") o.headers["X-SS"] = "1";
+  if (opts.json !== undefined) { o.body = JSON.stringify(opts.json); o.headers["Content-Type"] = "application/json"; delete o.json; }
+  let r;
+  try { r = await fetch(API + path, o); } catch (e) { const er = new Error("No connection. Check your internet and try again."); er.status = 0; throw er; }
+  let d = null;
+  if ((r.headers.get("content-type") || "").includes("json")) { try { d = await r.json(); } catch (e) {} }
+  if (!r.ok) {
+    if (r.status === 401 && Auth.user) Auth.expired();
+    const er = new Error((d && d.error) || `Request failed (${r.status})`); er.status = r.status; throw er;
+  }
+  return d;
+}
+
+/* ---------- Auth ---------- */
+const Auth = {
+  user: null, admin: false, clientId: "",
+  async init() {
+    const [me, cfg] = await Promise.all([api("/me"), api("/config")]);
+    this.user = me.user; this.admin = !!me.isAdmin; this.clientId = cfg.googleClientId || "";
+  },
+  ns() { return this.user ? this.user.id : "guest"; },
+  expired() { this.user = null; this.admin = false; toast("You were signed out. Sign in again to keep syncing."); refreshAppbar(); }
+};
+function loadGsi() {
+  if (window.google && google.accounts && google.accounts.id) return Promise.resolve();
+  return new Promise((res, rej) => {
+    const s = document.createElement("script");
+    s.src = "https://accounts.google.com/gsi/client"; s.async = true;
+    s.onload = res; s.onerror = () => rej(new Error("Google sign-in could not load. Check your connection."));
+    document.head.appendChild(s);
+  });
+}
+async function signInDialog() {
+  const s = sheet(`<h2>Sign in</h2><p>Use your Google account to save your answers and bookmarks, and pick up where you left off on any device.</p>
+    <div id="gbtn" style="margin-top:22px;display:flex;justify-content:center;min-height:46px"><div class="spin"></div></div>
+    <p class="hint" id="gmsg" style="text-align:center"></p>
+    <div class="row"><button class="btn btn-ghost press" data-x>Not now</button></div>`);
+  s.el.querySelector("[data-x]").onclick = () => s.close();
+  const msg = t => { const m = $("#gmsg", s.el); if (m) m.textContent = t; };
+  try {
+    if (!Auth.clientId) throw new Error("Sign-in is not set up yet.");
+    await loadGsi();
+    google.accounts.id.initialize({
+      client_id: Auth.clientId, ux_mode: "popup", auto_select: false, cancel_on_tap_outside: true,
+      callback: async r => {
+        msg("Signing in…");
+        try {
+          const d = await api("/auth/google", { method: "POST", json: { credential: r.credential } });
+          s.close();
+          await onSignedIn(d);
+        } catch (e) { msg(e.message); }
+      }
+    });
+    const box = $("#gbtn", s.el); box.innerHTML = "";
+    google.accounts.id.renderButton(box, { theme: document.documentElement.dataset.theme === "dark" ? "filled_black" : "outline", size: "large", shape: "pill", text: "continue_with", width: 280 });
+  } catch (e) { $("#gbtn", s.el).innerHTML = ""; msg(e.message); }
+}
+async function onSignedIn(d) {
+  Auth.user = d.user; Auth.admin = !!d.isAdmin;
+  try { await Sync.pullAll(); await Sync.adoptGuest(); } catch (e) { console.warn(e); }
+  toast(`Signed in as ${d.user.name || d.user.email}. Progress now syncs.`);
+  render();
+}
+function accountDialog() {
+  const u = Auth.user;
+  const s = sheet(`<div class="acct-head">${avatar(u, "lg")}<div><b>${esc(u.name)}</b><small>${esc(u.email)}</small>
+      ${Auth.admin ? `<div><span class="pill-admin">${ic("shield", "icon")} Admin</span></div>` : ""}</div></div>
+    <p style="margin-top:16px"><span class="sync-dot"></span>Your answers and bookmarks are saved to your account and sync across devices.</p>
+    <div class="row"><button class="btn btn-ghost press" data-out>Sign out</button><button class="btn btn-lime press" data-x autofocus>Done</button></div>`);
+  s.el.querySelector("[data-x]").onclick = () => s.close();
+  s.el.querySelector("[data-out]").onclick = async () => {
+    await Sync.flushNow();
+    try { await api("/auth/logout", { method: "POST" }); } catch (e) {}
+    try { window.google && google.accounts && google.accounts.id.disableAutoSelect(); } catch (e) {}
+    Prog.clearNs(u.id); // keep this device clean for the next person
+    Auth.user = null; Auth.admin = false;
+    s.close(); toast("Signed out"); go("#/");
+  };
+}
+function avatar(u, size) {
+  const ini = esc((u.name || u.email || "?").trim()[0].toUpperCase());
+  return u.picture ? `<img src="${esc(u.picture)}" alt="" referrerpolicy="no-referrer" onerror="this.outerHTML='<span class=ini>${ini}</span>'">` : `<span class="ini">${ini}</span>`;
+}
+
+/* ---------- Progress: local cache + cloud sync ----------
+   Record: { answers: {qid: optionIndex}, marks: [qid], last: pos, t: timestamp }
+   Questions are keyed by a hash of the stem, so progress survives deck updates. */
+const Prog = {
+  key: (ns, id) => `ss-mcq2:${ns}:${id}`,
+  read(ns, id) { try { const p = JSON.parse(localStorage.getItem(this.key(ns, id))); if (p && typeof p === "object") return norm(p); } catch (e) {} return null; },
+  write(ns, id, p) { try { localStorage.setItem(this.key(ns, id), JSON.stringify(p)); } catch (e) { toast("Progress could not be saved: browser storage is full."); } },
+  remove(ns, id) { try { localStorage.removeItem(this.key(ns, id)); } catch (e) {} },
+  decksIn(ns) { const pre = `ss-mcq2:${ns}:`, out = []; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith(pre)) out.push(k.slice(pre.length)); } return out; },
+  clearNs(ns) { this.decksIn(ns).forEach(id => this.remove(ns, id)); },
+  get(id) { return this.read(Auth.ns(), id) || { answers: {}, marks: [], last: 0, t: 0 }; },
+  save(id, p) { p.t = Date.now(); this.write(Auth.ns(), id, p); if (Auth.user) Sync.schedule(id); },
+  summary(id, qs) {
+    const p = this.get(id); let ok = 0, no = 0;
+    for (const q of qs) { const a = p.answers[q.qid]; if (a === undefined) continue; a === q.correctAnswerIndex ? ok++ : no++; }
+    const set = new Set(qs.map(q => q.qid));
+    return { ok, no, solved: ok + no, marks: p.marks.filter(m => set.has(m)).length, p };
+  }
+};
+function norm(p) { return { answers: p.answers && typeof p.answers === "object" ? p.answers : {}, marks: Array.isArray(p.marks) ? p.marks : [], last: p.last || 0, t: p.t || 0 }; }
+
+const Sync = {
+  timers: {},
+  schedule(id) { clearTimeout(this.timers[id]); this.timers[id] = setTimeout(() => this.push(id), 1500); },
+  async push(id, p) {
+    clearTimeout(this.timers[id]); delete this.timers[id];
+    if (!Auth.user) return;
+    p = p || Prog.read(Auth.user.id, id); if (!p) return;
+    try { await api(`/progress/${encodeURIComponent(id)}`, { method: "PUT", json: { data: p } }); this.warned = false; }
+    catch (e) { if (e.status !== 401 && !this.warned) { this.warned = true; toast("Progress is saved on this device and will sync when you're back online."); } this.schedule(id); }
+  },
+  async flushNow() { await Promise.all(Object.keys(this.timers).map(id => this.push(id))); },
+  flushBeacon() {
+    if (!Auth.user) return;
+    for (const id of Object.keys(this.timers)) {
+      clearTimeout(this.timers[id]); delete this.timers[id];
+      const p = Prog.read(Auth.user.id, id); if (!p) continue;
+      try { fetch(`${API}/progress/${encodeURIComponent(id)}`, { method: "PUT", keepalive: true, credentials: "same-origin", headers: { "Content-Type": "application/json", "X-SS": "1" }, body: JSON.stringify({ data: p }) }); } catch (e) {}
+    }
+  },
+  take(id, cloud) {
+    const uid = Auth.user.id, local = Prog.read(uid, id), c = cloud ? norm(cloud) : null;
+    if (c && (!local || c.t >= local.t)) Prog.write(uid, id, c);
+    else if (local && (!c || local.t > c.t)) this.push(id, local);
+  },
+  async pull(id) {
+    if (!Auth.user) return;
+    const d = await api(`/progress/${encodeURIComponent(id)}`);
+    this.take(id, d && d.data);
+  },
+  async pullAll() {
+    if (!Auth.user) return;
+    const d = await api("/progress");
+    for (const it of d.items || []) if (it.data) this.take(it.deckId, it.data);
+  },
+  // After signing in, fold anything practised as a guest into the account
+  async adoptGuest() {
+    const uid = Auth.user.id;
+    for (const id of Prog.decksIn("guest")) {
+      const g = Prog.read("guest", id), a = Prog.read(uid, id);
+      if (g && Object.keys(g.answers).length + g.marks.length) {
+        const m = a ? { answers: { ...a.answers, ...g.answers }, marks: [...new Set([...a.marks, ...g.marks])], last: a.last || g.last, t: Date.now() } : { ...g, t: Date.now() };
+        Prog.write(uid, id, m); await this.push(id, m);
+      }
+      Prog.remove("guest", id);
+    }
+  }
+};
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") Sync.flushBeacon(); });
+window.addEventListener("pagehide", () => Sync.flushBeacon());
+
+/* ---------- State ---------- */
+const S = { decks: [], bank: null, session: null, timerId: null, cache: new Map(), error: null };
+
+/* ---------- Utilities ---------- */
+function toast(msg, ms = 3200) {
+  const el = document.createElement("div");
+  el.className = "toast"; el.textContent = msg;
+  $("#toasts").appendChild(el);
+  setTimeout(() => { el.classList.add("out"); setTimeout(() => el.remove(), 220); }, ms);
+}
+function ring(pct, size = 64, stroke = 7, label = true, fs = ".95rem") {
+  const r = (size - stroke) / 2, c = 2 * Math.PI * r, off = c * (1 - Math.max(0, Math.min(1, pct)));
+  return `<div class="ring" style="width:${size}px;height:${size}px" role="img" aria-label="${Math.round(pct * 100)}% complete">
+    <svg width="${size}" height="${size}"><circle class="trk" cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke-width="${stroke}"/>
+    <circle class="bar" cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke-width="${stroke}" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${off}" data-off="${off}" data-c="${c}"/></svg>
+    ${label ? `<span style="font-size:${fs}">${Math.round(pct * 100)}%</span>` : ""}</div>`;
+}
+function animateRings(root) {
+  if (reduceMotion) return;
+  root.querySelectorAll(".ring .bar").forEach(b => {
+    b.style.transition = "none"; b.style.strokeDashoffset = b.dataset.c;
+    requestAnimationFrame(() => requestAnimationFrame(() => { b.style.transition = ""; b.style.strokeDashoffset = b.dataset.off; }));
+  });
+}
+function titleFromFile(name) { return name.replace(/\.zip$/i, "").replace(/[_]+/g, " ").replace(/\s+/g, " ").trim(); }
+function hashStr(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); }
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function fmtTime(s) { s = Math.max(0, Math.round(s)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + ":" + String(m).padStart(2, "0") : m) + ":" + String(x).padStart(2, "0"); }
+const MIME = { png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", gif: "image/gif", webp: "image/webp", svg: "image/svg+xml" };
+function normPath(p) {
+  if (!p) return "";
+  p = String(p).replace(/\\/g, "/").replace(/^\.?\//, "");
+  const m = p.match(/(?:^|\/)(questions|explanations)\/(.+)$/i);
+  if (m) return (m[1][0].toUpperCase() + m[1].slice(1).toLowerCase()) + "/" + m[2];
+  return p;
+}
+const baseName = p => String(p || "").split("/").pop();
+const encKey = k => k.split("/").map(encodeURIComponent).join("/");
+function toastPersistent(msg) {
+  const el = document.createElement("div"); el.className = "toast"; el.textContent = msg; $("#toasts").appendChild(el);
+  return { set(m) { el.textContent = m; }, done(m) { el.textContent = m; setTimeout(() => { el.classList.add("out"); setTimeout(() => el.remove(), 220); }, 3800); } };
+}
+
+/* ---------- Decks ---------- */
+async function loadDecks() { const d = await api("/decks"); S.decks = d.decks || []; }
+function withQids(qs) {
+  const seen = {};
+  qs.forEach(q => { let k = "q" + hashStr(String(q.question).replace(/\s+/g, " ").trim().toLowerCase()); if (seen[k]) k += "_" + seen[k]++; else seen[k] = 1; q.qid = k; q.tags = Array.isArray(q.tags) ? q.tags : []; });
+  return qs;
+}
+async function openBank(id) {
+  if (S.bank && S.bank.id === id) return S.bank;
+  let deck = S.decks.find(d => d.id === id);
+  if (!deck) { await loadDecks(); deck = S.decks.find(d => d.id === id); }
+  if (!deck || !deck.version) return null;
+  const ck = id + "@" + deck.version;
+  let data = S.cache.get(ck);
+  if (!data) {
+    const r = await fetch(`${API}/decks/${encodeURIComponent(id)}/bank?v=${deck.version}`);
+    if (!r.ok) throw new Error(`Could not load this deck (${r.status}).`);
+    data = await r.json(); S.cache.set(ck, data);
+  }
+  const questions = withQids(data.questions || []);
+  if (Auth.user) { try { await Sync.pull(id); } catch (e) { console.warn(e); } }
+  const v = deck.version;
+  S.bank = { id, title: deck.title, description: deck.description, version: v, deck, questions,
+    img(k) { return k ? `${API}/decks/${encodeURIComponent(id)}/files/${encKey(k)}?v=${v}` : null; } };
+  return S.bank;
+}
+function closeBank() { S.bank = null; }
+
+/* ---------- ZIP reading (admin upload) ---------- */
+async function parseZip(buf, fileName) {
+  if (!window.JSZip) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"; s.onload = res; s.onerror = () => rej(new Error("The ZIP reader did not load. Check your internet connection and try again.")); document.head.appendChild(s); });
+  const zip = await JSZip.loadAsync(buf);
+  const entries = Object.values(zip.files).filter(f => !f.dir && !/__MACOSX/.test(f.name) && !/(^|\/)\._/.test(f.name));
+  const jsons = entries.filter(f => /\.json$/i.test(f.name));
+  if (!jsons.length) throw new Error(`No .json file found in ${fileName}.`);
+  jsons.sort((a, b) => (/mcq/i.test(b.name) - /mcq/i.test(a.name)) || a.name.split("/").length - b.name.split("/").length);
+  let data = null;
+  for (const j of jsons) {
+    try { const d = JSON.parse(await j.async("string")); const qs = Array.isArray(d) ? d : d.questions; if (Array.isArray(qs) && qs.length) { data = Array.isArray(d) ? { questions: d } : d; break; } } catch (e) {}
+  }
+  if (!data) throw new Error(`The JSON in ${fileName} has no "questions" list, or is not valid JSON.`);
+  // images in the zip, by normalised path and by file name
+  const imgByPath = new Map(), imgByName = new Map();
+  for (const f of entries) {
+    const ext = (f.name.split(".").pop() || "").toLowerCase();
+    if (!MIME[ext]) continue;
+    const k = normPath(f.name); imgByPath.set(k, f); if (!imgByName.has(baseName(k))) imgByName.set(baseName(k), [k, f]);
+  }
+  const used = new Map(); let missing = [];
+  const resolve = p => {
+    if (!p) return null;
+    let k = normPath(p), f = imgByPath.get(k);
+    if (!f) { const hit = imgByName.get(baseName(p)); if (hit) [k, f] = hit; }
+    if (!f) { missing.push(baseName(p)); return null; }
+    const key = "img/" + k.replace(/[^\w.\-\/ ()]+/g, "_");
+    used.set(key, { file: f, type: MIME[(k.split(".").pop() || "").toLowerCase()] });
+    return key;
+  };
+  const questions = data.questions.filter(q => q && q.question && Array.isArray(q.options) && q.options.length >= 2).map(q => ({
+    question: String(q.question), options: q.options.map(String),
+    correctAnswerIndex: Number.isInteger(q.correctAnswerIndex) ? q.correctAnswerIndex : Number(q.correctAnswerIndex) || 0,
+    explanation: q.explanation ? String(q.explanation) : "",
+    image: resolve(q.imageFile), explanationImage: resolve(q.explanationImageFile),
+    tags: Array.isArray(q.tags) ? q.tags.map(String) : []
+  }));
+  if (!questions.length) throw new Error(`No usable questions in ${fileName}. Each needs "question" and "options".`);
+  return { questions, used, missing, name: data.name || data.title || "" };
+}
+
+/* ---------- Admin: upload / replace ---------- */
+async function adminPickZip(existing) {
+  const inp = $("#file");
+  inp.onchange = e => { const f = e.target.files[0]; e.target.value = ""; if (f) adminUpload(f, existing); };
+  inp.click();
+}
+async function adminUpload(file, existing) {
+  if (!Auth.admin) return;
+  if (!/\.zip$/i.test(file.name) && !(file.type || "").includes("zip")) { toast("Choose a .zip question bank."); return; }
+  const t = toastPersistent(`Reading ${file.name}…`);
+  let z;
+  try { z = await parseZip(await file.arrayBuffer(), file.name); t.done(`Read ${z.questions.length} questions`); }
+  catch (e) { t.done(e.message || "That file could not be read as a question bank."); return; }
+  const defTitle = existing ? existing.title : (z.name || titleFromFile(file.name));
+  const s = sheet(`<h2>${existing ? "Replace deck" : "Add deck"}</h2>
+    <p>${existing ? `Uploads a new version of <b>${esc(existing.title)}</b>. Learners keep their progress on questions that stay the same.` : "Uploads this bank to the cloud so everyone can practise it."}</p>
+    <div class="up-sum"><div><b>${z.questions.length}</b><span>questions</span></div><div><b>${z.used.size}</b><span>images</span></div><div><b>${(file.size / 1048576).toFixed(1)} MB</b><span>ZIP size</span></div></div>
+    ${z.missing.length ? `<p class="warn-line">${z.missing.length} image${z.missing.length > 1 ? "s are" : " is"} referenced but not in the ZIP (e.g. ${esc(z.missing.slice(0, 2).join(", "))}). Those questions will show without the image.</p>` : ""}
+    <div class="field"><label for="dt">Deck name</label><input class="input" id="dt" maxlength="140" value="${esc(defTitle)}"></div>
+    <div class="field"><label for="dd">Short description (optional)</label><input class="input" id="dd" maxlength="400" value="${esc(existing ? existing.description || "" : "")}" placeholder="e.g. Hand surgery, Grabb & Smith ch. 70–85"></div>
+    <div id="upst" hidden><div class="upbar"><i id="upbar"></i></div><p class="hint" id="upmsg">Starting…</p></div>
+    <div class="row"><button class="btn btn-ghost press" data-x>Cancel</button><button class="btn btn-lime press" data-go>${ic("upload")}${existing ? "Upload new version" : "Upload deck"}</button></div>`);
+  let cancelled = false, running = false;
+  s.el.querySelector("[data-x]").onclick = () => { cancelled = true; s.close(); if (running) toast("Upload cancelled"); };
+  s.el.querySelector("[data-go]").onclick = async () => {
+    const title = $("#dt", s.el).value.trim(); const description = $("#dd", s.el).value.trim();
+    if (!title) { $("#dt", s.el).focus(); return; }
+    running = true;
+    const go_ = s.el.querySelector("[data-go]"); go_.disabled = true; go_.style.opacity = .5;
+    $("#dt", s.el).disabled = $("#dd", s.el).disabled = true;
+    $("#upst", s.el).hidden = false;
+    const bar = $("#upbar", s.el), msg = $("#upmsg", s.el);
+    const total = z.used.size + 2; let done = 0;
+    const step = m => { done++; bar.style.width = Math.round(done / total * 100) + "%"; if (m) msg.textContent = m; };
+    try {
+      const { id, version } = existing
+        ? await api(`/admin/decks/${existing.id}/versions`, { method: "POST" })
+        : await api("/admin/decks", { method: "POST", json: { title, description } });
+      step("Uploading images…");
+      const put = async (key, body, type) => {
+        for (let a = 0; a < 3; a++) {
+          if (cancelled) throw new Error("cancelled");
+          try { await api(`/admin/decks/${id}/v${version}/files/${encKey(key)}`, { method: "PUT", body, headers: { "Content-Type": type } }); return; }
+          catch (e) { if (a === 2 || (e.status >= 400 && e.status < 500)) throw e; await new Promise(r => setTimeout(r, 800 * (a + 1))); }
+        }
+      };
+      const list = [...z.used.entries()]; let i = 0, n = 0;
+      const worker = async () => { while (i < list.length) { const [key, { file: f, type }] = list[i++]; await put(key, await f.async("blob"), type); n++; step(`Uploading images: ${n} of ${list.length}`); } };
+      await Promise.all(Array.from({ length: Math.min(5, list.length) }, worker));
+      msg.textContent = "Uploading questions…";
+      const bank = { title, questions: z.questions, uploadedAt: Date.now(), source: file.name };
+      await put("bank.json", new Blob([JSON.stringify(bank)], { type: "application/json" }), "application/json");
+      await api(`/admin/decks/${id}/commit`, { method: "POST", json: { version, count: z.questions.length, imgCount: z.used.size, title, description } });
+      step("Done");
+      running = false; s.close();
+      toast(`${existing ? "Updated" : "Added"} ${title}`);
+      closeBank(); await loadDecks();
+      if (existing) renderBank(existing.id); else render();
+    } catch (e) {
+      running = false;
+      if (e.message === "cancelled") return;
+      msg.textContent = "Upload failed: " + e.message;
+      go_.disabled = false; go_.style.opacity = 1; go_.innerHTML = `${ic("upload")}Try again`;
+      $("#dt", s.el).disabled = $("#dd", s.el).disabled = false;
+      done = 0; bar.style.width = "0";
+    }
+  };
+}
+async function adminDelete(d) {
+  const ok = await confirmDialog("Delete this deck?", `${d.title} and its images are removed from the cloud for everyone, along with learners' progress on it. This can't be undone.`, "Delete deck", true);
+  if (!ok) return;
+  try { await api(`/admin/decks/${d.id}`, { method: "DELETE" }); toast("Deleted " + d.title); closeBank(); await loadDecks(); go("#/"); render(); }
+  catch (e) { toast(e.message); }
+}
+function adminRename(d) {
+  const s = sheet(`<h2>Edit deck details</h2>
+    <div class="field"><label for="nm">Name</label><input class="input" id="nm" value="${esc(d.title)}" maxlength="140"></div>
+    <div class="field"><label for="ds">Short description</label><input class="input" id="ds" value="${esc(d.description || "")}" maxlength="400"></div>
+    <div class="row"><button class="btn btn-ghost press" data-x>Cancel</button><button class="btn btn-lime press" data-go>Save</button></div>`);
+  const inp = $("#nm", s.el); setTimeout(() => { inp.focus(); inp.select(); }, 40);
+  const save = async () => {
+    const v = inp.value.trim(); if (!v) return;
+    try { await api(`/admin/decks/${d.id}`, { method: "PATCH", json: { title: v, description: $("#ds", s.el).value.trim() } }); }
+    catch (e) { toast(e.message); return; }
+    s.close(); toast("Saved"); closeBank(); await loadDecks(); render();
+  };
+  inp.onkeydown = e => { if (e.key === "Enter") save(); };
+  s.el.querySelector("[data-x]").onclick = () => s.close();
+  s.el.querySelector("[data-go]").onclick = save;
+}
+
+/* ---------- Explanation renderer ---------- */
+function inline(s, qid) {
+  s = esc(s);
+  s = s.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/(^|[^*])\*([^*\s][^*]*?)\*(?!\*)/g, "$1<em>$2</em>");
+  s = s.replace(/\[(\d{1,3})\]/g, (m, n) => `<a class="ref" href="#" data-ref="${qid}-${n}" aria-label="Reference ${n}">${n}</a>`);
+  return s;
+}
+function renderMd(src, qid, figHtml) {
+  const lines = String(src || "").replace(/\r/g, "").split("\n");
+  let html = "", listDepth = 0, table = [], inRefs = false, refs = [], figDone = false;
+  const closeLists = (to = 0) => { while (listDepth > to) { html += "</li></ul>"; listDepth--; } };
+  const flushTable = () => {
+    if (!table.length) return;
+    const cells = r => r.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map(c => c.trim());
+    const body = table.filter(r => /[^\s|:-]/.test(r));
+    if (body.length) {
+      html += '<div class="tbl"><table><thead><tr>' + cells(body[0]).map(c => `<th>${inline(c, qid)}</th>`).join("") + "</tr></thead><tbody>";
+      body.slice(1).forEach(r => html += "<tr>" + cells(r).map(c => `<td>${inline(c, qid)}</td>`).join("") + "</tr>");
+      html += "</tbody></table></div>";
+    }
+    table = [];
+  };
+  for (const raw of lines) {
+    const line = raw.replace(/\s+$/, "");
+    if (/^#{2,4}\s+references\s*$/i.test(line.trim())) { closeLists(); flushTable(); inRefs = true; continue; }
+    if (inRefs) {
+      const m = line.trim().match(/^[•\-*]?\s*\[(\d+)\]\s*(.+)$/);
+      if (m) refs.push([m[1], m[2]]); else if (line.trim() && refs.length) refs[refs.length - 1][1] += " " + line.trim();
+      continue;
+    }
+    if (/^\s*\|/.test(line)) { closeLists(); table.push(line); continue; } else flushTable();
+    if (!line.trim()) continue;
+    let m;
+    if ((m = line.match(/^(#{1,4})\s+(.*)$/))) { closeLists(); const lvl = m[1].length <= 2 ? 2 : 3; html += `<h${lvl}>${inline(m[2], qid)}</h${lvl}>`; continue; }
+    if ((m = line.match(/^\s*Correct Answer is Option\s+([A-H])\s*:\s*(.*)$/i))) {
+      closeLists();
+      html += `<div class="ans-line"><b>Answer ${m[1].toUpperCase()}</b> ${inline(m[2], qid)}</div>`;
+      if (figHtml && !figDone) { html += figHtml; figDone = true; }
+      continue;
+    }
+    if ((m = line.match(/^(\s*)[•\-*]\s+(.*)$/))) {
+      const depth = Math.floor(m[1].replace(/\t/g, "  ").length / 2) + 1;
+      if (depth > listDepth) { while (listDepth < depth) { html += "<ul><li>"; listDepth++; } }
+      else { closeLists(depth); html += "</li><li>"; }
+      html += inline(m[2], qid);
+      continue;
+    }
+    closeLists();
+    html += `<p>${inline(line.trim(), qid)}</p>`;
+  }
+  closeLists(); flushTable();
+  if (figHtml && !figDone) html += figHtml;
+  if (refs.length) {
+    html += `<details class="refs"><summary>${ic("next")}References (${refs.length})</summary><ol>` +
+      refs.map(([n, t]) => `<li id="r-${qid}-${n}"><span>${n}</span>${esc(t)}</li>`).join("") + "</ol></details>";
+  }
+  return html;
+}
+
+/* ---------- Router ---------- */
+function route() {
+  const h = location.hash.replace(/^#\/?/, "");
+  const [name, id] = h.split("/");
+  return { name: name || "home", id: id ? decodeURIComponent(id) : null };
+}
+function go(hash) { if (location.hash === hash) render(); else location.hash = hash; }
+window.addEventListener("hashchange", render);
+
+/* ---------- App bar ---------- */
+function appbarHome() {
+  $("#appbar").className = "appbar";
+  $("#appbar").innerHTML = `<div class="appbar-in">
+    <a class="brand" href="/" aria-label="SnazzySurgeon home">
+      <img src="/sslogo.svg" alt="" onerror="this.remove()">
+      <span class="brand-name">SnazzySurgeon</span></a>
+    <a class="brand-sub" href="#/" style="text-decoration:none">MCQ Bank</a>
+    <div class="spacer"></div>
+    <a class="back-site" href="/">Main site</a>
+    ${themeBtn()}
+    <span id="acctSlot">${acctBtn()}</span>
+  </div>`;
+  bindTheme(); bindAcct();
+}
+function acctBtn() {
+  if (S.error) return "";
+  if (!Auth.user) return `<button class="btn btn-lime btn-sm press" id="acctBtn">Sign in</button>`;
+  return `<button class="acct press" id="acctBtn" aria-label="Account: ${esc(Auth.user.email)}">${avatar(Auth.user)}<span>${esc((Auth.user.name || "").split(" ")[0] || "Account")}</span></button>`;
+}
+function bindAcct() { const b = $("#acctBtn"); if (b) b.onclick = () => Auth.user ? accountDialog() : signInDialog(); }
+function refreshAppbar() { const s = $("#acctSlot"); if (s) { s.innerHTML = acctBtn(); bindAcct(); } }
+function themeBtn() {
+  const t = document.documentElement.dataset.theme;
+  return `<button class="theme-btn press" id="themeBtn" aria-label="Switch to ${t === "dark" ? "light" : "dark"} mode"><span class="theme-track"></span><span class="t">${t === "dark" ? "Dark" : "Light"}</span></button>`;
+}
+function bindTheme() {
+  const b = $("#themeBtn"); if (!b) return;
+  b.onclick = () => {
+    const n = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = n;
+    try { localStorage.setItem("ss-theme", n); } catch (e) {}
+    b.querySelector(".t").textContent = n === "dark" ? "Dark" : "Light";
+    b.setAttribute("aria-label", `Switch to ${n === "dark" ? "light" : "dark"} mode`);
+  };
+}
+
+/* ---------- Home: list of decks ---------- */
+function renderHome() {
+  stopTimer();
+  appbarHome();
+  document.title = "MCQ Bank | SnazzySurgeon";
+  if (S.error) {
+    $("#app").innerHTML = `<main><div class="err-box"><h2>The MCQ bank is unavailable right now</h2><p>${esc(S.error)}</p>
+      <button class="btn btn-lime press" onclick="location.reload()" style="margin-top:10px">Try again</button></div></main>`;
+    return;
+  }
+  const live = S.decks.filter(d => d.version > 0), drafts = S.decks.filter(d => !d.version);
+  const tile = d => {
+    const p = Prog.get(d.id), solved = Object.keys(p.answers).length, pct = d.count ? Math.min(1, solved / d.count) : 0;
+    return `<button class="bank-tile press" data-open="${esc(d.id)}">
+      ${ring(pct, 58, 6, true, ".82rem")}
+      <div><h2>${esc(d.title)}</h2><div class="bank-meta"><b>${d.count}</b> questions${solved ? `, ${Math.min(solved, d.count)} solved` : ""}${d.imgCount ? ` · ${d.imgCount} images` : ""}</div>
+      ${d.description ? `<div class="bank-meta">${esc(d.description)}</div>` : ""}</div>
+      <span class="chev">${ic("next")}</span></button>`;
+  };
+  const guestBanner = !Auth.user ? `<div class="banner"><div class="drop-ic">${ic("cloud")}</div>
+      <div><b>Save your progress</b><small>Sign in with Google to keep your answers and bookmarks, and resume on any device.</small></div>
+      <button class="btn btn-ghost press" id="bannerSignIn">Sign in with Google</button></div>` : "";
+  $("#app").innerHTML = `<main>
+    <section class="lib-head">
+      <div><h1>Plastic surgery<span>MCQ bank</span></h1>
+      <p>Textbook-referenced questions with image-based items. Pick a deck to start practising.</p></div>
+    </section>
+    ${guestBanner}
+    ${live.length ? `<div class="bank-list">${live.map(tile).join("")}</div>` : `<div class="empty"><h2>No decks yet</h2><p class="sec-sub">New question decks will appear here. Check back soon.</p></div>`}
+    ${Auth.admin ? `<section class="admin-sec"><h2>${ic("shield")} Admin</h2>
+      ${dropZone()}
+      ${drafts.length ? `<p class="sec-sub" style="margin-top:18px">Unfinished uploads (only you can see these):</p><div class="chips">${drafts.map(d => `<button class="chip press" data-draft="${esc(d.id)}">${esc(d.title)}<em>Delete</em></button>`).join("")}</div>` : ""}
+      <p class="lib-foot">Decks you add are stored in the cloud and appear for everyone straight away. Open a deck to rename, replace or delete it.</p></section>` : ""}
+  </main>`;
+  $("#app").querySelectorAll("[data-open]").forEach(b => b.onclick = () => go("#/bank/" + encodeURIComponent(b.dataset.open)));
+  $("#app").querySelectorAll("[data-draft]").forEach(b => b.onclick = () => adminDelete(S.decks.find(d => d.id === b.dataset.draft)));
+  const bs = $("#bannerSignIn"); if (bs) bs.onclick = signInDialog;
+  if (Auth.admin) bindDrop();
+  animateRings($("#app"));
+}
+function dropZone() {
+  return `<div class="drop" id="drop">
+    <div class="drop-ic">${ic("upload")}</div>
+    <div><h3>Add a deck</h3><p>Drop a .zip here, or choose one. It needs the bank's .json file and its Questions and Explanations image folders.</p></div>
+    <button class="btn btn-lime press" id="pick">${ic("upload")}Choose ZIP</button></div>`;
+}
+function bindDrop() {
+  const d = $("#drop"); if (!d) return;
+  $("#pick").onclick = () => adminPickZip(null);
+  ["dragenter", "dragover"].forEach(e => d.addEventListener(e, ev => { ev.preventDefault(); d.classList.add("is-over"); }));
+  ["dragleave", "drop"].forEach(e => d.addEventListener(e, ev => { ev.preventDefault(); d.classList.remove("is-over"); }));
+  d.addEventListener("drop", ev => { const f = ev.dataTransfer.files[0]; if (f) adminUpload(f, null); });
+}
+document.addEventListener("dragover", e => { if (Auth.admin && route().name === "home") e.preventDefault(); });
+document.addEventListener("drop", e => { if (Auth.admin && route().name === "home" && !e.target.closest("#drop")) { e.preventDefault(); const f = e.dataTransfer.files[0]; if (f) adminUpload(f, null); } });
+
+/* ---------- Deck page ---------- */
+async function renderBank(id) {
+  stopTimer();
+  appbarHome();
+  $("#app").innerHTML = `<div class="loading"><div class="spin"></div>Opening deck…</div>`;
+  let b;
+  try { b = await openBank(id); } catch (e) { $("#app").innerHTML = `<main><div class="err-box"><h2>Could not open this deck</h2><p>${esc(e.message)}</p><button class="btn btn-ghost press" onclick="go('#/')" style="margin-top:16px">Back to decks</button></div></main>`; return; }
+  if (!b) { toast("That deck is no longer available."); go("#/"); return; }
+  if (route().name !== "bank" || route().id !== id) return;
+  document.title = b.title + " | SnazzySurgeon";
+  const qs = b.questions, sm = Prog.summary(b.id, qs), n = qs.length;
+  const pct = n ? sm.solved / n : 0, unatt = n - sm.solved;
+  const withImg = qs.filter(q => q.image).length;
+  const tc = {};
+  qs.forEach(q => q.tags.forEach(t => tc[t] = (tc[t] || 0) + 1));
+  const tags = Object.entries(tc).filter(([, c]) => c < n).sort((a, b) => b[1] - a[1]).slice(0, 18);
+  const resumeAt = firstUnanswered(b.id, qs);
+
+  $("#app").innerHTML = `<main>
+    <div class="crumb"><button class="btn-text press" onclick="go('#/')">${ic("back")}All decks</button></div>
+    <div class="bank-hero">
+      <div class="bh-head">
+        <div class="q-tile" aria-hidden="true">Q</div>
+        <h1 class="bank-title">${esc(b.title)}</h1>
+        <p class="bank-sub">${n} questions${withImg ? `, ${withImg} with images` : ""}.${b.description ? " " + esc(b.description) : ""}</p>
+      </div>
+      <div class="bh-acts">
+        <div class="actions" role="group" aria-label="Study modes">
+          <button class="act primary" data-act="practice"><span class="act-c">${ic("play")}</span>Practice</button>
+          <button class="act" data-act="timed"><span class="act-c">${ic("timer")}</span>Timed</button>
+          <button class="act" data-act="shuffle"><span class="act-c">${ic("shuffle")}</span>Shuffle</button>
+          <button class="act" data-act="review"><span class="act-c">${ic("book")}</span>Review</button>
+          <button class="act" data-act="reset"><span class="act-c">${ic("reset")}</span>Reset</button>
+        </div>
+        <p class="resume-note">${sm.solved === 0 ? "Practice starts at question 1." : sm.solved === n ? "All questions answered. Review them or reset to start again." : `Practice continues from question ${resumeAt + 1}.`}
+          ${Auth.user ? `<br><span class="sync-dot"></span>Progress syncs to ${esc(Auth.user.email)}` : `<br><a href="#" id="syncIn">Sign in</a> to save progress across devices.`}</p>
+      </div>
+      <div class="prog-card">
+        <div class="prog-top">
+          <div><div class="prog-label">Progress</div>
+          <div class="prog-big">${Math.round(pct * 100)}% complete</div>
+          <div class="prog-small">${sm.solved} of ${n} questions solved${sm.solved ? `, ${Math.round(sm.ok / sm.solved * 100)}% correct` : ""}</div></div>
+          ${ring(pct, 108, 10, true, "1.35rem")}
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="stat-l">Correct</div><div class="stat-v good">${sm.ok}</div></div>
+          <div class="stat"><div class="stat-l">Incorrect</div><div class="stat-v bad">${sm.no}</div></div>
+          <div class="stat"><div class="stat-l">Bookmarked</div><div class="stat-v">${sm.marks}</div></div>
+        </div>
+      </div>
+    </div>
+
+    <section class="sec">
+      <h2>Focus practice</h2>
+      <div class="focus-list">
+        <button class="focus press" data-focus="incorrect" ${sm.no ? "" : "disabled"}><span class="dot bad">${ic("x")}</span><span><b>Incorrect</b><small>${sm.no} to retry</small></span></button>
+        <button class="focus press" data-focus="marked" ${sm.marks ? "" : "disabled"}><span class="dot mark">${ic("mark")}</span><span><b>Bookmarked</b><small>${sm.marks} saved</small></span></button>
+        <button class="focus press" data-focus="new" ${unatt ? "" : "disabled"}><span class="dot new">${ic("circle")}</span><span><b>Unattempted</b><small>${unatt} left</small></span></button>
+      </div>
+    </section>
+
+    ${tags.length ? `<section class="sec"><h2>Practise by topic</h2><p class="sec-sub">Questions tagged with a topic, in deck order.</p>
+      <div class="chips">${tags.map(([t, c]) => `<button class="chip press" data-tag="${esc(t)}">${esc(t.replace(/-/g, " "))}<em>${c}</em></button>`).join("")}</div></section>` : ""}
+
+    ${Auth.admin ? `<div class="manage">
+      <span class="badge admin" style="margin:0 8px 0 0;align-self:center">${ic("shield", "icon")} Admin</span>
+      <button class="btn-text press" id="aRename">Edit name</button>
+      <button class="btn-text press" id="aReplace">Replace with new ZIP</button>
+      <button class="btn-text btn-danger press" id="aDelete">Delete deck</button>
+    </div>` : ""}
+  </main>`;
+  animateRings($("#app"));
+  const si = $("#syncIn"); if (si) si.onclick = e => { e.preventDefault(); signInDialog(); };
+
+  $("#app").querySelectorAll("[data-act]").forEach(el => el.onclick = () => {
+    const a = el.dataset.act;
+    if (a === "practice") startPractice({ order: qs.map((_, i) => i), pos: sm.solved === n ? 0 : resumeAt, label: "Practice" });
+    if (a === "shuffle") shuffleDialog();
+    if (a === "timed") timedDialog();
+    if (a === "review") reviewDialog();
+    if (a === "reset") resetDialog();
+  });
+  $("#app").querySelectorAll("[data-focus]").forEach(el => el.onclick = () => {
+    const p = Prog.get(b.id), f = el.dataset.focus;
+    let order;
+    if (f === "incorrect") order = qs.map((_, i) => i).filter(i => isWrong(p, i));
+    if (f === "marked") order = qs.map((_, i) => i).filter(i => p.marks.includes(qs[i].qid));
+    if (f === "new") order = qs.map((_, i) => i).filter(i => !(qs[i].qid in p.answers));
+    if (f === "incorrect") { order.forEach(i => delete p.answers[qs[i].qid]); Prog.save(b.id, p); }
+    startPractice({ order, pos: 0, label: { incorrect: "Retry incorrect", marked: "Bookmarked", new: "Unattempted" }[f] });
+  });
+  $("#app").querySelectorAll("[data-tag]").forEach(el => el.onclick = () => {
+    const t = el.dataset.tag;
+    startPractice({ order: qs.map((_, i) => i).filter(i => qs[i].tags.includes(t)), pos: 0, label: t.replace(/-/g, " ") });
+  });
+  if (Auth.admin) {
+    $("#aRename").onclick = () => adminRename(b.deck);
+    $("#aReplace").onclick = () => adminPickZip(b.deck);
+    $("#aDelete").onclick = () => adminDelete(b.deck);
+  }
+}
+function isWrong(p, i) { const q = S.bank.questions[i], a = p.answers[q.qid]; return a !== undefined && a !== q.correctAnswerIndex; }
+function firstUnanswered(id, qs) { const p = Prog.get(id); for (let i = 0; i < qs.length; i++) if (!(qs[i].qid in p.answers)) return i; return 0; }
+
+/* ---------- Dialogs ---------- */
+function sheet(html, { bottom = false, onClose } = {}) {
+  const scrim = document.createElement("div"); scrim.className = "scrim";
+  const el = document.createElement("div"); el.className = "sheet" + (bottom ? " bottom" : ""); el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true");
+  el.innerHTML = html;
+  document.body.append(scrim, el);
+  const prevFocus = document.activeElement;
+  requestAnimationFrame(() => { scrim.classList.add("on"); el.classList.add("on"); });
+  let closed = false;
+  const close = (v) => {
+    if (closed) return; closed = true;
+    scrim.classList.remove("on"); el.classList.remove("on");
+    document.removeEventListener("keydown", key, true);
+    setTimeout(() => { scrim.remove(); el.remove(); }, 260);
+    prevFocus && prevFocus.focus && prevFocus.focus({ preventScroll: true });
+    onClose && onClose(v);
+  };
+  const key = e => {
+    if (e.key === "Escape") { e.stopPropagation(); close(); }
+    if (e.key === "Tab") {
+      const f = [...el.querySelectorAll("button,input,[href],[tabindex]:not([tabindex='-1'])")].filter(x => !x.disabled);
+      if (!f.length) return;
+      if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+    }
+  };
+  document.addEventListener("keydown", key, true);
+  scrim.onclick = () => close();
+  setTimeout(() => { const f = el.querySelector("[autofocus]") || el.querySelector("button"); f && f.focus({ preventScroll: true }); }, 30);
+  return { el, close };
+}
+function confirmDialog(title, body, okLabel = "OK", danger = false, cancelLabel = "Cancel") {
+  return new Promise(res => {
+    let val = false;
+    const s = sheet(`<h2>${esc(title)}</h2><p>${esc(body)}</p><div class="row">
+      <button class="btn btn-ghost press" data-v="0">${esc(cancelLabel)}</button>
+      <button class="btn ${danger ? "btn-ghost btn-danger" : "btn-lime"} press" data-v="1" autofocus>${esc(okLabel)}</button></div>`, { onClose: () => res(val) });
+    s.el.querySelectorAll("[data-v]").forEach(b => b.onclick = () => { val = b.dataset.v === "1"; s.close(); });
+  });
+}
+function segHtml(name, opts, cur) {
+  return `<div class="seg" data-seg="${name}">${opts.map(([v, l, dis]) => `<button type="button" data-v="${v}" aria-pressed="${String(v) === String(cur)}" ${dis ? "disabled" : ""}>${l}</button>`).join("")}</div>`;
+}
+function bindSeg(root, state) {
+  root.querySelectorAll("[data-seg]").forEach(g => g.querySelectorAll("button").forEach(b => b.onclick = () => {
+    g.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    state[g.dataset.seg] = b.dataset.v; state.onchange && state.onchange();
+  }));
+}
+function poolFor(src) {
+  const qs = S.bank.questions, p = Prog.get(S.bank.id), all = qs.map((_, i) => i);
+  if (src === "new") return all.filter(i => !(qs[i].qid in p.answers));
+  if (src === "incorrect") return all.filter(i => isWrong(p, i));
+  if (src === "marked") return all.filter(i => p.marks.includes(qs[i].qid));
+  return all;
+}
+function sourceSeg(cur) {
+  const c = k => poolFor(k).length;
+  return segHtml("src", [["all", `All (${c("all")})`], ["new", `Unattempted (${c("new")})`, !c("new")], ["incorrect", `Incorrect (${c("incorrect")})`, !c("incorrect")], ["marked", `Bookmarked (${c("marked")})`, !c("marked")]], cur);
+}
+function shuffleDialog() {
+  const st = { src: poolFor("new").length ? "new" : "all" };
+  const s = sheet(`<h2>Shuffle</h2><p>Practise in random order with answers shown as you go.</p>
+    <div class="field"><span class="lbl">Questions from</span>${sourceSeg(st.src)}</div>
+    <div class="row"><button class="btn btn-ghost press" data-x>Cancel</button><button class="btn btn-lime press" data-go autofocus>${ic("shuffle")}Start</button></div>`);
+  bindSeg(s.el, st);
+  s.el.querySelector("[data-x]").onclick = () => s.close();
+  s.el.querySelector("[data-go]").onclick = () => {
+    const order = shuffle(poolFor(st.src)), qs = S.bank.questions;
+    if (st.src === "incorrect") { const p = Prog.get(S.bank.id); order.forEach(i => delete p.answers[qs[i].qid]); Prog.save(S.bank.id, p); }
+    s.close(); startPractice({ order, pos: 0, label: "Shuffle" });
+  };
+}
+function timedDialog() {
+  const st = { src: "all", n: "20", sec: "60" };
+  const s = sheet(`<h2>Timed test</h2><p>Answers and explanations are shown after you submit. The test submits itself when time runs out.</p>
+    <div class="field"><span class="lbl">Questions from</span>${sourceSeg(st.src)}</div>
+    <div class="field"><span class="lbl">Number of questions</span><div id="nseg"></div></div>
+    <div class="field"><span class="lbl">Time per question</span>${segHtml("sec", [["36", "36 s"], ["60", "1 min"], ["90", "1.5 min"], ["120", "2 min"]], st.sec)}</div>
+    <p class="hint" id="tsum"></p>
+    <div class="row"><button class="btn btn-ghost press" data-x>Cancel</button><button class="btn btn-lime press" data-go autofocus>${ic("timer")}Start test</button></div>`);
+  const upd = () => {
+    const max = poolFor(st.src).length;
+    const opts = [10, 20, 50, 100].filter(v => v < max).map(v => [String(v), String(v)]); opts.push(["all", `All ${max}`]);
+    if (!opts.some(o => o[0] === st.n)) st.n = opts[Math.min(1, opts.length - 1)][0];
+    $("#nseg", s.el).innerHTML = segHtml("n", opts, st.n);
+    bindSeg($("#nseg", s.el), st);
+    const n = st.n === "all" ? max : +st.n;
+    $("#tsum", s.el).textContent = `${n} questions in ${fmtTime(n * st.sec)} (shuffled).`;
+  };
+  st.onchange = upd; bindSeg(s.el, st); upd();
+  s.el.querySelector("[data-x]").onclick = () => s.close();
+  s.el.querySelector("[data-go]").onclick = () => {
+    const pool = shuffle(poolFor(st.src)), n = st.n === "all" ? pool.length : Math.min(+st.n, pool.length);
+    s.close(); startTimed(pool.slice(0, n), +st.sec);
+  };
+}
+function reviewDialog() {
+  const qs = S.bank.questions, p = Prog.get(S.bank.id), all = qs.map((_, i) => i);
+  const att = all.filter(i => qs[i].qid in p.answers);
+  const st = { src: att.length ? "attempted" : "all" };
+  const c = { all: qs.length, attempted: att.length, incorrect: poolFor("incorrect").length, marked: poolFor("marked").length };
+  const s = sheet(`<h2>Review</h2><p>Read through questions with the answer and explanation already shown. Nothing you do here changes your progress.</p>
+    <div class="field"><span class="lbl">Show</span>${segHtml("src", [["attempted", `Answered (${c.attempted})`, !c.attempted], ["incorrect", `Incorrect (${c.incorrect})`, !c.incorrect], ["marked", `Bookmarked (${c.marked})`, !c.marked], ["all", `All (${c.all})`]], st.src)}</div>
+    <div class="row"><button class="btn btn-ghost press" data-x>Cancel</button><button class="btn btn-lime press" data-go autofocus>${ic("book")}Start review</button></div>`);
+  bindSeg(s.el, st);
+  s.el.querySelector("[data-x]").onclick = () => s.close();
+  s.el.querySelector("[data-go]").onclick = () => {
+    const order = st.src === "attempted" ? att : st.src === "all" ? all : poolFor(st.src);
+    s.close(); startReview(order, "Review", null);
+  };
+}
+function resetDialog() {
+  const s = sheet(`<h2>Reset progress?</h2><p>All your answers for ${esc(S.bank.title)} are cleared${Auth.user ? " on every device" : ""} and the counters go back to zero. This can't be undone.</p>
+    <label style="display:flex;align-items:center;gap:10px;margin-top:16px;font-weight:500;min-height:44px"><input type="checkbox" id="clrMarks" style="width:20px;height:20px;accent-color:var(--lime)"> Also clear bookmarks</label>
+    <div class="row"><button class="btn btn-ghost press" data-x autofocus>Cancel</button><button class="btn btn-ghost btn-danger press" data-go>Reset progress</button></div>`);
+  s.el.querySelector("[data-x]").onclick = () => s.close();
+  s.el.querySelector("[data-go]").onclick = () => {
+    const keep = !$("#clrMarks", s.el).checked, p = Prog.get(S.bank.id);
+    Prog.save(S.bank.id, { answers: {}, marks: keep ? p.marks : [], last: 0 });
+    s.close(); toast("Progress reset"); renderBank(S.bank.id);
+  };
+}
+
+/* ---------- Sessions ---------- */
+function startPractice({ order, pos = 0, label }) {
+  if (!order.length) { toast("No questions to show here."); return; }
+  S.session = { mode: "practice", order, pos, label };
+  go("#/quiz/" + encodeURIComponent(S.bank.id));
+}
+function startTimed(order, perQ) {
+  if (!order.length) { toast("No questions to show here."); return; }
+  S.session = { mode: "timed", order, pos: 0, label: "Timed test", answers: {}, perQ, total: order.length * perQ, startedAt: Date.now(), endAt: Date.now() + order.length * perQ * 1000 };
+  go("#/quiz/" + encodeURIComponent(S.bank.id));
+}
+function startReview(order, label, answers) {
+  if (!order.length) { toast("No questions to show here."); return; }
+  S.session = { mode: "review", order, pos: 0, label, answers };
+  go("#/quiz/" + encodeURIComponent(S.bank.id));
+}
+
+/* ---------- Quiz view ---------- */
+function stopTimer() { if (S.timerId) { clearInterval(S.timerId); S.timerId = null; } }
+async function renderQuiz(id) {
+  if (!S.session || !S.bank || S.bank.id !== id) { go("#/bank/" + encodeURIComponent(id)); return; }
+  const ss = S.session;
+  $("#appbar").className = "appbar quiz-bar";
+  $("#appbar").innerHTML = `<div class="appbar-in">
+    <button class="icon-btn press" id="qExit" aria-label="Leave">${ic("close")}</button>
+    <div class="qb-title"><b>${esc(ss.label)}</b><small id="qPos"></small></div>
+    ${ss.mode === "timed" ? `<span class="timer" id="timer" role="timer" aria-live="off">${ic("timer")}<span></span></span>` : ""}
+    <button class="icon-btn press only-m" id="qGridBtn" aria-label="All questions">${ic("grid")}</button>
+    <button class="icon-btn press" id="qMark" aria-label="Bookmark this question" aria-pressed="false">${ic("mark")}</button>
+  </div><div class="qprog"><i id="qBar"></i></div>`;
+  $("#app").innerHTML = `<div class="quiz"><article class="qcard" id="qcard" aria-live="polite"></article><aside class="side" id="side" aria-label="Question navigator"></aside></div>
+    <footer class="qfoot"><div class="qfoot-in">
+      <button class="btn btn-ghost press" id="qPrev">${ic("back")}Previous</button>
+      <span class="kbd-hint only-d"><kbd>A</kbd>–<kbd>D</kbd> answer &nbsp; <kbd>←</kbd><kbd>→</kbd> move &nbsp; <kbd>M</kbd> bookmark</span>
+      <span class="spacer only-m"></span>
+      <button class="btn btn-lime press" id="qNext">Next${ic("next")}</button>
+    </div></footer>`;
+  $("#qExit").onclick = exitQuiz;
+  $("#qPrev").onclick = () => move(-1);
+  $("#qNext").onclick = () => move(1);
+  $("#qMark").onclick = toggleMark;
+  $("#qGridBtn").onclick = openNavSheet;
+  if (ss.mode === "timed") { stopTimer(); tick(); S.timerId = setInterval(tick, 1000); }
+  drawQuestion();
+}
+function tick() {
+  const ss = S.session; if (!ss || ss.mode !== "timed") return stopTimer();
+  const left = (ss.endAt - Date.now()) / 1000, el = $("#timer");
+  if (el) { el.querySelector("span").textContent = fmtTime(left); el.classList.toggle("warn", left <= 60); }
+  if (left <= 0) { stopTimer(); submitTimed(true); }
+}
+function qState(i) {
+  const ss = S.session, q = S.bank.questions[i];
+  if (ss.mode === "timed") return { chosen: ss.answers[i], ok: null };
+  const ch = ss.mode === "review" && ss.answers ? ss.answers[i] : Prog.get(S.bank.id).answers[q.qid];
+  return { chosen: ch, ok: ch === undefined ? null : ch === q.correctAnswerIndex };
+}
+function isMarked(i) { return Prog.get(S.bank.id).marks.includes(S.bank.questions[i].qid); }
+
+function drawQuestion(focusTop = true) {
+  const ss = S.session, b = S.bank, i = ss.order[ss.pos], q = b.questions[i];
+  const st = qState(i), revealed = ss.mode === "review" || (ss.mode === "practice" && st.chosen !== undefined);
+  const n = ss.order.length;
+  $("#qPos").textContent = `Question ${ss.pos + 1} of ${n}`;
+  $("#qBar").style.transform = `scaleX(${(ss.pos + 1) / n})`;
+  const mk = isMarked(i); $("#qMark").setAttribute("aria-pressed", mk); $("#qMark").setAttribute("aria-label", mk ? "Remove bookmark" : "Bookmark this question");
+
+  const qImg = b.img(q.image);
+  const fig = qImg ? `<figure class="q-fig"><img src="${qImg}" alt="Image for question ${ss.pos + 1}" data-zoom="${qImg}" data-cap="Question ${ss.pos + 1}" onerror="this.parentNode.innerHTML='<div class=img-missing>Image could not load.</div>'">
+      <button class="zoom-btn press" data-zoom="${qImg}" data-cap="Question ${ss.pos + 1}">${ic("zoom")}Enlarge</button></figure>` : "";
+
+  const opts = q.options.map((o, k) => {
+    let cls = "", mark = "";
+    if (revealed) {
+      if (k === q.correctAnswerIndex) { cls = "ok"; mark = ic("check"); }
+      else if (k === st.chosen) { cls = "no"; mark = ic("x"); }
+      else cls = "dim";
+    } else if (k === st.chosen) cls = "sel";
+    return `<li><button class="opt ${cls}" data-k="${k}" ${revealed ? 'aria-disabled="true"' : ""} aria-pressed="${k === st.chosen}">
+      <span class="L">${LET[k]}</span><span>${esc(o)}</span><span class="mk">${mark}</span></button></li>`;
+  }).join("");
+
+  let verdict = "", ex = "";
+  if (revealed) {
+    if (st.chosen === undefined) verdict = `<div class="verdict skip">${ic("alert")}Not answered. The correct answer is ${LET[q.correctAnswerIndex]}.</div>`;
+    else if (st.ok) verdict = `<div class="verdict ok">${ic("check")}Correct<span class="spacer"></span>${ss.mode === "practice" ? `<button class="btn-text press" id="retry">Try again</button>` : ""}</div>`;
+    else verdict = `<div class="verdict no">${ic("x")}Incorrect. The answer is ${LET[q.correctAnswerIndex]}.<span class="spacer"></span>${ss.mode === "practice" ? `<button class="btn-text press" id="retry">Try again</button>` : ""}</div>`;
+    const exImg = b.img(q.explanationImage);
+    const exFig = exImg ? `<figure class="ex-fig"><img src="${exImg}" alt="Original figure for this question" data-zoom="${exImg}" data-cap="Original figure" loading="lazy">
+      <figcaption><span>Original figure</span><span>${esc(baseName(q.explanationImage))}</span></figcaption></figure>` : "";
+    ex = q.explanation || exFig ? `<section class="expl" id="expl" aria-label="Explanation">${renderMd(q.explanation, ss.pos, exFig)}
+      ${q.tags.length ? `<div class="tags">${q.tags.map(t => `<span class="tag">${esc(t.replace(/-/g, " "))}</span>`).join("")}</div>` : ""}</section>` : "";
+  }
+
+  $("#qcard").innerHTML = `<div class="q-meta"><span class="q-num">Q${ss.pos + 1}</span>${ss.mode !== "practice" || ss.label !== "Practice" ? `<span>Deck question ${i + 1}</span>` : ""}</div>
+    <h2 class="q-stem" style="font-family:var(--font-body);letter-spacing:0">${esc(q.question)}</h2>
+    ${fig}<ul class="opts" role="list">${opts}</ul>${verdict}${ex}`;
+
+  $("#qcard").querySelectorAll(".opt").forEach(btn => btn.onclick = () => choose(+btn.dataset.k));
+  $("#qcard").querySelectorAll("[data-zoom]").forEach(z => z.onclick = () => lightbox(z.dataset.zoom, z.dataset.cap));
+  $("#qcard").querySelectorAll(".ref").forEach(r => r.onclick = e => {
+    e.preventDefault();
+    const li = document.getElementById("r-" + r.dataset.ref); if (!li) return;
+    li.closest("details").open = true;
+    li.scrollIntoView({ block: "center", behavior: reduceMotion ? "auto" : "smooth" });
+    li.classList.add("flash"); setTimeout(() => li.classList.remove("flash"), 900);
+  });
+  const rt = $("#retry"); if (rt) rt.onclick = () => { const p = Prog.get(b.id); delete p.answers[q.qid]; Prog.save(b.id, p); drawQuestion(false); };
+
+  const last = ss.pos === n - 1;
+  $("#qPrev").disabled = ss.pos === 0; $("#qPrev").style.opacity = ss.pos === 0 ? .4 : 1; $("#qPrev").style.cursor = ss.pos === 0 ? "default" : "";
+  const nx = $("#qNext");
+  if (ss.mode === "timed" && last) nx.innerHTML = `Submit test`;
+  else if (last) nx.innerHTML = `Finish${ic("check")}`;
+  else nx.innerHTML = `Next${ic("next")}`;
+
+  if (ss.mode === "practice" && ss.label === "Practice") { const p = Prog.get(b.id); if (p.last !== ss.pos) { p.last = ss.pos; Prog.save(b.id, p); } }
+  drawSide();
+  if (focusTop) window.scrollTo({ top: 0, behavior: "auto" });
+}
+function choose(k) {
+  const ss = S.session, i = ss.order[ss.pos], q = S.bank.questions[i];
+  if (ss.mode === "review") return;
+  if (ss.mode === "timed") { ss.answers[i] = k; drawQuestion(false); return; }
+  const p = Prog.get(S.bank.id);
+  if (q.qid in p.answers) return;
+  p.answers[q.qid] = k; Prog.save(S.bank.id, p);
+  drawQuestion(false);
+  const v = $(".verdict");
+  if (v) { const r = v.getBoundingClientRect(); if (r.bottom > innerHeight - 90) window.scrollBy({ top: r.top - 90, behavior: reduceMotion ? "auto" : "smooth" }); }
+}
+function move(d) {
+  const ss = S.session, n = ss.order.length, np = ss.pos + d;
+  if (np < 0) return;
+  if (np >= n) {
+    if (ss.mode === "timed") return submitTimed(false);
+    if (ss.mode === "review") { go("#/bank/" + encodeURIComponent(S.bank.id)); toast("Review finished"); return; }
+    const p = Prog.get(S.bank.id), qs = S.bank.questions; const done = ss.order.filter(i => qs[i].qid in p.answers).length;
+    toast(done === n ? "Set finished. Nice work." : `Set finished. ${n - done} question${n - done > 1 ? "s" : ""} left unanswered.`);
+    go("#/bank/" + encodeURIComponent(S.bank.id)); return;
+  }
+  ss.pos = np; drawQuestion();
+}
+function jump(pos) { S.session.pos = pos; drawQuestion(); }
+function toggleMark() {
+  const ss = S.session, qid = S.bank.questions[ss.order[ss.pos]].qid;
+  const p = Prog.get(S.bank.id), at = p.marks.indexOf(qid);
+  if (at >= 0) p.marks.splice(at, 1); else p.marks.push(qid);
+  Prog.save(S.bank.id, p);
+  toast(at < 0 ? "Bookmarked" : "Bookmark removed", 1400);
+  drawQuestion(false);
+}
+function navCells() {
+  const ss = S.session;
+  return ss.order.map((i, pos) => {
+    const st = qState(i); let c = "";
+    if (ss.mode === "timed") c = st.chosen !== undefined ? "done" : "";
+    else if (st.chosen !== undefined) c = st.ok ? "ok" : "no";
+    if (pos === ss.pos) c += " cur";
+    if (isMarked(i)) c += " bm";
+    return `<button class="nv ${c}" data-pos="${pos}" aria-label="Question ${pos + 1}${pos === ss.pos ? ", current" : ""}">${pos + 1}</button>`;
+  }).join("");
+}
+function navSummary() {
+  const ss = S.session; let a = 0, ok = 0, no = 0;
+  ss.order.forEach(i => { const st = qState(i); if (st.chosen !== undefined) { a++; st.ok ? ok++ : no++; } });
+  if (ss.mode === "timed") return `<span><b>${a}</b> answered</span><span><b>${ss.order.length - a}</b> left</span>`;
+  return `<span><b>${ok}</b> correct</span><span><b>${no}</b> incorrect</span><span><b>${ss.order.length - a}</b> open</span>`;
+}
+function legend() {
+  const ss = S.session;
+  return `<div class="legend">${ss.mode === "timed" ? `<span><i style="background:var(--surface-3)"></i>Answered</span>` : `<span><i style="background:var(--lime-soft);outline:1px solid var(--lime)"></i>Correct</span><span><i style="background:var(--bad-soft);outline:1px solid var(--bad-line)"></i>Incorrect</span>`}<span><i style="background:var(--amber);border-radius:50%"></i>Bookmarked</span></div>`;
+}
+function drawSide() {
+  const side = $("#side"); if (!side) return;
+  const keep = side.querySelector(".navgrid")?.scrollTop || 0;
+  side.innerHTML = `<h3>Questions</h3><div class="side-stats">${navSummary()}</div><div class="navgrid">${navCells()}</div>${legend()}
+    ${S.session.mode === "timed" ? `<div class="side-foot"><button class="btn btn-lime press" id="sideSubmit">Submit test</button></div>` : ""}`;
+  const g = side.querySelector(".navgrid"); g.scrollTop = keep;
+  const cur = g.querySelector(".cur"); if (cur) { const gr = g.getBoundingClientRect(), cr = cur.getBoundingClientRect(); if (cr.top < gr.top || cr.bottom > gr.bottom) g.scrollTop += cr.top - gr.top - gr.height / 2; }
+  g.querySelectorAll(".nv").forEach(b => b.onclick = () => jump(+b.dataset.pos));
+  const sb = $("#sideSubmit"); if (sb) sb.onclick = () => submitTimed(false);
+}
+function openNavSheet() {
+  const s = sheet(`<h2>Questions</h2><div class="side-stats">${navSummary()}</div><div class="navgrid">${navCells()}</div>${legend()}
+    ${S.session.mode === "timed" ? `<div class="row"><button class="btn btn-lime press" data-sub style="width:100%">Submit test</button></div>` : ""}`, { bottom: true });
+  s.el.querySelectorAll(".nv").forEach(b => b.onclick = () => { s.close(); jump(+b.dataset.pos); });
+  const sb = s.el.querySelector("[data-sub]"); if (sb) sb.onclick = () => { s.close(); submitTimed(false); };
+  const cur = s.el.querySelector(".cur"); cur && setTimeout(() => cur.scrollIntoView({ block: "center" }), 20);
+}
+async function exitQuiz() {
+  const ss = S.session;
+  if (ss.mode === "timed") {
+    const ok = await confirmDialog("Leave the test?", "Answers from this test are discarded and won't count towards your progress.", "Leave test", true, "Keep going");
+    if (!ok) return;
+  }
+  stopTimer();
+  go("#/bank/" + encodeURIComponent(S.bank.id));
+}
+async function submitTimed(auto) {
+  const ss = S.session; if (!ss || ss.mode !== "timed" || ss.submitted) return;
+  if (!auto) {
+    const un = ss.order.filter(i => ss.answers[i] === undefined).length;
+    const ok = await confirmDialog("Submit test?", un ? `${un} question${un > 1 ? "s are" : " is"} unanswered and will be marked as skipped.` : "All questions are answered.", "Submit", false, "Keep working");
+    if (!ok) return;
+  }
+  stopTimer();
+  ss.submitted = true;
+  const qs = S.bank.questions, p = Prog.get(S.bank.id);
+  let ok = 0, no = 0, skip = 0;
+  ss.order.forEach(i => { const a = ss.answers[i]; if (a === undefined) skip++; else { p.answers[qs[i].qid] = a; a === qs[i].correctAnswerIndex ? ok++ : no++; } });
+  Prog.save(S.bank.id, p);
+  S.result = { ok, no, skip, n: ss.order.length, used: Math.min(ss.total, (Date.now() - ss.startedAt) / 1000), order: ss.order, answers: { ...ss.answers }, auto };
+  if (auto) toast("Time is up. Your test was submitted.");
+  go("#/results/" + encodeURIComponent(S.bank.id));
+}
+
+/* ---------- Results ---------- */
+function renderResults(id) {
+  stopTimer();
+  const r = S.result;
+  if (!r || !S.bank || S.bank.id !== id) { go("#/bank/" + encodeURIComponent(id)); return; }
+  appbarHome();
+  const pct = r.n ? r.ok / r.n : 0;
+  const msg = pct >= .8 ? "Excellent work." : pct >= .6 ? "Good result. Review the misses to lock them in." : "Worth another pass. The explanations will help.";
+  $("#app").innerHTML = `<main><div class="res">
+    ${ring(pct, 160, 12, true, "2.2rem")}
+    <h1>You scored ${r.ok} of ${r.n}</h1><p>${msg}</p>
+    <div class="res-grid">
+      <div><b style="color:var(--lime-ink)">${r.ok}</b><span>Correct</span></div>
+      <div><b style="color:var(--bad)">${r.no}</b><span>Incorrect</span></div>
+      <div><b>${r.skip}</b><span>Skipped</span></div>
+      <div><b>${fmtTime(r.used)}</b><span>Time used</span></div>
+    </div>
+    <div class="res-actions">
+      <button class="btn btn-lime press" id="rvAll">${ic("book")}Review answers</button>
+      ${r.no + r.skip ? `<button class="btn btn-ghost press" id="rvMiss">Review misses only</button>` : ""}
+      <button class="btn btn-ghost press" id="rvBack">Back to deck</button>
+    </div></div></main>`;
+  animateRings($("#app"));
+  $("#rvAll").onclick = () => startReview(r.order, "Test review", r.answers);
+  const m = $("#rvMiss"); if (m) m.onclick = () => startReview(r.order.filter(i => r.answers[i] !== S.bank.questions[i].correctAnswerIndex), "Missed questions", r.answers);
+  $("#rvBack").onclick = () => go("#/bank/" + encodeURIComponent(id));
+}
+
+/* ---------- Lightbox ---------- */
+function lightbox(src, cap) {
+  const el = document.createElement("div"); el.className = "lightbox"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "Enlarged image");
+  el.innerHTML = `<div class="lb-bar"><span class="lb-cap">${esc(cap || "")}</span>
+    <button class="icon-btn press" data-z aria-label="Zoom">${ic("zoom")}</button>
+    <button class="icon-btn press" data-c aria-label="Close" autofocus>${ic("close")}</button></div>
+    <div class="lb-stage"><img src="${src}" alt="${esc(cap || "Enlarged image")}"></div>`;
+  document.body.appendChild(el); document.body.style.overflow = "hidden";
+  requestAnimationFrame(() => el.classList.add("on"));
+  const stage = el.querySelector(".lb-stage");
+  const close = () => { el.classList.remove("on"); document.removeEventListener("keydown", key, true); document.body.style.overflow = ""; setTimeout(() => el.remove(), 200); };
+  const zoom = () => stage.classList.toggle("z");
+  const key = e => { if (e.key === "Escape") { e.stopPropagation(); close(); } };
+  document.addEventListener("keydown", key, true);
+  el.querySelector("[data-c]").onclick = close;
+  el.querySelector("[data-z]").onclick = zoom;
+  stage.querySelector("img").onclick = e => { e.stopPropagation(); zoom(); };
+  stage.onclick = e => { if (e.target === stage) close(); };
+  setTimeout(() => el.querySelector("[data-c]").focus(), 30);
+}
+
+/* ---------- Keyboard ---------- */
+document.addEventListener("keydown", e => {
+  if (route().name !== "quiz" || !S.session) return;
+  if (document.querySelector(".sheet,.lightbox") || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (/input|textarea|select/i.test(e.target.tagName)) return;
+  const k = e.key.toLowerCase();
+  const map = { "1": 0, "2": 1, "3": 2, "4": 3, "5": 4, a: 0, b: 1, c: 2, d: 3, e: 4 };
+  if (k === "arrowright" || (k === "enter" && e.target === document.body) || k === "n") { e.preventDefault(); move(1); }
+  else if (k === "arrowleft" || k === "p") { e.preventDefault(); move(-1); }
+  else if (k === "m") { toggleMark(); }
+  else if (k in map) {
+    const q = S.bank.questions[S.session.order[S.session.pos]];
+    if (map[k] < q.options.length) choose(map[k]);
+  }
+});
+
+/* ---------- Render ---------- */
+async function render() {
+  const r = route();
+  if (r.name !== "quiz") stopTimer();
+  if (r.name === "bank" && r.id) return renderBank(r.id);
+  if (r.name === "quiz" && r.id) return renderQuiz(r.id);
+  if (r.name === "results" && r.id) return renderResults(r.id);
+  closeBank();
+  renderHome();
+}
+window.addEventListener("beforeunload", e => { if (S.session && S.session.mode === "timed" && !S.session.submitted && route().name === "quiz") { e.preventDefault(); e.returnValue = ""; } });
+
+(async function init() {
+  $("#app").innerHTML = `<div class="loading"><div class="spin"></div>Loading…</div>`;
+  try {
+    await Auth.init();
+    await loadDecks();
+    if (Auth.user) { try { await Sync.pullAll(); } catch (e) { console.warn(e); } }
+  } catch (e) { S.error = e.status === 0 ? e.message : "Please try again in a minute."; console.error(e); }
+  render();
+})();
+</script>
+</body>
+</html>
