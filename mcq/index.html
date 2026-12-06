@@ -185,6 +185,14 @@ main{max-width:var(--maxw);margin:0 auto;padding:28px 20px 72px}
 .timer.warn{background:var(--bad-soft);color:var(--bad)}
 :fullscreen body,:-webkit-full-screen body{background-attachment:scroll}
 .fs-btn[hidden]{display:none}
+.aa{font-family:var(--font-display);font-weight:700;font-size:1.05rem;line-height:1;letter-spacing:-.02em}
+.aa small{font-size:.72em;margin-left:1px}
+.zoom-menu{position:fixed;right:12px;z-index:65;display:flex;align-items:center;gap:6px;padding:6px;border-radius:16px;background:var(--surface);border:1px solid var(--line);box-shadow:0 16px 40px -12px rgba(0,0,0,.45);animation:rise 160ms var(--ease-out)}
+.zoom-menu button{min-width:48px;height:44px;border-radius:12px;background:var(--surface-2);font-family:var(--font-display);font-weight:700;font-size:1.05rem;color:var(--ink)}
+.zoom-menu button:disabled{opacity:.35}
+.zoom-menu .zr{min-width:0;padding:0 12px;font-family:var(--font-body);font-size:.85rem;font-weight:600;color:var(--ink-2);background:transparent}
+#zoomVal{min-width:48px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums;font-size:.95rem}
+@media (max-width:640px){.appbar-in{gap:4px}.brand{gap:7px}.brand img{width:34px}.brand-name{font-size:1rem}.zoom-btn-top{width:40px}}
 .qtime{height:4px;background:transparent}
 .qtime i{display:block;height:100%;background:var(--lime);transform-origin:left;transition:transform 200ms linear,background-color 200ms ease}
 .qtime.warn i{background:var(--bad)}
@@ -498,24 +506,59 @@ const FS = {
    Android/Chrome: navigator.vibrate patterns.
    iPhone (Safari has no vibrate API): toggling a hidden iOS "switch" control gives a system haptic tick. */
 const Haptics = {
-  sw: null,
+  ios: /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1),
+  // iOS 18+: toggling a native switch control plays the system haptic. It must run inside the tap.
   iosTick() {
     try {
-      if (!this.sw) {
-        const l = document.createElement("label");
-        l.setAttribute("aria-hidden", "true");
-        l.style.cssText = "position:fixed;left:-9999px;top:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none";
-        l.innerHTML = '<input type="checkbox" switch tabindex="-1">';
-        document.body.appendChild(l); this.sw = l;
-      }
-      this.sw.click();
+      const label = document.createElement("label");
+      label.ariaHidden = "true";
+      label.style.display = "none";
+      const input = document.createElement("input");
+      input.type = "checkbox";
+      input.setAttribute("switch", "");
+      label.appendChild(input);
+      document.head.appendChild(label);
+      label.click();
+      document.head.removeChild(label);
     } catch (e) {}
   },
   play(kind) {
+    if (this.ios) {
+      this.iosTick();
+      if (kind === "no") { this.iosTick(); setTimeout(() => this.iosTick(), 140); }
+      return;
+    }
     const pat = { ok: [18], no: [40, 60, 40], tap: [10], timeout: [70] }[kind] || [10];
-    if (navigator.vibrate) { try { navigator.vibrate(pat); } catch (e) {} return; }
-    this.iosTick();
-    if (kind === "no") setTimeout(() => this.iosTick(), 120);
+    if (navigator.vibrate) { try { navigator.vibrate(pat); } catch (e) {} }
+  }
+};
+
+/* ---------- Text size (zoom) ---------- */
+const Zoom = {
+  steps: [0.8, 0.9, 1, 1.1, 1.2, 1.35, 1.5],
+  get() { const v = parseFloat(localStorage.getItem("ss-mcq-zoom")); return this.steps.includes(v) ? v : 1; },
+  apply() { const v = this.get(), a = $("#app"); if (a) a.style.zoom = v === 1 ? "" : String(v); const l = $("#zoomVal"); if (l) l.textContent = Math.round(v * 100) + "%"; },
+  step(d) {
+    const i = Math.max(0, Math.min(this.steps.length - 1, this.steps.indexOf(this.get()) + d));
+    try { localStorage.setItem("ss-mcq-zoom", this.steps[i]); } catch (e) {}
+    this.apply();
+    const m = $("#zoomMenu"); if (m) { m.querySelector("[data-z='-1']").disabled = i === 0; m.querySelector("[data-z='1']").disabled = i === this.steps.length - 1; }
+  },
+  btn() { return `<button class="icon-btn press only-m zoom-btn-top" id="zoomBtn" aria-label="Text size" aria-haspopup="true"><span class="aa">A<small>A</small></span></button>`; },
+  bind() {
+    const b = $("#zoomBtn"); if (!b) return;
+    b.onclick = e => {
+      e.stopPropagation();
+      if ($("#zoomMenu")) { $("#zoomMenu").remove(); return; }
+      const r = b.getBoundingClientRect();
+      const m = document.createElement("div"); m.id = "zoomMenu"; m.className = "zoom-menu"; m.setAttribute("role", "group"); m.setAttribute("aria-label", "Text size");
+      m.style.top = (r.bottom + 8) + "px";
+      m.innerHTML = `<button class="press" data-z="-1" aria-label="Smaller">A&minus;</button><span id="zoomVal"></span><button class="press" data-z="1" aria-label="Larger">A+</button><button class="press zr" data-z="0" aria-label="Reset size">Reset</button>`;
+      document.body.appendChild(m);
+      m.querySelectorAll("[data-z]").forEach(x => x.onclick = ev => { ev.stopPropagation(); const d = +x.dataset.z; if (d) this.step(d); else { try { localStorage.removeItem("ss-mcq-zoom"); } catch (e) {} this.apply(); this.step(0); } });
+      this.step(0);
+      setTimeout(() => document.addEventListener("click", function off(ev) { if (!m.contains(ev.target)) { m.remove(); document.removeEventListener("click", off); } }), 0);
+    };
   }
 };
 
@@ -682,6 +725,7 @@ const S = { decks: [], bank: null, session: null, timerId: null, cache: new Map(
 
 /* ---------- Utilities ---------- */
 function toast(msg, ms = 3200) {
+  if (FS.el() || FS.standalone()) return;   // keep full-screen mode clean
   const el = document.createElement("div");
   el.className = "toast"; el.textContent = msg;
   $("#toasts").appendChild(el);
@@ -959,9 +1003,10 @@ function appbarHome() {
     <div class="spacer"></div>
     <a class="back-site" href="/">Main site</a>
     ${themeBtn()}
+    ${Zoom.btn()}
     <span id="acctSlot">${acctBtn()}</span>
   </div>`;
-  bindTheme(); bindAcct();
+  bindTheme(); bindAcct(); Zoom.bind(); Zoom.apply();
 }
 function acctBtn() {
   if (S.error) return "";
@@ -1302,6 +1347,7 @@ async function renderQuiz(id) {
     <button class="icon-btn press fs-btn" id="qFs" aria-label="${FS.el() ? "Exit full screen" : "Full screen"}" ${FS.supported() && !FS.standalone() ? "" : "hidden"}>${ic(FS.el() ? "shrink" : "expand")}</button>
     <button class="icon-btn press only-m" id="qGridBtn" aria-label="All questions">${ic("grid")}</button>
     <button class="icon-btn press" id="qMark" aria-label="Bookmark this question" aria-pressed="false">${ic("mark")}</button>
+    ${Zoom.btn()}
   </div><div class="qprog"><i id="qBar"></i></div>${ss.mode === "timed" ? `<div class="qtime" id="qTime"><i id="qTimeBar"></i></div>` : ""}`;
   $("#app").innerHTML = `<div class="quiz"><article class="qcard" id="qcard" aria-live="polite"></article><aside class="side" id="side" aria-label="Question navigator"></aside></div>
     <footer class="qfoot"><div class="qfoot-in">
@@ -1316,6 +1362,7 @@ async function renderQuiz(id) {
   $("#qMark").onclick = toggleMark;
   $("#qGridBtn").onclick = openNavSheet;
   $("#qFs").onclick = () => FS.toggle();
+  Zoom.bind(); Zoom.apply();
   if (ss.mode === "timed") { $("#qPrev").style.display = "none"; $(".kbd-hint") && ($(".kbd-hint").innerHTML = "<kbd>A</kbd>–<kbd>D</kbd> answer &nbsp; <kbd>→</kbd> skip"); stopTimer(); if (!ss.qStart) ss.qStart = Date.now(); tick(); S.timerId = setInterval(tick, 200); }
   drawQuestion();
 }
