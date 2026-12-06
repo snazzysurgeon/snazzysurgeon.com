@@ -1741,7 +1741,7 @@ function drawQuestion(focusTop = true) {
   }
 
   const canEdit = Auth.admin && b.id !== "mix" && ss.mode !== "timed";
-  $("#qcard").innerHTML = `<div class="q-meta"><span class="q-num">Q${ss.pos + 1}</span>${b.id === "mix" ? `<span class="q-deck">${esc(q.dt)} · Q${q.dn + 1}</span>` : ss.mode !== "practice" || ss.label !== "Practice" ? `<span>Deck question ${i + 1}</span>` : ""}${canEdit ? `<span class="spacer"></span><button class="btn-text btn-danger press q-del" id="delQ">${ic("x")}Delete question</button>` : ""}</div>
+  $("#qcard").innerHTML = `<div class="q-meta"><span class="q-num">Q${ss.pos + 1}</span>${b.id === "mix" ? "" : ss.mode !== "practice" || ss.label !== "Practice" ? `<span>Deck question ${i + 1}</span>` : ""}${canEdit ? `<span class="spacer"></span><button class="btn-text btn-danger press q-del" id="delQ">${ic("x")}Delete question</button>` : ""}</div>
     <h2 class="q-stem" style="font-family:var(--font-body);letter-spacing:0">${esc(q.question)}</h2>
     ${fig}<ul class="opts" role="list">${opts}</ul>${verdict}${ex}`;
 
