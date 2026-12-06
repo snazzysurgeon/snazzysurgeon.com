@@ -178,6 +178,13 @@ main{max-width:var(--maxw);margin:0 auto;padding:28px 20px 72px}
 .qb-title small{color:var(--ink-3);font-size:.84rem;font-variant-numeric:tabular-nums}
 .timer{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 12px;border-radius:999px;background:var(--surface-2);font-weight:600;font-variant-numeric:tabular-nums;font-size:.95rem}
 .timer.warn{background:var(--bad-soft);color:var(--bad)}
+.qtime{height:4px;background:transparent}
+.qtime i{display:block;height:100%;background:var(--lime);transform-origin:left;transition:transform 200ms linear,background-color 200ms ease}
+.qtime.warn i{background:var(--bad)}
+.nv.skip{background:var(--bad-soft);color:var(--bad);opacity:.75}
+.nv[disabled]{cursor:default}
+.opt.sel.locked{transform:scale(.985)}
+.timeup{position:fixed;left:50%;top:84px;transform:translateX(-50%);z-index:40;background:var(--bad);color:#fff;font-weight:600;padding:8px 16px;border-radius:999px;box-shadow:var(--shadow);animation:rise 200ms var(--ease-out)}
 .qprog{height:3px;background:var(--surface-3)}
 .qprog i{display:block;height:100%;background:var(--lime);transform-origin:left;transition:transform 240ms var(--ease-out)}
 .quiz{max-width:var(--maxw);margin:0 auto;padding:24px 20px 140px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
@@ -445,6 +452,31 @@ const ic = (id, cls = "icon") => `<svg class="${cls}" aria-hidden="true"><use hr
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const LET = ["A", "B", "C", "D", "E", "F", "G", "H"];
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- Haptics ----------
+   Android/Chrome: navigator.vibrate patterns.
+   iPhone (Safari has no vibrate API): toggling a hidden iOS "switch" control gives a system haptic tick. */
+const Haptics = {
+  sw: null,
+  iosTick() {
+    try {
+      if (!this.sw) {
+        const l = document.createElement("label");
+        l.setAttribute("aria-hidden", "true");
+        l.style.cssText = "position:fixed;left:-9999px;top:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none";
+        l.innerHTML = '<input type="checkbox" switch tabindex="-1">';
+        document.body.appendChild(l); this.sw = l;
+      }
+      this.sw.click();
+    } catch (e) {}
+  },
+  play(kind) {
+    const pat = { ok: [18], no: [40, 60, 40], tap: [10], timeout: [70] }[kind] || [10];
+    if (navigator.vibrate) { try { navigator.vibrate(pat); } catch (e) {} return; }
+    this.iosTick();
+    if (kind === "no") setTimeout(() => this.iosTick(), 120);
+  }
+};
 
 /* ---------- API ---------- */
 async function api(path, opts = {}) {
@@ -1147,7 +1179,7 @@ function shuffleDialog() {
 }
 function timedDialog() {
   const st = { src: "all", n: "20", sec: "60" };
-  const s = sheet(`<h2>Timed test</h2><p>Answers and explanations are shown after you submit. The test submits itself when time runs out.</p>
+  const s = sheet(`<h2>Timed test</h2><p>Each question has its own timer. Choosing an answer moves you straight to the next question; if the time runs out, the question is skipped and left unanswered. Answers and explanations are shown at the end.</p>
     <div class="field"><span class="lbl">Questions from</span>${sourceSeg(st.src)}</div>
     <div class="field"><span class="lbl">Number of questions</span><div id="nseg"></div></div>
     <div class="field"><span class="lbl">Time per question</span>${segHtml("sec", [["36", "36 s"], ["60", "1 min"], ["90", "1.5 min"], ["120", "2 min"]], st.sec)}</div>
@@ -1160,7 +1192,7 @@ function timedDialog() {
     $("#nseg", s.el).innerHTML = segHtml("n", opts, st.n);
     bindSeg($("#nseg", s.el), st);
     const n = st.n === "all" ? max : +st.n;
-    $("#tsum", s.el).textContent = `${n} questions in ${fmtTime(n * st.sec)} (shuffled).`;
+    $("#tsum", s.el).textContent = `${n} questions, ${fmtTime(+st.sec)} each (up to ${fmtTime(n * st.sec)} in total, shuffled).`;
   };
   st.onchange = upd; bindSeg(s.el, st); upd();
   s.el.querySelector("[data-x]").onclick = () => s.close();
@@ -1204,7 +1236,7 @@ function startPractice({ order, pos = 0, label }) {
 }
 function startTimed(order, perQ) {
   if (!order.length) { toast("No questions to show here."); return; }
-  S.session = { mode: "timed", order, pos: 0, label: "Timed test", answers: {}, perQ, total: order.length * perQ, startedAt: Date.now(), endAt: Date.now() + order.length * perQ * 1000 };
+  S.session = { mode: "timed", order, pos: 0, label: "Timed test", answers: {}, used: {}, perQ, total: order.length * perQ, startedAt: Date.now(), qStart: Date.now(), maxPos: 0 };
   go("#/quiz/" + encodeURIComponent(S.bank.id));
 }
 function startReview(order, label, answers) {
@@ -1225,7 +1257,7 @@ async function renderQuiz(id) {
     ${ss.mode === "timed" ? `<span class="timer" id="timer" role="timer" aria-live="off">${ic("timer")}<span></span></span>` : ""}
     <button class="icon-btn press only-m" id="qGridBtn" aria-label="All questions">${ic("grid")}</button>
     <button class="icon-btn press" id="qMark" aria-label="Bookmark this question" aria-pressed="false">${ic("mark")}</button>
-  </div><div class="qprog"><i id="qBar"></i></div>`;
+  </div><div class="qprog"><i id="qBar"></i></div>${ss.mode === "timed" ? `<div class="qtime" id="qTime"><i id="qTimeBar"></i></div>` : ""}`;
   $("#app").innerHTML = `<div class="quiz"><article class="qcard" id="qcard" aria-live="polite"></article><aside class="side" id="side" aria-label="Question navigator"></aside></div>
     <footer class="qfoot"><div class="qfoot-in">
       <button class="btn btn-ghost press" id="qPrev">${ic("back")}Previous</button>
@@ -1238,15 +1270,40 @@ async function renderQuiz(id) {
   $("#qNext").onclick = () => move(1);
   $("#qMark").onclick = toggleMark;
   $("#qGridBtn").onclick = openNavSheet;
-  if (ss.mode === "timed") { stopTimer(); tick(); S.timerId = setInterval(tick, 1000); }
+  if (ss.mode === "timed") { $("#qPrev").style.display = "none"; $(".kbd-hint") && ($(".kbd-hint").innerHTML = "<kbd>A</kbd>–<kbd>D</kbd> answer &nbsp; <kbd>→</kbd> skip"); stopTimer(); if (!ss.qStart) ss.qStart = Date.now(); tick(); S.timerId = setInterval(tick, 200); }
   drawQuestion();
 }
 function tick() {
-  const ss = S.session; if (!ss || ss.mode !== "timed") return stopTimer();
-  const left = (ss.endAt - Date.now()) / 1000, el = $("#timer");
-  if (el) { el.querySelector("span").textContent = fmtTime(left); el.classList.toggle("warn", left <= 60); }
-  if (left <= 0) { stopTimer(); submitTimed(true); }
+  const ss = S.session; if (!ss || ss.mode !== "timed" || ss.submitted) return stopTimer();
+  if (ss.locked || ss.pausedAt) return;
+  const left = Math.max(0, ss.perQ - (Date.now() - ss.qStart) / 1000);
+  const warn = left <= Math.min(10, ss.perQ / 3);
+  const el = $("#timer");
+  if (el) { el.querySelector("span").textContent = fmtTime(Math.ceil(left)); el.classList.toggle("warn", warn); }
+  const bar = $("#qTimeBar"); if (bar) { bar.style.transform = `scaleX(${left / ss.perQ})`; $("#qTime").classList.toggle("warn", warn); }
+  if (left <= 0) timeUp();
 }
+function timeUp() {
+  const ss = S.session; if (!ss || ss.locked) return;
+  const i = ss.order[ss.pos];
+  ss.used[i] = ss.perQ;            // full time spent, no answer recorded
+  Haptics.play("timeout");
+  const f = document.createElement("div"); f.className = "timeup"; f.textContent = "Time's up: skipped";
+  document.body.appendChild(f); setTimeout(() => f.remove(), 1100);
+  advanceTimed();
+}
+// Move to the next question in a timed test (or finish after the last one)
+function advanceTimed() {
+  const ss = S.session; if (!ss || ss.mode !== "timed" || ss.submitted) return;
+  const i = ss.order[ss.pos];
+  if (ss.used[i] === undefined) ss.used[i] = Math.min(ss.perQ, (Date.now() - ss.qStart) / 1000);
+  if (ss.pos >= ss.order.length - 1) { submitTimed(true); return; }
+  ss.pos++; ss.maxPos = Math.max(ss.maxPos, ss.pos); ss.qStart = Date.now();
+  drawQuestion(); tick();
+}
+// Pause the per-question clock while a dialog is open
+function pauseTimed() { const ss = S.session; if (ss && ss.mode === "timed" && !ss.pausedAt) ss.pausedAt = Date.now(); }
+function resumeTimed() { const ss = S.session; if (ss && ss.mode === "timed" && ss.pausedAt) { ss.qStart += Date.now() - ss.pausedAt; ss.pausedAt = 0; tick(); } }
 function qState(i) {
   const ss = S.session, q = S.bank.questions[i];
   if (ss.mode === "timed") return { chosen: ss.answers[i], ok: null };
@@ -1308,7 +1365,7 @@ function drawQuestion(focusTop = true) {
   const last = ss.pos === n - 1;
   $("#qPrev").disabled = ss.pos === 0; $("#qPrev").style.opacity = ss.pos === 0 ? .4 : 1; $("#qPrev").style.cursor = ss.pos === 0 ? "default" : "";
   const nx = $("#qNext");
-  if (ss.mode === "timed" && last) nx.innerHTML = `Submit test`;
+  if (ss.mode === "timed") nx.innerHTML = last ? `Skip &amp; finish` : `Skip${ic("next")}`;
   else if (last) nx.innerHTML = `Finish${ic("check")}`;
   else nx.innerHTML = `Next${ic("next")}`;
 
@@ -1319,16 +1376,28 @@ function drawQuestion(focusTop = true) {
 function choose(k) {
   const ss = S.session, i = ss.order[ss.pos], q = S.bank.questions[i];
   if (ss.mode === "review") return;
-  if (ss.mode === "timed") { ss.answers[i] = k; drawQuestion(false); return; }
+  if (ss.mode === "timed") {
+    if (ss.locked || ss.pausedAt || ss.answers[i] !== undefined) return;
+    ss.answers[i] = k; ss.used[i] = Math.min(ss.perQ, (Date.now() - ss.qStart) / 1000);
+    ss.locked = true;
+    Haptics.play("tap");     // neutral: correctness stays hidden until the test ends
+    drawQuestion(false);
+    const b = $(`.opt[data-k="${k}"]`); if (b) b.classList.add("locked");
+    setTimeout(() => { ss.locked = false; advanceTimed(); }, 380);
+    return;
+  }
   const p = Prog.get(S.bank.id);
   if (q.qid in p.answers) return;
   p.answers[q.qid] = k; Prog.save(S.bank.id, p);
+  Haptics.play(k === q.correctAnswerIndex ? "ok" : "no");
   drawQuestion(false);
   const v = $(".verdict");
   if (v) { const r = v.getBoundingClientRect(); if (r.bottom > innerHeight - 90) window.scrollBy({ top: r.top - 90, behavior: reduceMotion ? "auto" : "smooth" }); }
 }
 function move(d) {
-  const ss = S.session, n = ss.order.length, np = ss.pos + d;
+  const ss = S.session;
+  if (ss.mode === "timed") { if (d > 0 && !ss.locked && !ss.pausedAt) advanceTimed(); return; }
+  const n = ss.order.length, np = ss.pos + d;
   if (np < 0) return;
   if (np >= n) {
     if (ss.mode === "timed") return submitTimed(false);
@@ -1339,7 +1408,7 @@ function move(d) {
   }
   ss.pos = np; drawQuestion();
 }
-function jump(pos) { S.session.pos = pos; drawQuestion(); }
+function jump(pos) { if (S.session.mode === "timed") return; S.session.pos = pos; drawQuestion(); }
 function toggleMark() {
   const ss = S.session, qid = S.bank.questions[ss.order[ss.pos]].qid;
   const p = Prog.get(S.bank.id), at = p.marks.indexOf(qid);
@@ -1352,28 +1421,28 @@ function navCells() {
   const ss = S.session;
   return ss.order.map((i, pos) => {
     const st = qState(i); let c = "";
-    if (ss.mode === "timed") c = st.chosen !== undefined ? "done" : "";
+    if (ss.mode === "timed") c = st.chosen !== undefined ? "done" : pos < ss.pos ? "skip" : "";
     else if (st.chosen !== undefined) c = st.ok ? "ok" : "no";
     if (pos === ss.pos) c += " cur";
     if (isMarked(i)) c += " bm";
-    return `<button class="nv ${c}" data-pos="${pos}" aria-label="Question ${pos + 1}${pos === ss.pos ? ", current" : ""}">${pos + 1}</button>`;
+    return `<button class="nv ${c}" data-pos="${pos}" ${ss.mode === "timed" ? "disabled" : ""} aria-label="Question ${pos + 1}${pos === ss.pos ? ", current" : ""}">${pos + 1}</button>`;
   }).join("");
 }
 function navSummary() {
   const ss = S.session; let a = 0, ok = 0, no = 0;
   ss.order.forEach(i => { const st = qState(i); if (st.chosen !== undefined) { a++; st.ok ? ok++ : no++; } });
-  if (ss.mode === "timed") return `<span><b>${a}</b> answered</span><span><b>${ss.order.length - a}</b> left</span>`;
+  if (ss.mode === "timed") { const sk = ss.order.filter((i, pos) => pos < ss.pos && ss.answers[i] === undefined).length; return `<span><b>${a}</b> answered</span><span><b>${sk}</b> skipped</span><span><b>${ss.order.length - ss.pos}</b> left</span>`; }
   return `<span><b>${ok}</b> correct</span><span><b>${no}</b> incorrect</span><span><b>${ss.order.length - a}</b> open</span>`;
 }
 function legend() {
   const ss = S.session;
-  return `<div class="legend">${ss.mode === "timed" ? `<span><i style="background:var(--surface-3)"></i>Answered</span>` : `<span><i style="background:var(--lime-soft);outline:1px solid var(--lime)"></i>Correct</span><span><i style="background:var(--bad-soft);outline:1px solid var(--bad-line)"></i>Incorrect</span>`}<span><i style="background:var(--amber);border-radius:50%"></i>Bookmarked</span></div>`;
+  return `<div class="legend">${ss.mode === "timed" ? `<span><i style="background:var(--surface-3)"></i>Answered</span><span><i style="background:var(--bad-soft)"></i>Skipped</span>` : `<span><i style="background:var(--lime-soft);outline:1px solid var(--lime)"></i>Correct</span><span><i style="background:var(--bad-soft);outline:1px solid var(--bad-line)"></i>Incorrect</span>`}<span><i style="background:var(--amber);border-radius:50%"></i>Bookmarked</span></div>`;
 }
 function drawSide() {
   const side = $("#side"); if (!side) return;
   const keep = side.querySelector(".navgrid")?.scrollTop || 0;
   side.innerHTML = `<h3>Questions</h3><div class="side-stats">${navSummary()}</div><div class="navgrid">${navCells()}</div>${legend()}
-    ${S.session.mode === "timed" ? `<div class="side-foot"><button class="btn btn-lime press" id="sideSubmit">Submit test</button></div>` : ""}`;
+    ${S.session.mode === "timed" ? `<div class="side-foot"><button class="btn btn-ghost press" id="sideSubmit">End test now</button></div>` : ""}`;
   const g = side.querySelector(".navgrid"); g.scrollTop = keep;
   const cur = g.querySelector(".cur"); if (cur) { const gr = g.getBoundingClientRect(), cr = cur.getBoundingClientRect(); if (cr.top < gr.top || cr.bottom > gr.bottom) g.scrollTop += cr.top - gr.top - gr.height / 2; }
   g.querySelectorAll(".nv").forEach(b => b.onclick = () => jump(+b.dataset.pos));
@@ -1381,7 +1450,8 @@ function drawSide() {
 }
 function openNavSheet() {
   const s = sheet(`<h2>Questions</h2><div class="side-stats">${navSummary()}</div><div class="navgrid">${navCells()}</div>${legend()}
-    ${S.session.mode === "timed" ? `<div class="row"><button class="btn btn-lime press" data-sub style="width:100%">Submit test</button></div>` : ""}`, { bottom: true });
+    ${S.session.mode === "timed" ? `<div class="row"><button class="btn btn-ghost press" data-sub style="width:100%">End test now</button></div>` : ""}`, { bottom: true, onClose: () => resumeTimed() });
+  pauseTimed();
   s.el.querySelectorAll(".nv").forEach(b => b.onclick = () => { s.close(); jump(+b.dataset.pos); });
   const sb = s.el.querySelector("[data-sub]"); if (sb) sb.onclick = () => { s.close(); submitTimed(false); };
   const cur = s.el.querySelector(".cur"); cur && setTimeout(() => cur.scrollIntoView({ block: "center" }), 20);
@@ -1389,8 +1459,9 @@ function openNavSheet() {
 async function exitQuiz() {
   const ss = S.session;
   if (ss.mode === "timed") {
+    pauseTimed();
     const ok = await confirmDialog("Leave the test?", "Answers from this test are discarded and won't count towards your progress.", "Leave test", true, "Keep going");
-    if (!ok) return;
+    if (!ok) { resumeTimed(); return; }
   }
   stopTimer();
   go("#/bank/" + encodeURIComponent(S.bank.id));
@@ -1398,9 +1469,12 @@ async function exitQuiz() {
 async function submitTimed(auto) {
   const ss = S.session; if (!ss || ss.mode !== "timed" || ss.submitted) return;
   if (!auto) {
+    pauseTimed();
     const un = ss.order.filter(i => ss.answers[i] === undefined).length;
-    const ok = await confirmDialog("Submit test?", un ? `${un} question${un > 1 ? "s are" : " is"} unanswered and will be marked as skipped.` : "All questions are answered.", "Submit", false, "Keep working");
-    if (!ok) return;
+    const ok = await confirmDialog("End the test now?", un ? `${un} question${un > 1 ? "s are" : " is"} unanswered and will be marked as skipped.` : "All questions are answered.", "End test", false, "Keep going");
+    if (!ok) { resumeTimed(); return; }
+    const cur = ss.order[ss.pos];
+    if (ss.used[cur] === undefined) ss.used[cur] = Math.min(ss.perQ, ((ss.pausedAt || Date.now()) - ss.qStart) / 1000);
   }
   stopTimer();
   ss.submitted = true;
@@ -1408,8 +1482,8 @@ async function submitTimed(auto) {
   let ok = 0, no = 0, skip = 0;
   ss.order.forEach(i => { const a = ss.answers[i]; if (a === undefined) skip++; else { p.answers[qs[i].qid] = a; a === qs[i].correctAnswerIndex ? ok++ : no++; } });
   Prog.save(S.bank.id, p);
-  S.result = { ok, no, skip, n: ss.order.length, used: Math.min(ss.total, (Date.now() - ss.startedAt) / 1000), order: ss.order, answers: { ...ss.answers }, auto };
-  if (auto) toast("Time is up. Your test was submitted.");
+  S.result = { ok, no, skip, n: ss.order.length, used: Object.values(ss.used).reduce((a, b) => a + b, 0), order: ss.order, answers: { ...ss.answers }, auto };
+  if (auto) toast("Test finished.");
   go("#/results/" + encodeURIComponent(S.bank.id));
 }
 
