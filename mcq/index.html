@@ -89,7 +89,7 @@ main{max-width:var(--maxw);margin:0 auto;padding:28px 20px 72px}
 @media (hover:hover) and (pointer:fine){.btn-lime:hover{background:var(--lime-strong)}}
 .btn-ghost{border:1px solid var(--line);background:var(--surface);color:var(--ink)}
 @media (hover:hover) and (pointer:fine){.btn-ghost:hover{border-color:var(--ink-3)}}
-.btn-text{min-height:40px;padding:0 10px;border-radius:10px;color:var(--ink-2);font-weight:600;font-size:.92rem}
+.btn-text{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 10px;border-radius:10px;color:var(--ink-2);font-weight:600;font-size:.92rem;line-height:1}
 @media (hover:hover) and (pointer:fine){.btn-text:hover{background:var(--surface-2);color:var(--ink)}}
 .btn-danger{color:var(--bad)}
 .icon-btn{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:var(--ink-2)}
@@ -130,7 +130,9 @@ main{max-width:var(--maxw);margin:0 auto;padding:28px 20px 72px}
 .ring span{position:absolute;font-family:var(--font-display);font-weight:600;letter-spacing:-.02em}
 
 /* ---------- Bank page ---------- */
-.crumb{display:flex;align-items:center;gap:6px;margin:-6px 0 18px}
+.crumb{display:flex;align-items:center;justify-content:flex-start;gap:6px;margin:-6px 0 18px -6px}
+.crumb .btn-text{padding-left:6px}
+.crumb .btn-text .icon{width:20px;height:20px;display:block}
 .bank-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);grid-template-areas:"head prog" "acts prog";gap:0 40px;align-items:start}
 .bh-head{grid-area:head}.bh-acts{grid-area:acts}.prog-card{grid-area:prog}
 .q-tile{width:88px;height:88px;border-radius:28px;background:var(--lime);color:var(--on-lime);display:grid;place-items:center;font-family:var(--font-display);font-weight:700;font-size:2.6rem;box-shadow:0 14px 34px -16px color-mix(in srgb,var(--lime) 90%,transparent)}
@@ -177,10 +179,32 @@ main{max-width:var(--maxw);margin:0 auto;padding:28px 20px 72px}
 .manage{display:flex;gap:6px;flex-wrap:wrap;margin-top:36px;padding-top:18px;border-top:1px solid var(--line)}
 
 /* ---------- Quiz ---------- */
-.quiz-bar .appbar-in{gap:6px}
+/* ---------- Top bar fit ---------- */
+.quiz-bar .appbar-in{gap:6px;padding:0 12px}
+.quiz-bar .icon-btn{width:42px;height:42px;flex:none;border-radius:13px}
+.quiz-bar .timer{flex:none}
+.icon-btn.only-m{justify-content:center;align-items:center}
+.qb-pos .short{display:none}
 .qb-title{min-width:0;flex:1;display:flex;flex-direction:column;line-height:1.2;padding-left:4px}
 .qb-title b{font-family:var(--font-display);font-weight:600;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.qb-title small{color:var(--ink-3);font-size:.84rem;font-variant-numeric:tabular-nums}
+.qb-title small{color:var(--ink-3);font-size:.84rem;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:480px){
+  .quiz-bar .appbar-in{gap:2px;padding:0 6px}
+  .quiz-bar .icon-btn{width:38px;height:38px;border-radius:12px}
+  .quiz-bar .icon-btn .icon{width:19px;height:19px}
+  .quiz-bar .aa{font-size:.98rem}
+  .qb-title{padding-left:2px}
+  .qb-title b{font-size:.95rem}
+  .qb-title small{font-size:.8rem}
+  .quiz-bar .timer{height:32px;padding:0 9px;gap:4px;font-size:.88rem}
+  .quiz-bar .timer .icon{width:16px;height:16px}
+}
+@media (max-width:380px){
+  .quiz-bar .icon-btn{width:34px;height:34px}
+  .quiz-bar .icon-btn .icon{width:18px;height:18px}
+  .qb-pos .long{display:none}.qb-pos .short{display:inline}
+  .quiz-bar .timer{padding:0 7px}.quiz-bar .timer .icon{display:none}
+}
 .timer{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 12px;border-radius:999px;background:var(--surface-2);font-weight:600;font-variant-numeric:tabular-nums;font-size:.95rem}
 .timer.warn{background:var(--bad-soft);color:var(--bad)}
 :fullscreen body,:-webkit-full-screen body{background-attachment:scroll}
@@ -1365,7 +1389,7 @@ async function renderQuiz(id) {
   $("#appbar").className = "appbar quiz-bar";
   $("#appbar").innerHTML = `<div class="appbar-in">
     <button class="icon-btn press" id="qExit" aria-label="Leave">${ic("close")}</button>
-    <div class="qb-title"><b>${esc(ss.label)}</b><small id="qPos"></small></div>
+    <div class="qb-title"><b>${esc(ss.label)}</b><small id="qPos" class="qb-pos"></small></div>
     ${ss.mode === "timed" ? `<span class="timer" id="timer" role="timer" aria-live="off">${ic("timer")}<span></span></span>` : ""}
     <button class="icon-btn press only-m" id="qGridBtn" aria-label="All questions">${ic("grid")}</button>
     <button class="icon-btn press" id="qMark" aria-label="Bookmark this question" aria-pressed="false">${ic("mark")}</button>
@@ -1430,7 +1454,7 @@ function drawQuestion(focusTop = true) {
   const ss = S.session, b = S.bank, i = ss.order[ss.pos], q = b.questions[i];
   const st = qState(i), revealed = ss.mode === "review" || (ss.mode === "practice" && st.chosen !== undefined);
   const n = ss.order.length;
-  $("#qPos").textContent = `Question ${ss.pos + 1} of ${n}`;
+  $("#qPos").innerHTML = `<span class="long">Question ${ss.pos + 1} of ${n}</span><span class="short">${ss.pos + 1} / ${n}</span>`;
   $("#qBar").style.transform = `scaleX(${(ss.pos + 1) / n})`;
   const mk = isMarked(i); $("#qMark").setAttribute("aria-pressed", mk); $("#qMark").setAttribute("aria-label", mk ? "Remove bookmark" : "Bookmark this question");
 
