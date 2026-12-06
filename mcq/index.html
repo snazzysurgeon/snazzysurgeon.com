@@ -67,7 +67,7 @@ h1,h2,h3{font-family:var(--font-display);letter-spacing:-.02em;margin:0;line-hei
 .press:active{transform:scale(.97)}
 
 /* ---------- App bar ---------- */
-.appbar{position:sticky;top:0;z-index:30;padding-top:env(safe-area-inset-top,0px);background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+.appbar{position:sticky;top:0;z-index:30;padding-top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--line)}
 .appbar-in{max-width:var(--maxw);margin:0 auto;height:64px;display:flex;align-items:center;gap:12px;padding:0 20px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);min-width:0}
 .brand img{width:40px;height:auto}
@@ -185,6 +185,12 @@ main{max-width:var(--maxw);margin:0 auto;padding:28px 20px 72px}
 .timer.warn{background:var(--bad-soft);color:var(--bad)}
 :fullscreen body,:-webkit-full-screen body{background-attachment:scroll}
 .fs-btn[hidden]{display:none}
+.steps{margin:14px 0 0;padding-left:22px;color:var(--ink-2)}
+.steps li{margin:8px 0;line-height:1.5}
+.banner.install{margin-top:22px}
+.opts li{position:relative}
+.hap{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:0;z-index:2;cursor:pointer;border-radius:var(--r-md)}
+.opts li:has(.hap:active) .opt{transform:scale(.985)}
 .aa{font-family:var(--font-display);font-weight:700;font-size:1.05rem;line-height:1;letter-spacing:-.02em}
 .aa small{font-size:.72em;margin-left:1px}
 .zoom-menu{position:fixed;right:12px;z-index:65;display:flex;align-items:center;gap:6px;padding:6px;border-radius:16px;background:var(--surface);border:1px solid var(--line);box-shadow:0 16px 40px -12px rgba(0,0,0,.45);animation:rise 160ms var(--ease-out)}
@@ -495,6 +501,21 @@ const FS = {
   },
   toggle() { if (this.el()) this.exit(); else this.enter(); }
 };
+/* Home-screen app: opens full screen with no browser bars and no "swipe to exit" banner */
+const Install = {
+  evt: null,
+  show() { return matchMedia("(pointer: coarse)").matches && !FS.standalone(); },
+  async run() {
+    if (this.evt) { this.evt.prompt(); try { await this.evt.userChoice; } catch (e) {} this.evt = null; return; }
+    const steps = Haptics.ios
+      ? `<ol class="steps"><li>Tap the <b>Share</b> button in Safari's toolbar.</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Open <b>SS MCQs</b> from your home screen.</li></ol>`
+      : `<ol class="steps"><li>Tap the <b>⋮</b> menu in Chrome.</li><li>Tap <b>Add to Home screen</b> (or <b>Install app</b>).</li><li>Open <b>SS MCQs</b> from your home screen.</li></ol>`;
+    const s = sheet(`<h2>Full-screen app</h2><p>Add the MCQ Bank to your home screen. It then opens full screen, without the browser bars.</p>${steps}
+      <div class="row"><button class="btn btn-lime press" data-x autofocus>Got it</button></div>`);
+    s.el.querySelector("[data-x]").onclick = () => s.close();
+  }
+};
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); Install.evt = e; });
 ["fullscreenchange", "webkitfullscreenchange"].forEach(ev => document.addEventListener(ev, () => {
   const b = $("#qFs"); if (!b) return;
   const on = !!FS.el();
@@ -522,10 +543,11 @@ const Haptics = {
       document.head.removeChild(label);
     } catch (e) {}
   },
-  play(kind) {
+  // direct = the user's finger already hit a real switch (that tap itself played the haptic)
+  play(kind, direct) {
     if (this.ios) {
-      this.iosTick();
-      if (kind === "no") { this.iosTick(); setTimeout(() => this.iosTick(), 140); }
+      if (!direct) this.iosTick();             // older iOS (up to 26.4) only
+      if (kind === "no") setTimeout(() => this.iosTick(), 140);
       return;
     }
     const pat = { ok: [18], no: [40, 60, 40], tap: [10], timeout: [70] }[kind] || [10];
@@ -1059,6 +1081,9 @@ function renderHome() {
     </section>
     ${guestBanner}
     ${live.length ? `<div class="bank-list">${live.map(tile).join("")}</div>` : `<div class="empty"><h2>No decks yet</h2><p class="sec-sub">New question decks will appear here. Check back soon.</p></div>`}
+    ${Install.show() ? `<div class="banner install"><div class="drop-ic">${ic("expand")}</div>
+      <div><b>Practise in full screen</b><small>Add the MCQ Bank to your home screen to open it full screen, without browser bars.</small></div>
+      <button class="btn btn-ghost press" id="installBtn">Add to Home Screen</button></div>` : ""}
     ${Auth.admin ? `<section class="admin-sec"><h2>${ic("shield")} Admin</h2>
       ${dropZone()}
       ${drafts.length ? `<p class="sec-sub" style="margin-top:18px">Unfinished uploads (only you can see these):</p><div class="chips">${drafts.map(d => `<button class="chip press" data-draft="${esc(d.id)}">${esc(d.title)}<em>Delete</em></button>`).join("")}</div>` : ""}
@@ -1067,6 +1092,7 @@ function renderHome() {
   $("#app").querySelectorAll("[data-open]").forEach(b => b.onclick = () => go("#/bank/" + encodeURIComponent(b.dataset.open)));
   $("#app").querySelectorAll("[data-draft]").forEach(b => b.onclick = () => adminDelete(S.decks.find(d => d.id === b.dataset.draft)));
   const bs = $("#bannerSignIn"); if (bs) bs.onclick = signInDialog;
+  const ib = $("#installBtn"); if (ib) ib.onclick = () => Install.run();
   if (Auth.admin) bindDrop();
   animateRings($("#app"));
 }
@@ -1318,19 +1344,16 @@ function resetDialog() {
 function startPractice({ order, pos = 0, label }) {
   if (!order.length) { toast("No questions to show here."); return; }
   S.session = { mode: "practice", order, pos, label };
-  FS.enter();
   go("#/quiz/" + encodeURIComponent(S.bank.id));
 }
 function startTimed(order, perQ) {
   if (!order.length) { toast("No questions to show here."); return; }
   S.session = { mode: "timed", order, pos: 0, label: "Timed test", answers: {}, used: {}, perQ, total: order.length * perQ, startedAt: Date.now(), qStart: Date.now(), maxPos: 0 };
-  FS.enter();
   go("#/quiz/" + encodeURIComponent(S.bank.id));
 }
 function startReview(order, label, answers) {
   if (!order.length) { toast("No questions to show here."); return; }
   S.session = { mode: "review", order, pos: 0, label, answers };
-  FS.enter();
   go("#/quiz/" + encodeURIComponent(S.bank.id));
 }
 
@@ -1344,7 +1367,6 @@ async function renderQuiz(id) {
     <button class="icon-btn press" id="qExit" aria-label="Leave">${ic("close")}</button>
     <div class="qb-title"><b>${esc(ss.label)}</b><small id="qPos"></small></div>
     ${ss.mode === "timed" ? `<span class="timer" id="timer" role="timer" aria-live="off">${ic("timer")}<span></span></span>` : ""}
-    <button class="icon-btn press fs-btn" id="qFs" aria-label="${FS.el() ? "Exit full screen" : "Full screen"}" ${FS.supported() && !FS.standalone() ? "" : "hidden"}>${ic(FS.el() ? "shrink" : "expand")}</button>
     <button class="icon-btn press only-m" id="qGridBtn" aria-label="All questions">${ic("grid")}</button>
     <button class="icon-btn press" id="qMark" aria-label="Bookmark this question" aria-pressed="false">${ic("mark")}</button>
     ${Zoom.btn()}
@@ -1361,7 +1383,6 @@ async function renderQuiz(id) {
   $("#qNext").onclick = () => move(1);
   $("#qMark").onclick = toggleMark;
   $("#qGridBtn").onclick = openNavSheet;
-  $("#qFs").onclick = () => FS.toggle();
   Zoom.bind(); Zoom.apply();
   if (ss.mode === "timed") { $("#qPrev").style.display = "none"; $(".kbd-hint") && ($(".kbd-hint").innerHTML = "<kbd>A</kbd>–<kbd>D</kbd> answer &nbsp; <kbd>→</kbd> skip"); stopTimer(); if (!ss.qStart) ss.qStart = Date.now(); tick(); S.timerId = setInterval(tick, 200); }
   drawQuestion();
@@ -1424,8 +1445,10 @@ function drawQuestion(focusTop = true) {
       else if (k === st.chosen) { cls = "no"; mark = ic("x"); }
       else cls = "dim";
     } else if (k === st.chosen) cls = "sel";
+    const hap = Haptics.ios && !revealed && !(ss.mode === "timed" && st.chosen !== undefined)
+      ? `<input type="checkbox" switch class="hap" data-k="${k}" tabindex="-1" aria-hidden="true">` : "";
     return `<li><button class="opt ${cls}" data-k="${k}" ${revealed ? 'aria-disabled="true"' : ""} aria-pressed="${k === st.chosen}">
-      <span class="L">${LET[k]}</span><span>${esc(o)}</span><span class="mk">${mark}</span></button></li>`;
+      <span class="L">${LET[k]}</span><span>${esc(o)}</span><span class="mk">${mark}</span></button>${hap}</li>`;
   }).join("");
 
   let verdict = "", ex = "";
@@ -1445,6 +1468,8 @@ function drawQuestion(focusTop = true) {
     ${fig}<ul class="opts" role="list">${opts}</ul>${verdict}${ex}`;
 
   $("#qcard").querySelectorAll(".opt").forEach(btn => btn.onclick = () => choose(+btn.dataset.k));
+  // iPhone: the tap lands on a real switch, which plays the system haptic (iOS 26.5+ only allows this)
+  $("#qcard").querySelectorAll(".hap").forEach(sw => sw.onclick = () => choose(+sw.dataset.k, true));
   $("#qcard").querySelectorAll("[data-zoom]").forEach(z => z.onclick = () => lightbox(z.dataset.zoom, z.dataset.cap));
   $("#qcard").querySelectorAll(".ref").forEach(r => r.onclick = e => {
     e.preventDefault();
@@ -1466,14 +1491,14 @@ function drawQuestion(focusTop = true) {
   drawSide();
   if (focusTop) window.scrollTo({ top: 0, behavior: "auto" });
 }
-function choose(k) {
+function choose(k, viaSwitch) {
   const ss = S.session, i = ss.order[ss.pos], q = S.bank.questions[i];
   if (ss.mode === "review") return;
   if (ss.mode === "timed") {
     if (ss.locked || ss.pausedAt || ss.answers[i] !== undefined) return;
     ss.answers[i] = k; ss.used[i] = Math.min(ss.perQ, (Date.now() - ss.qStart) / 1000);
     ss.locked = true;
-    Haptics.play("tap");     // neutral: correctness stays hidden until the test ends
+    Haptics.play("tap", viaSwitch);     // neutral: correctness stays hidden until the test ends
     drawQuestion(false);
     const b = $(`.opt[data-k="${k}"]`); if (b) b.classList.add("locked");
     setTimeout(() => { ss.locked = false; advanceTimed(); }, 380);
@@ -1482,7 +1507,7 @@ function choose(k) {
   const p = Prog.get(S.bank.id);
   if (q.qid in p.answers) return;
   p.answers[q.qid] = k; Prog.save(S.bank.id, p);
-  Haptics.play(k === q.correctAnswerIndex ? "ok" : "no");
+  Haptics.play(k === q.correctAnswerIndex ? "ok" : "no", viaSwitch);
   drawQuestion(false);
   const v = $(".verdict");
   if (v) { const r = v.getBoundingClientRect(); if (r.bottom > innerHeight - 90) window.scrollBy({ top: r.top - 90, behavior: reduceMotion ? "auto" : "smooth" }); }
