@@ -18,8 +18,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <script>
-  // Apply the saved theme before first paint to avoid a flash.
-  (function(){try{var t=localStorage.getItem('ss-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='dark';}})();
+  // The MCQ Bank always opens in light mode (the toggle still switches it for this visit).
+  document.documentElement.dataset.theme = 'light';
 </script>
 <style>
 :root{
@@ -299,7 +299,7 @@ main{max-width:var(--maxw);margin:0 auto;padding:28px 20px 72px}
 .expl ol li::marker{color:var(--lime-ink);font-weight:600}
 .expl hr{border:0;border-top:1px solid var(--line);margin:18px 0}
 .expl blockquote{margin:12px 0;padding:4px 0 4px 14px;border-left:3px solid var(--line);color:var(--ink-2)}
-.callout{margin:14px 0;padding:12px 14px;border-radius:var(--r-sm);border:1px solid var(--co);border-left-width:4px;background:color-mix(in srgb,var(--co) 11%,transparent)}
+.callout{margin:14px 0;padding:12px 16px;border-radius:0 14px 14px 0;border:0;border-left:4px solid var(--co);background:color-mix(in srgb,var(--co) 14%,var(--surface))}
 .callout .co-t{display:flex;align-items:center;gap:8px;font-family:var(--font-display);font-weight:700;font-size:.95rem;color:var(--co-ink,var(--ink));margin-bottom:4px}
 .callout .co-t .icon{width:18px;height:18px;color:var(--co)}
 .callout .co-b>:first-child{margin-top:0}.callout .co-b>:last-child{margin-bottom:0}
@@ -1735,7 +1735,7 @@ function drawQuestion(focusTop = true) {
     else verdict = `<div class="verdict no">${ic("x")}Incorrect. The answer is ${LET[q.correctAnswerIndex]}.<span class="spacer"></span>${ss.mode === "practice" ? `<button class="btn-text press" id="retry">Try again</button>` : ""}</div>`;
     const exImg = imgUrl(q, q.explanationImage);
     const exFig = exImg ? `<figure class="ex-fig"><img src="${exImg}" alt="Original figure for this question" data-zoom="${exImg}" data-cap="Original figure" loading="lazy">
-      <figcaption><span>Original figure</span><span>${esc(baseName(q.explanationImage))}</span></figcaption></figure>` : "";
+      </figure>` : "";
     ex = q.explanation || exFig ? `<section class="expl" id="expl" aria-label="Explanation">${renderMd(q.explanation, ss.pos, exFig)}
       ${q.tags.length ? `<div class="tags">${q.tags.map(t => `<span class="tag">${esc(t.replace(/-/g, " "))}</span>`).join("")}</div>` : ""}</section>` : "";
   }
