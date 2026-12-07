@@ -1745,9 +1745,9 @@ function drawQuestion(focusTop = true) {
     <h2 class="q-stem" style="font-family:var(--font-body);letter-spacing:0">${stemHtml(q, ss.pos)}</h2>
     ${fig}<ul class="opts" role="list">${opts}</ul>${verdict}${ex}`;
 
-  $("#qcard").querySelectorAll(".opt").forEach(btn => btn.onclick = () => choose(+btn.dataset.k));
+  const optsEl = $("#qcard .opts"), tg = { moved: false }; const haps = () => optsEl.querySelectorAll(".hap"); if (optsEl) { optsEl.addEventListener("touchstart", e => { const p = e.touches[0]; clearTimeout(tg.t); tg.x = p.clientX; tg.y = p.clientY; tg.moved = e.touches.length > 1; haps().forEach(s => s.disabled = false); }, { passive: true }); optsEl.addEventListener("touchmove", e => { const p = e.touches[0]; if (!tg.moved && (e.touches.length > 1 || Math.hypot(p.clientX - tg.x, p.clientY - tg.y) > 10)) { tg.moved = true; haps().forEach(s => s.disabled = true); } }, { passive: true }); const tEnd = () => { tg.t = setTimeout(() => { tg.moved = false; haps().forEach(s => s.disabled = false); }, 400); }; optsEl.addEventListener("touchend", tEnd, { passive: true }); optsEl.addEventListener("touchcancel", tEnd, { passive: true }); } /* Only a tap picks an option: a swipe or scroll that starts on an option is ignored */ $("#qcard").querySelectorAll(".opt").forEach(btn => btn.onclick = () => { if (tg.moved) return; choose(+btn.dataset.k); });
   // iPhone: the tap lands on a real switch, which plays the system haptic (iOS 26.5+ only allows this)
-  $("#qcard").querySelectorAll(".hap").forEach(sw => sw.onclick = () => choose(+sw.dataset.k, true));
+  $("#qcard").querySelectorAll(".hap").forEach(sw => sw.onclick = e => { if (tg.moved) { e.preventDefault(); return; } choose(+sw.dataset.k, true); });
   $("#qcard").querySelectorAll("[data-zoom]").forEach(z => z.onclick = () => lightbox(z.dataset.zoom, z.dataset.cap));
   $("#qcard").querySelectorAll(".ref").forEach(r => r.onclick = e => {
     e.preventDefault();
