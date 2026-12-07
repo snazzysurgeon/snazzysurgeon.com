@@ -232,14 +232,14 @@ main{max-width:var(--maxw);margin:0 auto;padding:28px 20px 72px}
 .nv[disabled]{cursor:default}
 .opt.sel.locked{transform:scale(.985)}
 .timeup{position:fixed;left:50%;top:84px;transform:translateX(-50%);z-index:40;background:var(--bad);color:#fff;font-weight:600;padding:8px 16px;border-radius:999px;box-shadow:var(--shadow);animation:rise 200ms var(--ease-out)}
-.qprog{height:3px;background:var(--surface-3)}
-.qprog i{display:block;height:100%;background:var(--lime);transform-origin:left;transition:transform 240ms var(--ease-out)}
+.qprog{--p:0;position:relative;height:22px;margin:0 18px 4px} .qp-track{position:absolute;left:0;right:0;top:50%;height:5px;margin-top:-2.5px;border-radius:3px;background:var(--lime-soft)} .qp-wave{position:absolute;left:0;top:2px;height:18px;width:calc((100% - 16px) * var(--p) + 8px);background:var(--lime);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='18' viewBox='0 0 30 18'%3E%3Cpath d='M-15 9Q-7.5 16 0 9T15 9T30 9T45 9' fill='none' stroke='%23000' stroke-width='4.2' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x 0 50%/30px 18px;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='18' viewBox='0 0 30 18'%3E%3Cpath d='M-15 9Q-7.5 16 0 9T15 9T30 9T45 9' fill='none' stroke='%23000' stroke-width='4.2' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x 0 50%/30px 18px;transition:width 360ms var(--ease-out);animation:qwave 1.6s linear infinite} .qp-knob{position:absolute;top:50%;left:calc((100% - 16px) * var(--p) + 8px);width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.18),0 3px 10px rgba(0,0,0,.14);transition:left 360ms var(--ease-out)} @keyframes qwave{to{-webkit-mask-position:30px 50%;mask-position:30px 50%}} @media (prefers-reduced-motion:reduce){.qp-wave{animation:none}}
+
 .quiz{max-width:var(--maxw);margin:0 auto;padding:24px 20px 140px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
 .qcard{min-width:0;max-width:860px}
 .q-meta{display:flex;align-items:center;gap:10px;color:var(--ink-3);font-size:.9rem;font-weight:500}
 .q-num{font-family:var(--font-display);font-weight:700;color:var(--lime-ink);font-size:.95rem}
 .q-stem{font-size:clamp(1.12rem,2.1vw,1.32rem);line-height:1.5;font-weight:500;margin:10px 0 0;color:var(--ink)}
-.q-fig{margin:20px 0 0;position:relative;border-radius:var(--r-md);overflow:hidden;background:#fff;border:1px solid var(--line)}
+.q-txt{display:block} .q-inimg{display:block;margin:16px 0;border-radius:var(--r-md);overflow:hidden;background:#fff;border:1px solid var(--line)} .q-inimg img{margin:0 auto;max-height:min(58vh,560px);width:auto;object-fit:contain;cursor:zoom-in} .sheet.wide{width:min(760px,calc(100vw - 24px))} .sheet #eq{min-height:120px}.sheet #eex{min-height:280px} .ed-tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px} .ed-imgs{display:grid;gap:8px;margin-top:8px} .ed-img{display:flex;align-items:center;gap:12px;padding:8px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)} .ed-img img{width:72px;height:52px;object-fit:contain;background:#fff;border-radius:8px;flex:none} .ed-img span{flex:1;min-width:0;font-size:.88rem;color:var(--ink-2)} .ed-img .btn-text{flex:none}.q-fig{margin:20px 0 0;position:relative;border-radius:var(--r-md);overflow:hidden;background:#fff;border:1px solid var(--line)}
 .q-fig img{margin:0 auto;max-height:min(58vh,560px);width:auto;object-fit:contain;cursor:zoom-in}
 .zoom-btn{position:absolute;right:10px;bottom:10px;height:36px;padding:0 12px;border-radius:999px;background:rgba(14,21,8,.78);color:#fff;font-size:.82rem;font-weight:600;display:flex;align-items:center;gap:6px}
 .zoom-btn .icon{width:16px;height:16px}
@@ -529,7 +529,7 @@ main{max-width:var(--maxw);margin:0 auto;padding:28px 20px 72px}
   <symbol id="i-expand" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></symbol>
   <symbol id="i-shrink" viewBox="0 0 24 24"><path d="M8 3v3a2 2 0 0 1-2 2H3M16 3v3a2 2 0 0 0 2 2h3M8 21v-3a2 2 0 0 0-2-2H3M16 21v-3a2 2 0 0 1 2-2h3"/></symbol>
 <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></symbol>
-  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/></symbol>
   <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
   <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
 </svg>
@@ -864,7 +864,7 @@ function toastPersistent(msg) {
 async function loadDecks() { const d = await api("/decks"); S.decks = d.decks || []; }
 function withQids(qs) {
   const seen = {};
-  qs.forEach(q => { let k = "q" + hashStr(String(q.question).replace(/\s+/g, " ").trim().toLowerCase()); if (seen[k]) k += "_" + seen[k]++; else seen[k] = 1; q.qid = k; q.tags = Array.isArray(q.tags) ? q.tags : []; });
+  qs.forEach(q => { if (q.id) { q.qid = String(q.id); q.tags = Array.isArray(q.tags) ? q.tags : []; return; } let k = "q" + hashStr(String(q.question).replace(/\s+/g, " ").trim().toLowerCase()); if (seen[k]) k += "_" + seen[k]++; else seen[k] = 1; q.qid = k; q.tags = Array.isArray(q.tags) ? q.tags : []; });
   return qs;
 }
 // Load one deck's questions (cached per version). Each question records its deck, so progress
@@ -1064,8 +1064,8 @@ function inline(s, qid) {
 function callout(kind, titleHtml, bodyHtml) {
   return `<div class="callout c-${kind}">${titleHtml ? `<div class="co-t">${ic(CALLOUT_ICON[kind] || "book")}<span>${titleHtml}</span></div>` : ""}<div class="co-b">${bodyHtml}</div></div>`;
 }
-function renderMd(src, qid, figHtml) {
-  const ctx = { qid, fig: figHtml, figDone: false, refs: [] };
+function renderMd(src, qid, figHtml, resolve) {
+  const ctx = { qid, fig: figHtml, figDone: false, refs: [], resolve };
   let html = mdBlocks(String(src || "").replace(/\r/g, "").split("\n"), ctx, true);
   if (ctx.fig && !ctx.figDone) html += ctx.fig;
   if (ctx.refs.length) {
@@ -1101,7 +1101,7 @@ function mdBlocks(lines, ctx, top) {
   for (const raw of lines) {
     const line = raw.replace(/\s+$/, "");
     if (top && /^#{1,4}\s+references\s*$/i.test(line.trim())) { closeLists(); flushTable(); flushQuote(); inRefs = true; continue; }
-    if (inRefs) {
+if (inRefs && /^!\[[^\]]*\]\([^)\s]+\)$/.test(line.trim())) inRefs = false; if (inRefs) {
       const m = line.trim().match(/^[•\-*]?\s*\[(\d+)\]\s*(.+)$/);
       if (m) ctx.refs.push([m[1], m[2]]); else if (line.trim() && ctx.refs.length) ctx.refs[ctx.refs.length - 1][1] += " " + line.trim();
       continue;
@@ -1109,7 +1109,7 @@ function mdBlocks(lines, ctx, top) {
     if (/^\s*>/.test(line)) { closeLists(); flushTable(); (quote = quote || []).push(line.replace(/^\s*>\s?/, "")); continue; } else flushQuote();
     if (/^\s*\|/.test(line)) { closeLists(); table.push(line); continue; } else flushTable();
     if (!line.trim()) continue;
-    let m;
+    let m; if ((m = line.trim().match(/^!\[([^\]]*)\]\(([^)\s]+)\)$/))) { closeLists(); const src = inImgSrc(m[2], ctx.resolve); if (src) html += `<figure class="ex-fig"><img src="${esc(src)}" alt="${esc(m[1] || "Figure")}" data-zoom="${esc(src)}" data-cap="Figure" loading="lazy"></figure>`; continue; }
     if (/^\s*(-{3,}|\*{3,}|_{3,})\s*$/.test(line)) { closeLists(); html += "<hr>"; continue; }
     if ((m = line.match(/^(#{1,4})\s+(.*)$/))) { closeLists(); const lvl = m[1].length <= 2 ? 2 : m[1].length === 3 ? 3 : 4; html += `<h${lvl}>${inline(m[2], qid)}</h${lvl}>`; continue; }
     if ((m = line.match(/^\s*\**Correct Answer is Option\s+([A-H])\**\s*:\s*(.*)$/i))) {
@@ -1262,7 +1262,7 @@ async function renderBank(id) {
   document.title = b.title + " | SnazzySurgeon";
   const qs = b.questions, sm = Prog.summary(b.id, qs), n = qs.length;
   const pct = n ? sm.solved / n : 0, unatt = n - sm.solved;
-  const withImg = qs.filter(q => q.image).length;
+  const withImg = qs.filter(q => q.image || hasInlineImg(q.question)).length;
   const tc = {};
   qs.forEach(q => q.tags.forEach(t => tc[t] = (tc[t] || 0) + 1));
   const tags = Object.entries(tc).filter(([, c]) => c < n).sort((a, b) => b[1] - a[1]).slice(0, 18);
@@ -1340,7 +1340,7 @@ async function renderBank(id) {
     if (f === "incorrect") order = qs.map((_, i) => i).filter(i => isWrong(p, i));
     if (f === "marked") order = qs.map((_, i) => i).filter(i => p.marks.includes(qs[i].qid));
     if (f === "new") order = qs.map((_, i) => i).filter(i => !(qs[i].qid in p.answers));
-    if (f === "img") order = qs.map((_, i) => i).filter(i => qs[i].image);
+    if (f === "img") order = qs.map((_, i) => i).filter(i => qs[i].image || hasInlineImg(qs[i].question));
     if (f === "incorrect") { order.forEach(i => delete p.answers[qs[i].qid]); Prog.save(b.id, p); }
     startPractice({ order, pos: 0, label: { incorrect: "Retry incorrect", marked: "Bookmarked", new: "Unattempted", img: "Image questions" }[f] });
   });
@@ -1412,7 +1412,7 @@ function poolFor(src, qs = S.bank.questions) {
   if (src === "new") return all.filter(i => ansOf(qs[i]) === undefined);
   if (src === "incorrect") return all.filter(i => { const a = ansOf(qs[i]); return a !== undefined && a !== qs[i].correctAnswerIndex; });
   if (src === "marked") return all.filter(i => isMarkedQ(qs[i]));
-  if (src === "img") return all.filter(i => qs[i].image);
+  if (src === "img") return all.filter(i => qs[i].image || hasInlineImg(qs[i].question));
   return all;
 }
 function sourceSeg(cur) {
@@ -1505,7 +1505,7 @@ async function mixDialog() {
   const pool = () => {
     let qs = []; live.forEach(d => { if (st.decks.has(d.id)) qs = qs.concat(st.qs[d.id]); });
     let idx = poolFor(st.src, qs);
-    if (st.img) idx = idx.filter(i => qs[i].image);
+    if (st.img) idx = idx.filter(i => qs[i].image || hasInlineImg(qs[i].question));
     return idx.map(i => qs[i]);
   };
   const draw = () => {
@@ -1514,7 +1514,7 @@ async function mixDialog() {
     if (!nOpts.some(o => o[0] === st.n)) st.n = nOpts[Math.min(1, nOpts.length - 1)][0];
     $("#mixBody", s.el).innerHTML = `
       <div class="field"><span class="lbl">Decks <button type="button" class="btn-text press mix-all" data-all>${sel === live.length ? "Clear all" : "Select all"}</button></span>
-        <div class="deck-picks">${live.map(d => `<label class="pick"><input type="checkbox" data-d="${esc(d.id)}" ${st.decks.has(d.id) ? "checked" : ""}><span><b>${esc(d.title)}</b><small>${st.qs[d.id].length} questions${d.imgCount ? `, ${st.qs[d.id].filter(q => q.image).length} with images` : ""}</small></span></label>`).join("")}</div></div>
+        <div class="deck-picks">${live.map(d => `<label class="pick"><input type="checkbox" data-d="${esc(d.id)}" ${st.decks.has(d.id) ? "checked" : ""}><span><b>${esc(d.title)}</b><small>${st.qs[d.id].length} questions${d.imgCount ? `, ${st.qs[d.id].filter(q => q.image || hasInlineImg(q.question)).length} with images` : ""}</small></span></label>`).join("")}</div></div>
       <div class="field"><span class="lbl">Questions from</span>${segHtml("src", [["all", "All"], ["new", "Unattempted"], ["incorrect", "Incorrect"], ["marked", "Bookmarked"]], st.src)}</div>
       <label class="pick solo"><input type="checkbox" id="mixImg" ${st.img ? "checked" : ""}><span><b>Image-based questions only</b></span></label>
       <div class="field"><span class="lbl">Mode</span>${segHtml("mode", [["practice", "Practice"], ["timed", "Timed test"]], st.mode)}</div>
@@ -1540,7 +1540,7 @@ async function mixDialog() {
   draw();
 }
 
-/* ---------- Admin: add or delete a question (publishes a new deck version) ---------- */
+/* ---------- Images placed inside question / explanation text: a line like ![Image](img/added/x.png) ---------- */ const IMG_TOKEN_RE = /!\[([^\]]*)\]\(([^)\s]+)\)/g; const hasInlineImg = t => /!\[[^\]]*\]\([^)\s]+\)/.test(String(t || "")); const imgKeysOf = q => [q.image, q.explanationImage, ...[String(q.question || ""), String(q.explanation || "")].flatMap(t => [...t.matchAll(IMG_TOKEN_RE)].map(m => m[2]))].filter(k => k && /^img\//.test(k)); const plainText = t => String(t || "").replace(IMG_TOKEN_RE, " ").replace(/\s+/g, " ").trim(); function inImgSrc(k, resolve) { if (/^https:\/\//i.test(k)) return k; if (/^img\//.test(k) && resolve) return resolve(k); return null; } function stemHtml(q, pos) { const t = String(q.question); if (!hasInlineImg(t)) return esc(t); let out = "", last = 0; for (const m of t.matchAll(IMG_TOKEN_RE)) { const before = t.slice(last, m.index).trim(); if (before) out += `<span class="q-txt">${esc(before)}</span>`; const src = inImgSrc(m[2], k => imgUrl(q, k)); if (src) out += `<span class="q-inimg"><img src="${esc(src)}" alt="${esc(m[1] || "Image")}" data-zoom="${esc(src)}" data-cap="Question ${pos + 1}" loading="lazy"></span>`; last = m.index + m[0].length; } const rest = t.slice(last).trim(); if (rest) out += `<span class="q-txt">${esc(rest)}</span>`; return out; } /* ---------- Admin: add, edit or delete a question (publishes a new deck version) ---------- */
 async function saveDeckQuestions(deck, questions, newFiles, note) {
   const t = toastPersistent ? toastPersistent(note || "Saving…") : null;
   try {
@@ -1552,14 +1552,14 @@ async function saveDeckQuestions(deck, questions, newFiles, note) {
       }
     };
     // carry over the images the remaining questions still use
-    const keys = [...new Set(questions.flatMap(q => [q.image, q.explanationImage]).filter(Boolean))].filter(k => !newFiles.has(k));
+    const keys = [...new Set(questions.flatMap(imgKeysOf))].filter(k => !newFiles.has(k));
     let i = 0;
     const worker = async () => { while (i < keys.length) { const k = keys[i++]; const r = await fetch(imgUrl({ deck: deck.id, dv: deck.version }, k)); if (!r.ok) continue; const b = await r.blob(); await put(k, b, b.type || "image/png"); } };
     await Promise.all(Array.from({ length: Math.min(5, keys.length) }, worker));
     for (const [k, f] of newFiles) await put(k, f, f.type || "image/png");
-    const clean = questions.map(q => ({ question: q.question, options: q.options, correctAnswerIndex: q.correctAnswerIndex, explanation: q.explanation || "", image: q.image || null, explanationImage: q.explanationImage || null, tags: q.tags || [] }));
+    const clean = questions.map(q => ({ ...(q.id ? { id: q.id } : {}), question: q.question, options: q.options, correctAnswerIndex: q.correctAnswerIndex, explanation: q.explanation || "", image: q.image || null, explanationImage: q.explanationImage || null, tags: q.tags || [] }));
     await put("bank.json", new Blob([JSON.stringify({ title: deck.title, questions: clean, uploadedAt: Date.now(), source: "edited" })], { type: "application/json" }), "application/json");
-    await api(`/admin/decks/${deck.id}/commit`, { method: "POST", json: { version, count: clean.length, imgCount: new Set(clean.flatMap(q => [q.image, q.explanationImage]).filter(Boolean)).size } });
+    await api(`/admin/decks/${deck.id}/commit`, { method: "POST", json: { version, count: clean.length, imgCount: new Set(clean.flatMap(imgKeysOf)).size } });
     closeBank(); await loadDecks();
     t && t.done("Saved. Everyone now sees the updated deck.");
     return true;
@@ -1567,12 +1567,12 @@ async function saveDeckQuestions(deck, questions, newFiles, note) {
 }
 async function adminDeleteQuestion(q) {
   const deck = S.decks.find(d => d.id === q.deck); if (!deck) return;
-  const ok = await confirmDialog("Delete this question?", `"${q.question.slice(0, 120)}${q.question.length > 120 ? "…" : ""}" is removed from ${deck.title} for everyone. This can't be undone.`, "Delete question", true);
+  const ok = await confirmDialog("Delete this question?", `"${plainText(q.question).slice(0, 120)}${plainText(q.question).length > 120 ? "…" : ""}" is removed from ${deck.title} for everyone. This can't be undone.`, "Delete question", true);
   if (!ok) return;
   const rest = rawQuestions(deck).filter((_, n) => n !== q.dn);
   if (await saveDeckQuestions(deck, rest, new Map(), "Deleting question…")) go("#/bank/" + encodeURIComponent(deck.id));
 }
-function adminAddQuestion(deck) {
+function adminAddQuestion(deck) { questionEditor(deck, null, null); } function adminEditQuestion(q) { const deck = S.decks.find(d => d.id === q.deck); if (!deck) return; const raw = rawQuestions(deck)[q.dn]; if (!raw) return; questionEditor(deck, raw, q); } function questionEditor(deck, orig, bq) { const editing = !!orig; const src = orig || { question: "", options: ["", "", "", ""], correctAnswerIndex: 0, explanation: "", image: null, explanationImage: null, tags: [] }; const st = { k: String(src.correctAnswerIndex || 0), n: Math.min(6, Math.max(2, src.options.length)) }; const vals = src.options.map(String); const files = new Map(), blobs = new Map(), stamp = Date.now().toString(36); let seq = 0; const main = { q: src.image || null, e: src.explanationImage || null }; const thumb = k => { if (files.has(k)) { if (!blobs.has(k)) blobs.set(k, URL.createObjectURL(files.get(k))); return blobs.get(k); } return inImgSrc(k, kk => imgUrl({ deck: deck.id, dv: deck.version }, kk)); }; const newKey = (f, tag) => `img/added/${stamp}-${tag}${++seq}.${(f.name.split(".").pop() || "png").toLowerCase().replace(/[^a-z0-9]/g, "") || "png"}`; const note = '<span class="hint" style="margin:0;font-weight:400">'; const s = sheet(`<h2>${editing ? "Edit question" : "Add a question"}</h2><p>${editing ? "Changes" : "The new question"} will show for everyone in ${esc(deck.title)}.</p> <div class="field"><label for="eq">Question</label><textarea class="input ta" id="eq" rows="4"></textarea> <div class="ed-tools"><button type="button" class="btn-text press" data-ins="eq">${ic("image")}Insert image at cursor</button></div> <div class="ed-imgs" data-list="eq"></div></div> <div class="field"><span class="lbl">Image below the question ${note}(optional)</span><div class="ed-imgs" data-main="q"></div></div> <div class="field"><span class="lbl">Options</span><div id="aopts"></div> <div class="ed-tools"><button type="button" class="btn-text press" id="amore">${ic("plus")}Add option</button><button type="button" class="btn-text press" id="aless">${ic("x")}Remove last option</button></div></div> <div class="field"><span class="lbl">Correct answer</span><div id="akey"></div></div> <div class="field"><label for="eex">Explanation ${note}(supports **bold**, ==highlight==, &gt; [!TIP] callouts, lists and [1] references)</span></label><textarea class="input ta" id="eex" rows="12"></textarea> <div class="ed-tools"><button type="button" class="btn-text press" data-ins="eex">${ic("image")}Insert image at cursor</button></div> <div class="ed-imgs" data-list="eex"></div></div> <div class="field"><span class="lbl">Figure after the answer line ${note}(optional)</span><div class="ed-imgs" data-main="e"></div></div> <div class="field"><label for="atags">Tags ${note}(optional, comma separated)</span></label><input class="input" id="atags"></div> <p class="hint">An image inserted in the text sits on its own line, like <code>![Image](img/added/…)</code>. Move that line to move the image; delete it (or press Remove) to take the image out.</p> <input type="file" id="edFile" accept="image/*" hidden> <p class="warn-line" id="aerr" hidden></p> <div class="row"><button class="btn btn-ghost press" data-x>Cancel</button><button class="btn btn-lime press" data-go>${editing ? ic("check") + "Save changes" : ic("plus") + "Add question"}</button></div>`); s.el.classList.add("wide"); const E = sel => s.el.querySelector(sel); E("#eq").value = src.question; E("#eex").value = src.explanation || ""; E("#atags").value = (src.tags || []).join(", "); const drawOpts = () => { E("#aopts").innerHTML = Array.from({ length: st.n }, (_, k) => `<div class="aopt"><span class="L">${LET[k]}</span><input class="input" data-o="${k}" value="${esc(vals[k] || "")}" placeholder="Option ${LET[k]}"></div>`).join(""); s.el.querySelectorAll("[data-o]").forEach(x => x.oninput = () => vals[+x.dataset.o] = x.value); if (+st.k >= st.n) st.k = "0"; E("#akey").innerHTML = segHtml("k", Array.from({ length: st.n }, (_, k) => [String(k), LET[k]]), st.k); bindSeg(E("#akey"), st); E("#amore").hidden = st.n >= 6; E("#aless").hidden = st.n <= 2; }; drawOpts(); E("#amore").onclick = () => { st.n = Math.min(6, st.n + 1); drawOpts(); }; E("#aless").onclick = () => { st.n = Math.max(2, st.n - 1); vals.length = Math.min(vals.length, st.n); drawOpts(); }; const drawList = id => { const ta = E("#" + id), box = E(`[data-list="${id}"]`); const ms = [...ta.value.matchAll(IMG_TOKEN_RE)]; box.innerHTML = ms.map((m, n) => `<div class="ed-img"><img src="${esc(thumb(m[2]) || "")}" alt=""><span>Image ${n + 1} in the ${id === "eq" ? "question" : "explanation"}, at line ${ta.value.slice(0, m.index).split("\n").length}</span><button type="button" class="btn-text btn-danger press" data-rm="${n}">${ic("x")}Remove</button></div>`).join(""); box.querySelectorAll("[data-rm]").forEach(b => b.onclick = () => { const m = [...ta.value.matchAll(IMG_TOKEN_RE)][+b.dataset.rm]; if (!m) return; let a = m.index, z = m.index + m[0].length; if (ta.value[z] === "\n") z++; else if (a > 0 && ta.value[a - 1] === "\n") a--; ta.value = ta.value.slice(0, a) + ta.value.slice(z); drawList(id); }); }; ["eq", "eex"].forEach(id => { E("#" + id).addEventListener("input", () => drawList(id)); drawList(id); }); const drawMain = w => { const box = E(`[data-main="${w}"]`), k = main[w]; box.innerHTML = k ? `<div class="ed-img"><img src="${esc(thumb(k) || "")}" alt=""><span>${w === "q" ? "Shown under the question text" : "Shown after the answer line"}</span><button type="button" class="btn-text press" data-rep>${ic("image")}Replace</button><button type="button" class="btn-text btn-danger press" data-del>${ic("x")}Remove</button></div>` : `<div><button type="button" class="btn-text press" data-rep>${ic("plus")}Add image</button></div>`; box.querySelector("[data-rep]").onclick = () => pick(f => { const key = newKey(f, w); files.set(key, f); main[w] = key; drawMain(w); }); const d = box.querySelector("[data-del]"); if (d) d.onclick = () => { main[w] = null; drawMain(w); }; }; drawMain("q"); drawMain("e"); let onPick = null; const fi = E("#edFile"); const pick = cb => { onPick = cb; fi.value = ""; fi.click(); }; fi.onchange = () => { const f = fi.files[0]; if (f && onPick) onPick(f); onPick = null; }; s.el.querySelectorAll("[data-ins]").forEach(btn => { const ta = E("#" + btn.dataset.ins); btn.onclick = () => { const a = ta.selectionStart ?? ta.value.length, z = ta.selectionEnd ?? a; pick(f => { const key = newKey(f, btn.dataset.ins === "eq" ? "qi" : "ei"); files.set(key, f); const before = ta.value.slice(0, a), after = ta.value.slice(z); const tok = (before && !before.endsWith("\n") ? "\n" : "") + `![Image](${key})` + (after && !after.startsWith("\n") ? "\n" : ""); ta.value = before + tok + after; ta.focus(); const c = (before + tok).length; ta.setSelectionRange(c, c); drawList(btn.dataset.ins); }); }; }); const cleanup = () => blobs.forEach(u => URL.revokeObjectURL(u)); s.el.querySelector("[data-x]").onclick = () => { cleanup(); s.close(); }; s.el.querySelector("[data-go]").onclick = async () => { const err = m => { const e = E("#aerr"); e.textContent = m; e.hidden = false; e.scrollIntoView({ block: "nearest" }); }; const question = E("#eq").value.trim(), options = vals.slice(0, st.n).map(v => (v || "").trim()), k = +st.k; if (!plainText(question) && !hasInlineImg(question)) return err("Enter the question."); if (options.some(o => !o)) return err("Fill in every option, or remove empty ones."); let explanation = E("#eex").value.trim(); if (!editing && explanation && !/Correct Answer is Option/i.test(explanation)) explanation = `Correct Answer is Option ${LET[k]}: ${options[k]}\n\n` + explanation; if (editing && (k !== src.correctAnswerIndex || options[k] !== String(src.options[k] ?? ""))) explanation = explanation.replace(/^\**Correct Answer is Option\s+[A-H]\**\s*:.*$/im, `Correct Answer is Option ${LET[k]}: ${options[k]}`); const nq = { ...src, question, options, correctAnswerIndex: k, explanation, image: main.q, explanationImage: main.e, tags: E("#atags").value.split(",").map(t => t.trim()).filter(Boolean) }; if (editing) nq.id = src.id || bq.qid; const used = imgKeysOf(nq), upload = new Map([...files].filter(([key]) => used.includes(key))); const list = rawQuestions(deck); if (editing) list[bq.dn] = nq; else list.push(nq); const btn = s.el.querySelector("[data-go]"); btn.disabled = true; btn.style.opacity = .5; const ok = await saveDeckQuestions(deck, list, upload, editing ? "Saving changes…" : "Adding question…"); if (!ok) { btn.disabled = false; btn.style.opacity = 1; return; } cleanup(); s.close(); if (route().name === "quiz" && S.session) { const nb = await openBank(deck.id); if (nb) drawQuestion(false); else go("#/bank/" + encodeURIComponent(deck.id)); } else renderBank(deck.id); }; } function adminAddQuestionOld(deck) {
   const st = { k: "0", n: 4 };
   const s = sheet(`<h2>Add a question</h2><p>Added to ${esc(deck.title)} and shown to everyone.</p>
     <div class="field"><label for="aq">Question</label><textarea class="input ta" id="aq" rows="3"></textarea></div>
@@ -1647,7 +1647,7 @@ async function renderQuiz(id) {
     <button class="icon-btn press only-m" id="qGridBtn" aria-label="All questions">${ic("grid")}</button>
     <button class="icon-btn press" id="qMark" aria-label="Bookmark this question" aria-pressed="false">${ic("mark")}</button>
     ${Zoom.btn()}
-  </div><div class="qprog"><i id="qBar"></i></div>`;
+  </div><div class="qprog" id="qProg" role="progressbar" aria-label="Progress"><span class="qp-track"></span><span class="qp-wave"></span><span class="qp-knob"></span></div>`;
   $("#app").innerHTML = `<div class="quiz"><article class="qcard" id="qcard" aria-live="polite"></article><aside class="side" id="side" aria-label="Question navigator"></aside></div>
     <footer class="qfoot">${ss.mode === "timed" ? `<div class="qtime" id="qTime"><i id="qTimeBar"></i></div>` : ""}<div class="qfoot-in">
       <button class="btn btn-ghost press" id="qPrev">${ic("back")}Previous</button>
@@ -1708,7 +1708,7 @@ function drawQuestion(focusTop = true) {
   const st = qState(i), revealed = ss.mode === "review" || (ss.mode === "practice" && st.chosen !== undefined);
   const n = ss.order.length;
   $("#qPos").innerHTML = `<span class="long">Question ${ss.pos + 1} of ${n}</span><span class="short">${ss.pos + 1} / ${n}</span>`;
-  $("#qBar").style.transform = `scaleX(${(ss.pos + 1) / n})`;
+  const qp = $("#qProg"); qp.style.setProperty("--p", n > 1 ? ss.pos / (n - 1) : 1); qp.setAttribute("aria-valuenow", ss.pos + 1); qp.setAttribute("aria-valuemax", n);
   const mk = isMarked(i); $("#qMark").setAttribute("aria-pressed", mk); $("#qMark").setAttribute("aria-label", mk ? "Remove bookmark" : "Bookmark this question");
 
   const qImg = imgUrl(q, q.image);
@@ -1736,13 +1736,13 @@ function drawQuestion(focusTop = true) {
     const exImg = imgUrl(q, q.explanationImage);
     const exFig = exImg ? `<figure class="ex-fig"><img src="${exImg}" alt="Original figure for this question" data-zoom="${exImg}" data-cap="Original figure" loading="lazy">
       </figure>` : "";
-    ex = q.explanation || exFig ? `<section class="expl" id="expl" aria-label="Explanation">${renderMd(q.explanation, ss.pos, exFig)}
+    ex = q.explanation || exFig ? `<section class="expl" id="expl" aria-label="Explanation">${renderMd(q.explanation, ss.pos, exFig, k => imgUrl(q, k))}
       ${q.tags.length ? `<div class="tags">${q.tags.map(t => `<span class="tag">${esc(t.replace(/-/g, " "))}</span>`).join("")}</div>` : ""}</section>` : "";
   }
 
   const canEdit = Auth.admin && b.id !== "mix" && ss.mode !== "timed";
-  $("#qcard").innerHTML = `<div class="q-meta"><span class="q-num">Q${ss.pos + 1}</span>${b.id === "mix" ? "" : ss.mode !== "practice" || ss.label !== "Practice" ? `<span>Deck question ${i + 1}</span>` : ""}${canEdit ? `<span class="spacer"></span><button class="btn-text btn-danger press q-del" id="delQ">${ic("x")}Delete question</button>` : ""}</div>
-    <h2 class="q-stem" style="font-family:var(--font-body);letter-spacing:0">${esc(q.question)}</h2>
+  $("#qcard").innerHTML = `<div class="q-meta"><span class="q-num">Q${ss.pos + 1}</span>${b.id === "mix" ? "" : ss.mode !== "practice" || ss.label !== "Practice" ? `<span>Deck question ${i + 1}</span>` : ""}${canEdit ? `<span class="spacer"></span><button class="btn-text press" id="editQ">${ic("edit")}Edit</button><button class="btn-text btn-danger press q-del" id="delQ">${ic("x")}Delete</button>` : ""}</div>
+    <h2 class="q-stem" style="font-family:var(--font-body);letter-spacing:0">${stemHtml(q, ss.pos)}</h2>
     ${fig}<ul class="opts" role="list">${opts}</ul>${verdict}${ex}`;
 
   $("#qcard").querySelectorAll(".opt").forEach(btn => btn.onclick = () => choose(+btn.dataset.k));
@@ -1757,7 +1757,7 @@ function drawQuestion(focusTop = true) {
     li.classList.add("flash"); setTimeout(() => li.classList.remove("flash"), 900);
   });
   const rt = $("#retry"); if (rt) rt.onclick = () => { setAns(q, undefined); drawQuestion(false); };
-  const dq = $("#delQ"); if (dq) dq.onclick = () => adminDeleteQuestion(q);
+  const dq = $("#delQ"); if (dq) dq.onclick = () => adminDeleteQuestion(q); const eq = $("#editQ"); if (eq) eq.onclick = () => adminEditQuestion(q);
 
   const last = ss.pos === n - 1;
   $("#qPrev").disabled = ss.pos === 0; $("#qPrev").style.opacity = ss.pos === 0 ? .4 : 1; $("#qPrev").style.cursor = ss.pos === 0 ? "default" : "";
