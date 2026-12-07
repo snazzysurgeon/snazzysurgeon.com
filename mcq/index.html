@@ -505,6 +505,8 @@ main{max-width:var(--maxw);margin:0 auto;padding:28px 20px 72px}
 .mail-opt input{width:20px;height:20px;margin-top:2px;accent-color:var(--lime);flex:none}
 .mail-opt b{display:block;font-size:.95rem}.mail-opt small{display:block;color:var(--ink-3);font-size:.84rem;margin-top:2px}
 .mb-acts{display:flex;gap:8px;flex-wrap:wrap}
+.welcome .mo-acts{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:22px}
+.welcome .mo-acts .btn{font-size:.95rem}
 /* Deck tiles: MCQ + Notes squircles with lock / crown / FREE badges */
 .bank-tile{cursor:pointer}
 .bank-tile:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
@@ -747,6 +749,7 @@ async function onSignedIn(d) {
   try { await Sync.pullAll(); await Sync.adoptGuest(); } catch (e) { console.warn(e); }
   toast(`Signed in as ${d.user.name || d.user.email}. Progress now syncs.`);
   render();
+  if (route().name !== "notes" && Auth.emailOpt !== true) greet();
 }
 function accountDialog() {
   const u = Auth.user;
@@ -1244,9 +1247,6 @@ function renderHome() {
         <button class="sq" data-nts="${esc(d.id)}" ${d.notesPages ? `aria-label="Notes, ${state}"` : `disabled title="Notes coming soon" aria-label="Notes coming soon"`}><span class="sq-ic">${ic("book")}${d.notesPages ? badge : ""}</span>Notes</button>
       </div></div>`;
   };
-  const mailBanner = Auth.user && Auth.emailOpt === null ? `<div class="banner"><div class="drop-ic">${ic("book")}</div>
-      <div><b>Get new decks in your inbox?</b><small>We'll email ${esc(Auth.user.email)} when a new MCQ deck or notes are added. Nothing else, and you can unsubscribe any time.</small></div>
-      <div class="mb-acts"><button class="btn btn-ghost press" id="mailNo">No thanks</button><button class="btn btn-lime press" id="mailYes">Yes, email me</button></div></div>` : "";
   const guestBanner = !Auth.user ? `<div class="banner"><div class="drop-ic">${ic("cloud")}</div>
       <div><b>Save your progress</b><small>Sign in with Google to keep your answers and bookmarks, and resume on any device.</small></div>
       <button class="btn btn-ghost press" id="bannerSignIn">Sign in with Google</button></div>` : "";
@@ -1255,7 +1255,7 @@ function renderHome() {
       <div><h1>Plastic surgery<span>MCQ bank</span></h1>
       <p>Textbook-referenced questions with image-based items. Pick a deck to start practising.</p></div>
     </section>
-    ${guestBanner}${mailBanner}
+    ${guestBanner}
     ${live.length ? `<div class="mix-row"><button class="mix-btn press" id="mixBtn"><span class="mix-ic">${ic("shuffle")}</span><span><b>Mixed practice</b><small>Shuffle questions from all or selected decks</small></span><span class="chev">${ic("next")}</span></button></div>
     <div class="bank-list">${live.map(tile).join("")}</div>` : `<div class="empty"><h2>No decks yet</h2><p class="sec-sub">New question decks will appear here. Check back soon.</p></div>`}
     ${Install.show() ? `<div class="banner install"><div class="drop-ic">${ic("expand")}</div>
@@ -1276,7 +1276,6 @@ function renderHome() {
   $("#app").querySelectorAll("[data-nts]").forEach(b => b.onclick = e => { e.stopPropagation(); if (!Auth.user) { toast("Sign in with Google to read the notes."); return signInDialog(); } openNotes(b.dataset.nts); });
   $("#app").querySelectorAll("[data-draft]").forEach(b => b.onclick = () => adminDelete(S.decks.find(d => d.id === b.dataset.draft)));
   const bs = $("#bannerSignIn"); if (bs) bs.onclick = signInDialog;
-  const my = $("#mailYes"), mn = $("#mailNo"); if (my) my.onclick = () => setEmailOpt(true); if (mn) mn.onclick = () => setEmailOpt(false);
   const ib = $("#installBtn"); if (ib) ib.onclick = () => Install.run();
   const mb = $("#mixBtn"); if (mb) mb.onclick = mixDialog;
   if (Auth.admin) { bindDrop(); $("#aFlags").onclick = adminFlags; }
@@ -1535,6 +1534,24 @@ function resetDialog() {
   };
 }
 
+
+/* ---------- Email opt-in card (floating, styled like the founder's letter) ----------
+   Shown to signed-in users who have not said yes to emails, on every visit until they do.
+   "Not now" just closes it for this visit. The founder's letter follows it. */
+let letterShown = false;
+function mailOptCard(next) {
+  const u = Auth.user;
+  const s = sheet(`<div class="welcome"> <div class="w-mail" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 6 12 13 2 6"/><rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="M18.5 2.5v4M16.5 4.5h4"/></svg></div> <div class="w-from">Stay in the loop</div> <h2>Can I email you when something new is added?</h2> <p>Whenever I add a new MCQ deck or notes, I'll send a short note to <b>${esc(u.email)}</b>. Nothing else, and you can unsubscribe any time.</p> <div class="mo-acts"><button class="btn btn-ghost press" data-no>Not now</button><button class="btn btn-lime press" data-yes autofocus>Yes, email me</button></div></div>`,
+    { onClose: () => next && setTimeout(next, 280) });
+  s.el.classList.add("letter");
+  s.el.querySelector("[data-no]").onclick = () => s.close();
+  s.el.querySelector("[data-yes]").onclick = async () => { const b = s.el.querySelector("[data-yes]"); b.disabled = true; await setEmailOpt(true); s.close(); };
+}
+// On a visit (or right after signing in): email card first if needed, then the letter (once per visit).
+function greet() {
+  const letter = () => { if (!letterShown) { letterShown = true; welcome(); } };
+  if (Auth.user && Auth.emailOpt !== true) mailOptCard(letter); else letter();
+}
 
 /* ---------- Welcome note ---------- */
 function welcome() {
@@ -2049,7 +2066,7 @@ window.addEventListener("beforeunload", e => { if (S.session && S.session.mode =
     if (Auth.user) { try { await Sync.pullAll(); } catch (e) { console.warn(e); } }
   } catch (e) { S.error = e.status === 0 ? e.message : "Please try again in a minute."; console.error(e); }
   render();
-  if (!S.error && route().name !== "notes") welcome();
+  if (!S.error && route().name !== "notes") greet();
 })();
 </script>
 </body>
