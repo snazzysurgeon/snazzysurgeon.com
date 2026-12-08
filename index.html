@@ -110,9 +110,10 @@
        UTILITY
     ═══════════════════════════════════════════════════ */
     .container {
-      max-width: 1140px;
+      width: 100%;
+      max-width: none;
       margin: 0 auto;
-      padding: 0 24px;
+      padding: 0 clamp(24px, 5vw, 96px);
     }
     .section-eyebrow {
       display: inline-flex;
@@ -470,6 +471,8 @@
       justify-content: center;
       align-items: center;
       position: relative;
+      width: min(100%, 540px);
+      justify-self: center;
     }
     .hero-logo-wrap {
       position: relative;
@@ -529,6 +532,7 @@
       display: flex; align-items: center; justify-content: center;
       font-size: .95rem;
     }
+    .hero-chip-icon img { width: 18px; height: 18px; object-fit: contain; }
     .chip-a { top: 5%;  left: -30px;  animation: float-chip 5s ease-in-out infinite; }
     .chip-b { top: 38%; right: -40px; animation: float-chip 5s 1.5s ease-in-out infinite; }
     .chip-c { bottom: 12%; left: -20px; animation: float-chip 5s .8s ease-in-out infinite; }
@@ -1357,6 +1361,41 @@
       .mcq-feats { grid-template-columns: 1fr; }
       .mcq-cta .btn { width: 100%; }
     }
+
+    /* ═══════════════════════════════════════════════════
+       LAYOUT FITTING — fluid sizes so wide screens stay balanced
+    ═══════════════════════════════════════════════════ */
+    :root {
+      --split-gap: clamp(40px, 4vw, 80px);      /* gap between the two columns of split sections */
+      --hero-art: clamp(280px, 25vw, 500px);    /* hero logo size */
+      --avatar: clamp(240px, 20vw, 380px);      /* about photo size */
+    }
+    @media (min-width: 901px) {
+      .hero-inner  { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--split-gap); }
+      .hero-h1     { font-size: clamp(2.6rem, 1.4rem + 3.4vw, 5.25rem); }
+      .hero-sub    { font-size: clamp(1.05rem, .85rem + .4vw, 1.25rem); max-width: 46ch; }
+      .hero-visual { width: min(100%, calc(var(--hero-art) * 1.7)); }
+      .hero-logo-wrap img { width: var(--hero-art); }
+      .orbit-ring  { width: calc(var(--hero-art) * 1.19); height: calc(var(--hero-art) * 1.19); }
+
+      .about-grid  { gap: var(--split-gap); }
+      .about-avatar-ring { width: var(--avatar); height: var(--avatar); }
+      .avatar-orbit { width: calc(var(--avatar) * 1.19); height: calc(var(--avatar) * 1.19); }
+      .about-visual { width: calc(var(--avatar) * 1.45); justify-self: center; }
+      .about-grid .section-lead, .mcq-grid .section-lead { max-width: 58ch; }
+
+      .mcq-grid    { gap: var(--split-gap); }
+    }
+
+    /* Platforms on phones: compact icon + name grid */
+    @media (max-width: 640px) {
+      .platforms-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 10px; }
+      .platform-card  { padding: 14px 4px 12px; gap: 8px; border-radius: var(--r-md); }
+      .platform-card:hover { transform: none; }
+      .p-icon-wrap    { width: 44px; height: 44px; font-size: 1.25rem; }
+      .p-name         { font-size: .72rem; font-weight: 600; line-height: 1.25; }
+      .p-desc, .p-arrow { display: none; }
+    }
   </style>
 </head>
 <body>
@@ -1384,7 +1423,6 @@
     <a href="#platforms">Platforms</a>
     <a href="#content">Content</a>
     <a href="/mcq/" class="nav-mcq"><i class="fas fa-list-check"></i> MCQs</a>
-    <a href="#why">Why Us</a>
     <a href="#cta">Follow Us</a>
   </nav>
 </header>
@@ -1417,10 +1455,7 @@
           simplified, structured, and always at your fingertips.
         </p>
         <div class="hero-cta sr">
-          <a href="https://open.spotify.com/show/3dDzaR3h1OLL0jsz7pV1KM?si=df6635f30d864447" target="_blank" rel="noopener" class="btn btn-brand">
-            <i class="fab fa-spotify"></i> Listen to Podcasts
-          </a>
-          <a href="/mcq/" class="btn btn-ghost">
+          <a href="/mcq/" class="btn btn-brand">
             <i class="fas fa-list-check"></i> Practice MCQs
           </a>
           <a href="#content" class="hero-more">
@@ -1436,16 +1471,16 @@
           <img src="sslogo.svg" alt="SnazzySurgeon" />
         </div>
         <div class="hero-chip chip-a">
-          <div class="hero-chip-icon">🎙️</div>
-          New Podcast Episode
+          <div class="hero-chip-icon"><img src="icons/icon-mcqs.png" alt="" /></div>
+          Explore new MCQs
         </div>
         <div class="hero-chip chip-b">
-          <div class="hero-chip-icon">⚡</div>
-          Concept Bite
+          <div class="hero-chip-icon"><img src="icons/icon-concept-bites.png" alt="" /></div>
+          Concept Bites
         </div>
         <div class="hero-chip chip-c">
-          <div class="hero-chip-icon">📄</div>
-          Free PDF Notes
+          <div class="hero-chip-icon"><img src="icons/icon-pdfs.png" alt="" /></div>
+          Unlock new PDFs
         </div>
       </div>
 
@@ -1865,96 +1900,6 @@
 </section>
 
 <!-- ═══════════════════════════════════════════════════
-     WHY
-═══════════════════════════════════════════════════ -->
-<section id="why">
-  <div class="container">
-    <div class="why-grid">
-
-      <div class="sr sr-left">
-        <span class="section-eyebrow">Why SnazzySurgeon</span>
-        <h2 class="section-title">Surgery Education That <span class="accent">Actually Sticks</span></h2>
-        <p class="section-lead">We don't just teach surgery — we decode it. Every piece of content is built around what you need to know, not what fills a chapter.</p>
-
-        <div class="why-list">
-          <div class="why-item">
-            <div class="why-check"><i class="fas fa-check"></i></div>
-            <div>
-              <strong>Simplified Without Sacrificing Depth</strong>
-              <span>Complex concepts broken down with clinical context — no fluff, no jargon overload.</span>
-            </div>
-          </div>
-          <div class="why-item">
-            <div class="why-check"><i class="fas fa-check"></i></div>
-            <div>
-              <strong>Exam-Focused at Every Step</strong>
-              <span>Content mapped to NEET PG, FMGE, NBE, and MCh super-specialty entrance patterns.</span>
-            </div>
-          </div>
-          <div class="why-item">
-            <div class="why-check"><i class="fas fa-check"></i></div>
-            <div>
-              <strong>High-Yield Revision</strong>
-              <span>Curated to cover the 20% of surgery that earns you 80% of your exam marks.</span>
-            </div>
-          </div>
-          <div class="why-item">
-            <div class="why-check"><i class="fas fa-check"></i></div>
-            <div>
-              <strong>Created by a Practicing Surgeon</strong>
-              <span>Real clinical insight from someone who operates — not just reads from textbooks.</span>
-            </div>
-          </div>
-          <div class="why-item">
-            <div class="why-check"><i class="fas fa-check"></i></div>
-            <div>
-              <strong>Free & Accessible</strong>
-              <span>All podcast content and most revision notes are free — good education should be.</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="why-metrics sr sr-right">
-        <div class="metric-card featured">
-          <div class="metric-emoji">🎯</div>
-          <div class="metric-val" data-target="10000" data-suffix="K+">10K+</div>
-          <div class="metric-label">Medical Learners Reached Across India</div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-emoji">🎙️</div>
-          <div class="metric-val">100+</div>
-          <div class="metric-label">Podcast Episodes</div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-emoji">📚</div>
-          <div class="metric-val">50+</div>
-          <div class="metric-label">PDF Resources</div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-emoji">⭐</div>
-          <div class="metric-val">4.9</div>
-          <div class="metric-label">Average Listener Rating</div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-emoji">🎬</div>
-          <div class="metric-val">200+</div>
-          <div class="metric-label">Short-form Videos</div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-emoji">🏆</div>
-          <div class="metric-val">3+</div>
-          <div class="metric-label">Years of Consistent Content</div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-
-
-<!-- ═══════════════════════════════════════════════════
      CTA
 ═══════════════════════════════════════════════════ -->
 <section id="cta">
@@ -2044,7 +1989,6 @@
         <h4>Info</h4>
         <ul>
           <li><a href="#about">About Dr. Vasu</a></li>
-          <li><a href="#why">Why SnazzySurgeon</a></li>
           <li><a href="/legal/about.html">About us</a></li>
           <li><a href="/legal/contact.html">Contact us</a></li>
           <li><a href="/legal/pricing.html">Pricing</a></li>
