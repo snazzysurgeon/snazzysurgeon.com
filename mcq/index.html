@@ -155,10 +155,17 @@ main{max-width:var(--maxw);margin:0 auto;padding:28px clamp(20px,4vw,72px) 72px}
 .act{display:flex;flex-direction:column;align-items:center;gap:10px;font-weight:600;font-size:.92rem;color:var(--ink)}
 .act-c{width:min(78px,16vw);aspect-ratio:1;border-radius:50%;background:var(--surface-2);border:1px solid var(--line);display:grid;place-items:center;color:var(--ink);transition:transform 160ms var(--ease-out),background-color 160ms ease,border-color 160ms ease}
 .act-c .icon{width:26px;height:26px}
-.act:active .act-c{transform:scale(.95)}
+.act:not(.locked):active .act-c{transform:scale(.95)}
 .act.primary .act-c{background:var(--lime);border-color:var(--lime);color:var(--on-lime)}
 .act.primary .act-c .icon{fill:currentColor;stroke:none}
-@media (hover:hover) and (pointer:fine){.act:hover .act-c{border-color:var(--lime)}}
+.act.locked{color:#696D69}
+.act.locked .act-c{position:relative;background:#EDEFED;border-color:#DDE0DD;color:#929792}
+.act-lock{position:absolute;bottom:-1px;right:-1px;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;border:2px solid var(--bg);background:#737973;color:var(--surface)}
+.act-lock .icon{width:12px;height:12px;stroke-width:2.4}
+[data-theme="dark"] .act.locked{color:#A0A5A0}
+[data-theme="dark"] .act.locked .act-c{background:#222522;border-color:#353935;color:#858B85}
+[data-theme="dark"] .act-lock{background:#858B85}
+@media (hover:hover) and (pointer:fine){.act:not(.locked):hover .act-c{border-color:var(--lime)}}
 .resume-note{margin-top:14px;color:var(--ink-3);font-size:.9rem}
 .sec{margin-top:40px}
 .sec h2{font-size:1.2rem;font-weight:600}
@@ -172,6 +179,20 @@ main{max-width:var(--maxw);margin:0 auto;padding:28px clamp(20px,4vw,72px) 72px}
 .focus .dot.new{background:var(--surface-2);color:var(--ink-2)}
 .focus .dot.all{background:var(--lime);color:var(--on-lime)}
 .pr-list{grid-template-columns:1fr;margin-top:16px}
+.sheet-x{position:absolute;top:12px;right:12px}
+.preview-practice h2,.gmail-prompt h2{padding-right:36px}
+.preview-practice .focus{line-height:1.35;min-height:76px;text-wrap:balance}
+.preview-practice .focus b span{white-space:nowrap}
+.preview-practice .focus .chev{margin-left:auto;flex:none;width:17px}
+.preview-practice .focus .dot.all .icon{fill:currentColor;stroke:none}
+.preview-practice .dot.pro{background:var(--lime-soft);color:var(--lime-ink)}
+.report-link{min-height:44px;text-align:left}
+.gmail-prompt .draft{display:grid;gap:4px;background:var(--surface-2);padding:14px 16px;margin-top:16px;border-radius:var(--r-md);overflow-wrap:anywhere}
+.gmail-prompt .draft small{color:var(--ink-2);font-size:.88rem}
+.gmail-prompt .draft b{font-weight:600;line-height:1.35}
+.gmail-prompt a{display:flex;justify-content:center;text-decoration:none;min-height:44px}
+.gmail-prompt .btn-lime{margin-top:20px;min-height:50px}
+.gmail-prompt .btn-text{margin:6px 0 -8px}
 .focus b{display:block;font-weight:600}
 .focus small{color:var(--ink-3);font-size:.86rem}
 @media (hover:hover) and (pointer:fine){.focus:not([disabled]):hover{border-color:var(--ink-3)}}
@@ -532,15 +553,20 @@ main{max-width:var(--maxw);margin:0 auto;padding:28px clamp(20px,4vw,72px) 72px}
 .br-head{margin:18px 0 28px;max-width:640px}
 .br-head h1{font-size:clamp(2.1rem,5vw,3.2rem);font-weight:700}
 .br-head h1 span{color:var(--lime-ink)}
-.br-head p{margin:12px 0 0;color:var(--ink-2);font-size:1.05rem}
+.br-head p{margin:12px 0 0;color:var(--ink-2);font-size:1.05rem;text-wrap:balance}
 .br-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;max-width:900px}
 .br-card{position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:18px;text-align:left;padding:22px 20px;border-radius:var(--r-lg);background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);width:100%;min-height:118px}
 @media (hover:hover) and (pointer:fine){.br-card:hover{border-color:color-mix(in srgb,var(--lime) 60%,var(--line))}}
-.br-ic{width:64px;height:64px;border-radius:20px;background:var(--lime-soft);color:var(--lime-ink);display:grid;place-items:center}
-.br-ic .icon{width:32px;height:32px;stroke-width:1.8}
+.br-ic{width:64px;height:64px;border-radius:20px;background:var(--lime-soft);color:var(--lime-ink);display:grid;place-items:center;font:700 1.45rem/1 var(--font-display);letter-spacing:-.035em}
 .br-card.plastic .br-ic{background:var(--lime);color:var(--on-lime)}
 .br-card h2{font-size:1.3rem;font-weight:700}
 .br-card small{display:block;color:var(--ink-3);font-size:.92rem;margin-top:4px}
+@media (max-width:365px){
+  .br-card{padding:16px 14px;gap:12px;min-height:102px}
+  .br-ic{width:54px;height:54px;border-radius:16px;font-size:1.25rem}
+  .br-card h2{font-size:1.15rem}
+  .br-card small{font-size:.82rem}
+}
 .br-crumb{display:flex;align-items:center;gap:6px;margin:-6px 0 6px -6px}
 .lib-head .br-tag{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3);margin-bottom:10px}
 .br-move{display:flex;gap:8px;align-items:center}
@@ -576,39 +602,92 @@ main{max-width:var(--maxw);margin:0 auto;padding:28px clamp(20px,4vw,72px) 72px}
 .focus .dot.s .icon{fill:currentColor}
 .focus .dot .num{font-family:var(--font-display);font-weight:700;font-size:.8rem;letter-spacing:-.02em}
 .sub-back{margin:-6px 0 6px -8px}
-/* ---------- Pro plan (shown before starting MCQs in a locked deck) ---------- */
-.sheet.pro{width:min(560px,calc(100vw - 24px));padding:0;overflow:auto}
-.pro-top{padding:22px 24px 16px;background:linear-gradient(160deg,color-mix(in srgb,var(--lime) 26%,var(--surface)) 0%,var(--surface) 72%);border-bottom:1px solid var(--line)}
-.pro-x{position:absolute;top:12px;right:12px}
+/* ---------- Plan picker for locked decks ---------- */
+.sheet.pro{width:min(560px,calc(100vw - 24px));padding:0;overflow:auto;overscroll-behavior:contain}
+.pro-top{padding:20px 24px 16px;background:linear-gradient(160deg,color-mix(in srgb,var(--lime) 26%,var(--surface)) 0%,var(--surface) 72%);border-bottom:1px solid var(--line)}
 .pro-eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--lime-ink)}
 .pro-eyebrow .icon{width:16px;height:16px;fill:#E7B252;stroke:#B7791F}
-.sheet.pro h2{font-size:1.45rem;margin-top:10px;padding-right:30px}
-.sheet.pro .pro-top p{margin-top:6px}
-.pro-body{padding:18px 24px 24px}
-.plans{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.plan{position:relative;border-radius:18px;border:1px solid var(--line);background:var(--surface-2);padding:14px 14px 12px}
-.plan.pro-p{background:var(--surface);border:2px solid var(--lime);box-shadow:0 14px 30px -18px color-mix(in srgb,var(--lime) 90%,transparent)}
-.plan .pl-n{font-size:.82rem;font-weight:700;color:var(--ink-2);display:flex;align-items:center;gap:6px}
-.plan.pro-p .pl-n{color:var(--lime-ink)}
-.plan .pl-n .icon{width:15px;height:15px;fill:#E7B252;stroke:#B7791F}
-.plan .pl-p{font-family:var(--font-display);font-weight:700;font-size:1.7rem;letter-spacing:-.03em;line-height:1.1;margin-top:4px}
-.plan .pl-p small{font-family:var(--font-body);font-size:.78rem;font-weight:600;color:var(--ink-3);letter-spacing:0;margin-left:4px}
-.plan .pl-s{font-size:.8rem;color:var(--ink-3);margin-top:2px}
-.pl-tag{position:absolute;top:-10px;right:12px;background:var(--lime);color:var(--on-lime);font-size:.68rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:3px 8px;border-radius:999px}
-.feat{list-style:none;margin:14px 0 0;padding:0;border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.feat li{display:grid;grid-template-columns:1fr 92px 92px;align-items:center;gap:6px;padding:10px 12px;font-size:.9rem;border-top:1px solid var(--line)}
-.feat li:first-child{border-top:0;background:var(--surface-2);font-size:.75rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3);padding:8px 12px}
-.feat li>span:not(:first-child){text-align:center;font-size:.82rem;font-weight:600;color:var(--ink-2);display:flex;justify-content:center;align-items:center;line-height:1.25}
-.feat li>span:last-child{color:var(--lime-ink);background:color-mix(in srgb,var(--lime-soft) 70%,transparent);align-self:stretch;margin:-10px -12px -10px 0;padding:10px 8px}
-.feat li:first-child>span:last-child{margin:-8px -12px -8px 0;padding:8px}
-.feat .icon{width:18px;height:18px;stroke-width:2.6}
-.feat .no{color:var(--ink-3);opacity:.55}
-.pro-cta{position:sticky;bottom:0;display:grid;gap:4px;padding:14px 24px calc(14px + var(--safe-b));background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line)}
-.pro-cta .btn{width:100%;min-height:52px;font-size:1.02rem}
-.pro-cta .btn-text{justify-content:center;width:100%;min-height:44px}
-.sheet .pro-fine{text-align:center;font-size:.78rem;color:var(--ink-3);margin:0}
-.pro-body{padding-bottom:18px!important}
-@media (max-width:480px){.pro-top{padding:20px 18px 14px}.pro-body{padding:14px 16px 16px}.pro-cta{padding:12px 16px calc(12px + var(--safe-b))}.plan{padding:12px 12px 10px}.feat li{grid-template-columns:1fr 74px 78px;font-size:.86rem;padding:10px}.feat li>span:last-child{margin-right:-10px}.plan .pl-p{font-size:1.45rem}}
+.sheet.pro h2{font-size:1.45rem;margin-top:8px;padding-right:24px;overflow-wrap:anywhere}
+.sheet.pro .pro-top p{margin-top:6px;line-height:1.4}
+.pro-body{padding:20px 24px 16px}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.plan{position:relative;display:flex;flex-direction:column;align-items:stretch;text-align:left;border-radius:18px;border:1px solid var(--line);background:var(--surface-2);padding:14px;line-height:1.35}
+.plan[aria-pressed="true"]{background:var(--surface);border-color:var(--lime);box-shadow:inset 0 0 0 1px var(--lime),0 12px 28px -18px color-mix(in srgb,var(--lime) 85%,transparent)}
+@media (hover:hover) and (pointer:fine){.plan:hover{border-color:var(--lime-strong)}}
+.pl-n{font-size:.9rem;font-weight:700;color:var(--ink-2);display:flex;align-items:center;gap:5px}
+.plan[aria-pressed="true"] .pl-n{color:var(--lime-ink)}
+.pl-n .icon{width:16px;height:16px;fill:#E7B252;stroke:#B7791F}
+.pl-n::after{content:"";margin-left:auto;width:16px;height:16px;border-radius:50%;border:1.5px solid var(--ink-3)}
+.plan[aria-pressed="true"] .pl-n::after{border:2px solid var(--lime-ink);background:var(--lime-ink);box-shadow:inset 0 0 0 2px var(--surface)}
+.pl-p{font-family:var(--font-display);font-weight:700;font-size:1.7rem;letter-spacing:-.03em;line-height:1.1;margin-top:5px}
+.pl-p small{font-family:var(--font-body);font-size:.78rem;font-weight:600;color:var(--ink-2);letter-spacing:0;margin-left:5px;white-space:nowrap}
+.pl-s{font-size:.82rem;color:var(--ink-2);margin-top:4px}
+.pl-tag{position:absolute;top:-11px;right:12px;background:var(--lime);color:var(--on-lime);font-size:.66rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:3px 8px;border-radius:999px}
+.plan[aria-pressed="false"] .pl-tag{background:var(--surface-3);color:var(--ink-2)}
+.feat{width:100%;table-layout:fixed;border-spacing:0;margin:14px 0 0;border:1px solid var(--line);border-radius:16px;overflow:hidden;text-align:center;line-height:1.32}
+.feat th,.feat td{padding:10px 6px;font-size:.87rem;font-weight:600;color:var(--ink-2);vertical-align:middle}
+.feat th:first-child{text-align:left;width:54%;padding-left:14px}
+.feat thead th{background:var(--surface-2);font-size:.75rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding-block:9px}
+.feat tbody th,.feat td{border-top:1px solid var(--line)}
+.feat tbody th{font-weight:400;color:var(--ink);font-size:.92rem}
+.pro[data-selected="free"] tr>:nth-child(2),.pro[data-selected="pro"] tr>:nth-child(3){background:var(--lime-soft);color:var(--lime-ink)}
+.feat .icon{width:18px;height:18px;stroke-width:2.6;vertical-align:middle}
+.feat .no{color:var(--ink-3)}
+.pro-cta{position:sticky;bottom:0;display:grid;gap:3px;padding:14px 24px calc(14px + var(--safe-b));background:var(--surface);border-top:1px solid var(--line)}
+.pro-cta .btn{width:100%;min-height:52px;font-size:1.02rem;white-space:normal;line-height:1.25}
+.pro-cta .btn-text{justify-content:center;width:100%;min-height:44px;margin-block:5px 3px;border:2px solid var(--lime);border-radius:var(--r-pill)}
+.pro-cta .press{transition:transform 160ms var(--ease-out)}
+.sheet .pro-fine{text-align:center;font-size:.78rem;color:var(--ink-3);margin:0;line-height:1.4}
+@media (max-width:480px){
+  .pro-top{padding:18px 18px 14px}
+  .pro-body{padding:18px 16px 14px}
+  .pro-cta{padding:12px 16px calc(12px + var(--safe-b))}
+  .plan{padding:13px 12px 11px}
+  .pl-p{font-size:1.45rem}
+  .feat th,.feat td{font-size:.8rem;padding:8px 4px}
+  .feat th:first-child{width:50%;padding-left:10px}
+  .feat tbody th{font-size:.86rem}
+  .notes-card.preview .nc-a{width:100%}
+  .notes-card.preview .btn{flex:1;padding-inline:10px;font-size:.92rem}
+}
+@media (max-width:360px){
+  .pro-body{padding-inline:10px}
+  .plan{padding-inline:9px}
+  .pl-tag{right:8px}
+  .feat th:first-child{width:47%}
+  .pro-cta .btn{font-size:.94rem;padding-inline:10px}
+}
+@media (max-height:740px){
+  .sheet.pro{max-height:calc(100dvh - 24px)}
+  .sheet.pro .pro-top p{display:none}
+  .pro-top{padding-block:14px 12px}
+  .pro-body{padding-block:16px 10px}
+  .feat{margin-top:10px}
+  .feat th,.feat td{padding-block:6px}
+  .pro-cta{padding-block:10px calc(10px + var(--safe-b))}
+  .pro-cta .btn{min-height:46px}
+}
+@media (max-height:540px){.pro-cta{position:static}}
+@media (max-width:374px){
+  .appbar:not(.quiz-bar) .appbar-in{padding-inline:8px;gap:2px}
+  .brand{gap:5px}
+  .brand img{width:28px}
+  .brand-name{font-size:.9rem}
+  .appbar .theme-btn{padding-inline:5px}
+  .appbar .btn-sm{padding-inline:10px}
+  .preview-practice{padding:20px 16px}
+  .preview-practice .focus{gap:10px;padding:12px;font-size:.95rem}
+  .preview-practice .focus .chev{display:none}
+  .prog-card{padding:15px}
+  .prog-top{gap:8px}
+  .prog-top .ring{zoom:.82}
+  .prog-big{font-size:1.5rem}
+  .prog-small{font-size:.84rem}
+}
+@media (max-width:480px) and (max-height:740px){
+  .bank-hero.limited{grid-template-areas:"head" "acts" "prog"}
+  .bank-hero.limited .actions{margin-top:18px}
+}
 /* ---------- Notes: clickable contents (premium notes only) ---------- */
 .nv-link{position:absolute;z-index:2;display:block;border-radius:3px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .nv-link:focus-visible{outline:2px solid var(--lime);outline-offset:1px}
@@ -648,7 +727,7 @@ main{max-width:var(--maxw);margin:0 auto;padding:28px clamp(20px,4vw,72px) 72px}
 <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/></symbol>
   <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
-  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol><symbol id="i-mcq" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M7 8.5l1.5 1.5L11 7.5M13.5 9H17M7 15.5l1.5 1.5L11 14.5M13.5 16H17"/></symbol><symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4.5h11l-2 4 2 4H5"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></symbol><symbol id="i-crown" viewBox="0 0 24 24"><path d="M3 7.5l4.5 4 4.5-6.5 4.5 6.5 4.5-4-2 11H5z"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.8l2.75 5.75 6.3.8-4.62 4.37 1.18 6.25L12 16.9l-5.61 3.07 1.18-6.25L2.95 9.35l6.3-.8z"/></symbol><symbol id="i-brain" viewBox="0 0 24 24"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4M17.6 6.5a3 3 0 0 0 .4-1.4M6 5.1a3 3 0 0 0 .4 1.4M6 18a4 4 0 0 1-2-.5M20 17.5a4 4 0 0 1-2 .5"/></symbol><symbol id="i-scalpel" viewBox="0 0 24 24"><path d="M3 21l9.5-9.5"/><path d="M12.5 11.5 20.3 3.7a1.6 1.6 0 0 1 2.3 2.3c-2.6 4.4-6.4 7.6-10.6 8.9l-1.6-1.6z"/><path d="M6.5 17.5l1.6 1.6"/></symbol><symbol id="i-needle" viewBox="0 0 24 24"><path d="M5 19c0-8 5-14 14-14"/><path d="M19 5l-2.6.4M19 5l-.4 2.6"/><path d="M3 21c1.5-1.5 2.5-1.5 4 0s2.5 1.5 4 0"/><circle cx="7.6" cy="12.4" r=".9"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol><symbol id="i-mcq" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M7 8.5l1.5 1.5L11 7.5M13.5 9H17M7 15.5l1.5 1.5L11 14.5M13.5 16H17"/></symbol><symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4.5h11l-2 4 2 4H5"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></symbol><symbol id="i-crown" viewBox="0 0 24 24"><path d="M3 7.5l4.5 4 4.5-6.5 4.5 6.5 4.5-4-2 11H5z"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.8l2.75 5.75 6.3.8-4.62 4.37 1.18 6.25L12 16.9l-5.61 3.07 1.18-6.25L2.95 9.35l6.3-.8z"/></symbol><symbol id="i-brain" viewBox="0 0 24 24"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4M17.6 6.5a3 3 0 0 0 .4-1.4M6 5.1a3 3 0 0 0 .4 1.4M6 18a4 4 0 0 1-2-.5M20 17.5a4 4 0 0 1-2 .5"/></symbol>
 </svg>
 
 <script>
@@ -717,8 +796,9 @@ window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); Instal
 /* ---------- Haptics ----------
    Android/Chrome: navigator.vibrate patterns.
    iPhone (Safari has no vibrate API): toggling a hidden iOS "switch" control gives a system haptic tick. */
+const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 const Haptics = {
-  ios: /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1),
+  ios: isIOS,
   // iOS 18+: toggling a native switch control plays the system haptic. It must run inside the tap.
   iosTick() {
     try {
@@ -988,6 +1068,7 @@ function toastPersistent(msg) {
 }
 
 /* ---------- Decks ---------- */
+const questionCount = n => `${n} question${n === 1 ? "" : "s"}`;
 async function loadDecks() { const d = await api("/decks"); S.decks = d.decks || []; }
 function withQids(qs) {
   const seen = {};
@@ -1022,8 +1103,9 @@ async function openBank(id) {
   const questions = await deckQuestions(deck);
   const meta = S.cache.get(bankKey(deck)) || {};
   if (Auth.user) { try { await Sync.pull(id); } catch (e) { console.warn(e); } }
-  S.bank = { id, title: deck.title, description: deck.description, version: deck.version, deck, questions, limited: !!meta.limited, total: meta.total || questions.length, key: bankKey(deck) };
-  return S.bank;
+  const limited = !!meta.limited || !deckAccess(id);
+  return { id, title: deck.title, description: deck.description, version: deck.version, deck,
+    questions: limited ? questions.slice(0, 5) : questions, limited, total: meta.total || deck.count || questions.length, key: bankKey(deck) };
 }
 // Progress for one question, wherever it came from
 const ansOf = q => Prog.get(q.deck).answers[q.qid];
@@ -1040,8 +1122,8 @@ const markTypesQ = q => { const p = Prog.get(q.deck); return p.marks.includes(q.
 const hasMarkType = (q, t) => t === "all" ? isMarkedQ(q) : markTypesQ(q).includes(t);
 function setAns(q, k) { const p = Prog.get(q.deck); if (k === undefined) delete p.answers[q.qid]; else p.answers[q.qid] = k; Prog.save(q.deck, p); }
 const BRANCH = {
-  general: { name: "General Surgery", icon: "scalpel", sub: "Bailey & Love, Sabiston, Schwartz" },
-  plastic: { name: "Plastic Surgery", icon: "needle", sub: "Standard plastic surgery textbooks" }
+  general: { name: "General Surgery", initials: "GS", sub: "Bailey & Love, Sabiston, Schwartz" },
+  plastic: { name: "Plastic Surgery", initials: "PLS", sub: "Standard plastic surgery textbooks" }
 };
 const BRANCH_ORDER = ["general", "plastic"];
 const deckBranch = d => (d && BRANCH[d.branch]) ? d.branch : "plastic";
@@ -1407,7 +1489,7 @@ function renderBranches() {
   const card = br => {
     const ds = S.decks.filter(d => d.version > 0 && deckBranch(d) === br), qn = ds.reduce((a, d) => a + (d.count || 0), 0);
     const sub = ds.length ? `${ds.length} deck${ds.length === 1 ? "" : "s"} · ${qn} questions` : "Decks coming soon";
-    return `<button class="br-card ${br} press" data-br="${br}"><span class="br-ic">${ic(BRANCH[br].icon)}</span>
+    return `<button class="br-card ${br} press" data-br="${br}"><span class="br-ic" aria-hidden="true">${BRANCH[br].initials}</span>
       <span><h2>${esc(BRANCH[br].name)}</h2><small>${sub}</small></span><span class="chev">${ic("next")}</span></button>`;
   };
   $("#app").innerHTML = `<main>
@@ -1434,14 +1516,25 @@ document.addEventListener("dragover", e => { if (Auth.admin && route().name === 
 document.addEventListener("drop", e => { if (Auth.admin && route().name === "home" && !e.target.closest("#drop")) { e.preventDefault(); const f = e.dataTransfer.files[0]; if (f) adminUpload(f, null); } });
 
 /* ---------- Deck page ---------- */
+let bankRequest = 0;
 async function renderBank(id) {
+  // A slow response from a previous deck must never replace the active preview.
+  const request = ++bankRequest;
+  const current = () => {
+    const r = route();
+    return request === bankRequest && r.name === "bank" && r.id === id;
+  };
   stopTimer();
   appbarHome();
   $("#app").innerHTML = `<div class="loading"><div class="spin"></div>Opening deck…</div>`;
   let b;
-  try { b = await openBank(id); } catch (e) { $("#app").innerHTML = `<main><div class="err-box"><h2>Could not open this deck</h2><p>${esc(e.message)}</p><button class="btn btn-ghost press" onclick="go(homeHash())" style="margin-top:16px">Back to decks</button></div></main>`; return; }
+  try { b = await openBank(id); } catch (e) {
+    if (current()) $("#app").innerHTML = `<main><div class="err-box"><h2>Could not open this deck</h2><p>${esc(e.message)}</p><button class="btn btn-ghost press" onclick="go(homeHash())" style="margin-top:16px">Back to decks</button></div></main>`;
+    return;
+  }
+  if (!current()) return;
   if (!b) { toast("That deck is no longer available."); go(homeHash()); return; }
-  if (route().name !== "bank" || route().id !== id) return;
+  S.bank = b;
   document.title = b.title + " | SnazzySurgeon";
   S.branch = deckBranch(b.deck);
   const qs = b.questions, sm = Prog.summary(b.id, qs), n = qs.length;
@@ -1451,31 +1544,38 @@ async function renderBank(id) {
   qs.forEach(q => q.tags.forEach(t => tc[t] = (tc[t] || 0) + 1));
   const tags = Object.entries(tc).filter(([t, c]) => c < n && !PYC_RE.test(t.trim())).sort((a, b) => b[1] - a[1]).slice(0, 18);
   const resumeAt = firstUnanswered(b.id, qs);
+  const mode = (action, label, icon) => `<button class="act${b.limited ? " locked" : ""}" data-act="${action}" aria-haspopup="dialog">
+    <span class="act-c">${ic(icon)}${b.limited ? `<span class="act-lock">${ic("lock")}</span>` : ""}</span>
+    ${label}${b.limited ? '<span class="sr">, requires Pro</span>' : ""}</button>`;
+  const resumeNote = sm.solved === 0 ? "Practice starts at question 1."
+    : sm.solved < n ? `Practice continues from question ${resumeAt + 1}.`
+    : b.limited ? "You’ve finished the free questions. Practise them again anytime."
+    : "All questions answered. Review them or reset to start again.";
 
   $("#app").innerHTML = `<main>
     <div class="crumb"><button class="btn-text press" onclick="go(homeHash())">${ic("back")}${esc(BRANCH[S.branch].name)} decks</button></div>
-    <div class="bank-hero">
+    <div class="bank-hero${b.limited ? " limited" : ""}">
       <div class="bh-head">
         <div class="q-tile" aria-hidden="true">Q</div>
         <h1 class="bank-title">${esc(b.title)}</h1>
-        <p class="bank-sub">${b.limited ? `Free preview: ${n} image-based questions of ${b.total}` : `${n} questions`}${withImg ? `, ${withImg} with images` : ""}.${b.description ? " " + esc(b.description) : ""}</p>
+        <p class="bank-sub">${b.limited ? `Free preview · ${n} of ${questionCount(b.total)}` : `${questionCount(n)}${withImg ? `, ${withImg} with images` : ""}`}.${b.description ? " " + esc(b.description) : ""}</p>
       </div>
       <div class="bh-acts">
         <div class="actions" role="group" aria-label="Study modes">
-          <button class="act primary" data-act="practice"><span class="act-c">${ic("play")}</span>Practice</button>
-          <button class="act" data-act="timed"><span class="act-c">${ic("timer")}</span>Timed</button>
-          <button class="act" data-act="shuffle"><span class="act-c">${ic("shuffle")}</span>Shuffle</button>
-          <button class="act" data-act="review"><span class="act-c">${ic("book")}</span>Review</button>
-          <button class="act" data-act="reset"><span class="act-c">${ic("reset")}</span>Reset</button>
+          <button class="act primary" data-act="practice" aria-haspopup="dialog"><span class="act-c">${ic("play")}</span>Practice</button>
+          ${mode("timed", "Timed", "timer")}
+          ${mode("shuffle", "Shuffle", "shuffle")}
+          ${mode("review", "Review", "book")}
+          ${mode("reset", "Reset", "reset")}
         </div>
-        <p class="resume-note">${sm.solved === 0 ? "Practice starts at question 1." : sm.solved === n ? "All questions answered. Review them or reset to start again." : `Practice continues from question ${resumeAt + 1}.`}
+        <p class="resume-note">${resumeNote}
           ${Auth.user ? `<br><span class="sync-dot"></span>Progress syncs to ${esc(Auth.user.email)}` : `<br><a href="#" id="syncIn">Sign in</a> to save progress across devices.`}</p>
       </div>
       <div class="prog-card">
         <div class="prog-top">
           <div><div class="prog-label">Progress</div>
           <div class="prog-big">${Math.round(pct * 100)}% complete</div>
-          <div class="prog-small">${sm.solved} of ${n} questions solved${sm.solved ? `, ${Math.round(sm.ok / sm.solved * 100)}% correct` : ""}</div></div>
+          <div class="prog-small">${sm.solved} of ${questionCount(n)} solved${sm.solved ? `, ${Math.round(sm.ok / sm.solved * 100)}% correct` : ""}</div></div>
           ${ring(pct, 108, 10, true, "1.35rem")}
         </div>
         <div class="stats">
@@ -1486,9 +1586,9 @@ async function renderBank(id) {
       </div>
     </div>
 
-    ${notesCardHtml(deckById(b.id))}
+    ${notesCardHtml(b)}
 
-    ${tags.length ? `<section class="sec"><h2>Practise by topic</h2><p class="sec-sub">Questions tagged with a topic, in deck order.</p>
+    ${!b.limited && tags.length ? `<section class="sec"><h2>Practise by topic</h2><p class="sec-sub">Questions tagged with a topic, in deck order.</p>
       <div class="chips">${tags.map(([t, c]) => `<button class="chip press" data-tag="${esc(t)}">${esc(t.replace(/-/g, " "))}<em>${c}</em></button>`).join("")}</div></section>` : ""}
 
     ${Auth.admin ? `<div class="manage">
@@ -1503,18 +1603,10 @@ async function renderBank(id) {
     </div>` : ""}
   </main>`;
   animateRings($("#app"));
-  const si = $("#syncIn"); if (si) si.onclick = e => { e.preventDefault(); signInDialog(); }; bindNotesCard($("#app"), deckById(b.id));
+  const si = $("#syncIn"); if (si) si.onclick = e => { e.preventDefault(); signInDialog(); };
   const af = $("#aFree"); if (af) af.onclick = () => adminToggleFree(b.deck);
   const am = $("#aMail"); if (am) am.onclick = () => adminNotify(b.deck);
 
-  $("#app").querySelectorAll("[data-act]").forEach(el => el.onclick = () => {
-    const a = el.dataset.act;
-    if (a === "practice") practiceDialog();
-    if (a === "shuffle") shuffleDialog();
-    if (a === "timed") timedDialog();
-    if (a === "review") reviewDialog();
-    if (a === "reset") resetDialog();
-  });
   const runFocus = f => {
     const p = Prog.get(b.id);
     if (f === "all") { startPractice({ order: qs.map((_, i) => i), pos: sm.solved === n ? 0 : resumeAt, label: "Practice" }); return; }
@@ -1528,10 +1620,28 @@ async function renderBank(id) {
     if (f === "incorrect") { order.forEach(i => delete p.answers[qs[i].qid]); Prog.save(b.id, p); }
     startPractice({ order, pos: 0, label: { incorrect: "Retry incorrect", marked: "Bookmarked", new: "Unattempted", img: "Image questions", pyc: "Previous Year Concepts", "mk-all": "All bookmarks", "mk-s": "Important bookmarks", "mk-n": "Numbers bookmarks", "mk-b": "Concept bookmarks" }[f] });
   };
-  // Practice: choose what to practise in a popup (all questions, or one of the focus sets)
+  // Free always starts the deck preview, even if a locked mode opened the plans.
+  const showPlans = () => planDialog(b, () => runFocus("all"));
+  const previewDialog = () => {
+    const s = sheet(`<button class="icon-btn sheet-x press" data-x aria-label="Close">${ic("close")}</button>
+      <h2>Practice</h2><p>${esc(b.title)}</p>
+      <div class="focus-list pr-list">
+        <button class="focus press" data-preview autofocus ${n ? "" : "disabled"}>
+          <span class="dot all">${ic("play")}</span><b>Practice ${n} <span>out of</span> ${questionCount(b.total)}</b>${ic("next", "icon chev")}
+        </button>
+        <button class="focus press" data-unlock aria-haspopup="dialog">
+          <span class="dot pro">${ic("crown")}</span><b>Unlock to access all questions${hasNotes(b.deck) ? " and notes" : ""}</b>${ic("next", "icon chev")}
+        </button>
+      </div>`, { routeBound: true });
+    s.el.classList.add("preview-practice");
+    $("[data-x]", s.el).onclick = () => s.close();
+    $("[data-preview]", s.el).onclick = () => { s.close(); runFocus("all"); };
+    $("[data-unlock]", s.el).onclick = () => { s.close(); showPlans(); };
+  };
+  // Unlocked decks keep the full selection of practice sets.
   const practiceDialog = () => {
     const opt = (f, cls, icon, title, sub, on) => `<button class="focus press" data-focus="${f}" ${on ? "" : "disabled"}><span class="dot ${cls}">${ic(icon)}</span><span><b>${title}</b><small>${sub}</small></span></button>`;
-    const s = sheet(`<h2>Practice</h2><p>Choose which questions to practise${b.limited ? ` (free preview: ${n} of ${b.total})` : ""}.</p>
+    const s = sheet(`<h2>Practice</h2><p>Choose which questions to practise.</p>
       <div class="focus-list pr-list">
         ${opt("all", "all", "play", "All questions", sm.solved === 0 ? `${n} questions, from question 1` : sm.solved === n ? `${n} questions, from the start` : `${n} questions, continues from question ${resumeAt + 1}`, n)}
         ${opt("pyc", "pyc", "star", "Previous Year Concepts (PYC)", pyc ? `${pyc} important question${pyc === 1 ? "" : "s"}` : "None in this deck yet", pyc)}
@@ -1542,7 +1652,7 @@ async function renderBank(id) {
       </div>
       <div class="row"><button class="btn btn-ghost press" data-x>Cancel</button></div>`);
     s.el.querySelector("[data-x]").onclick = () => s.close();
-    s.el.querySelectorAll("[data-focus]").forEach(el => el.onclick = () => { s.close(); if (el.dataset.focus === "marked") return markedDialog(); proGate(b.id, () => runFocus(el.dataset.focus)); });
+    s.el.querySelectorAll("[data-focus]").forEach(el => el.onclick = () => { s.close(); if (el.dataset.focus === "marked") return markedDialog(); runFocus(el.dataset.focus); });
   };
   // Bookmarked: all bookmarks, or one of the three bookmark types
   const markedDialog = () => {
@@ -1558,12 +1668,19 @@ async function renderBank(id) {
       <div class="row"><button class="btn btn-ghost press" data-x>Cancel</button></div>`);
     s.el.querySelector("[data-x]").onclick = () => s.close();
     s.el.querySelector("[data-back]").onclick = () => { s.close(); setTimeout(practiceDialog, 120); };
-    s.el.querySelectorAll("[data-mk]").forEach(el => el.onclick = () => { s.close(); proGate(b.id, () => runFocus("mk-" + el.dataset.mk)); });
+    s.el.querySelectorAll("[data-mk]").forEach(el => el.onclick = () => { s.close(); runFocus("mk-" + el.dataset.mk); });
   };
+  const modes = { practice: practiceDialog, timed: timedDialog, shuffle: shuffleDialog, review: reviewDialog, reset: resetDialog };
+  $("#app").querySelectorAll("[data-act]").forEach(el => {
+    const action = el.dataset.act;
+    el.onclick = b.limited ? (action === "practice" ? previewDialog : showPlans) : modes[action];
+  });
+  bindNotesCard($("#app"), b.deck, showPlans);
   $("#app").querySelectorAll("[data-tag]").forEach(el => el.onclick = () => {
     const t = el.dataset.tag;
-    proGate(b.id, () => startPractice({ order: qs.map((_, i) => i).filter(i => qs[i].tags.includes(t)), pos: 0, label: t.replace(/-/g, " ") }));
+    startPractice({ order: qs.map((_, i) => i).filter(i => qs[i].tags.includes(t)), pos: 0, label: t.replace(/-/g, " ") });
   });
+  if (b.limited) showPlans();
   if (Auth.admin) {
     $("#aAddQ").onclick = () => adminAddQuestion(b.deck);
     $("#aRename").onclick = () => adminRename(b.deck);
@@ -1576,16 +1693,20 @@ function isWrong(p, i) { const q = S.bank.questions[i], a = ansOf(q); return a !
 function firstUnanswered(id, qs) { const p = Prog.get(id); for (let i = 0; i < qs.length; i++) if (!(qs[i].qid in p.answers)) return i; return 0; }
 
 /* ---------- Dialogs ---------- */
-function sheet(html, { bottom = false, onClose } = {}) {
+function sheet(html, { bottom = false, onClose, routeBound = false } = {}) {
   const scrim = document.createElement("div"); scrim.className = "scrim";
   const el = document.createElement("div"); el.className = "sheet" + (bottom ? " bottom" : ""); el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true");
   el.innerHTML = html;
+  const heading = el.querySelector("h2");
+  if (heading) el.setAttribute("aria-label", heading.textContent);
   document.body.append(scrim, el);
   const prevFocus = document.activeElement;
-  requestAnimationFrame(() => { scrim.classList.add("on"); el.classList.add("on"); });
   let closed = false;
+  requestAnimationFrame(() => { if (!closed) { scrim.classList.add("on"); el.classList.add("on"); } });
   const close = (v) => {
     if (closed) return; closed = true;
+    if (routeBound) window.removeEventListener("hashchange", close);
+    el.inert = true;
     scrim.classList.remove("on"); el.classList.remove("on");
     document.removeEventListener("keydown", key, true);
     setTimeout(() => { scrim.remove(); el.remove(); }, 260);
@@ -1602,8 +1723,9 @@ function sheet(html, { bottom = false, onClose } = {}) {
     }
   };
   document.addEventListener("keydown", key, true);
+  if (routeBound) window.addEventListener("hashchange", close);
   scrim.onclick = () => close();
-  setTimeout(() => { const f = el.querySelector("[autofocus]") || el.querySelector("button"); f && f.focus({ preventScroll: true }); }, 30);
+  setTimeout(() => { if (closed) return; const f = el.querySelector("[autofocus]") || el.querySelector("button"); f && f.focus({ preventScroll: true }); }, 30);
   return { el, close };
 }
 function confirmDialog(title, body, okLabel = "OK", danger = false, cancelLabel = "Cancel") {
@@ -1647,7 +1769,7 @@ function shuffleDialog() {
   s.el.querySelector("[data-go]").onclick = () => {
     const order = shuffle(poolFor(st.src)), qs = S.bank.questions;
     if (st.src === "incorrect") order.forEach(i => setAns(qs[i], undefined));
-    s.close(); proGate(S.bank.id, () => startPractice({ order, pos: 0, label: "Shuffle" }));
+    s.close(); startPractice({ order, pos: 0, label: "Shuffle" });
   };
 }
 function timedDialog() {
@@ -1671,7 +1793,7 @@ function timedDialog() {
   s.el.querySelector("[data-x]").onclick = () => s.close();
   s.el.querySelector("[data-go]").onclick = () => {
     const pool = shuffle(poolFor(st.src)), n = st.n === "all" ? pool.length : Math.min(+st.n, pool.length);
-    s.close(); proGate(S.bank.id, () => startTimed(pool.slice(0, n), +st.sec));
+    s.close(); startTimed(pool.slice(0, n), +st.sec);
   };
 }
 function reviewDialog() {
@@ -1686,7 +1808,7 @@ function reviewDialog() {
   s.el.querySelector("[data-x]").onclick = () => s.close();
   s.el.querySelector("[data-go]").onclick = () => {
     const order = st.src === "attempted" ? att : st.src === "all" ? all : poolFor(st.src);
-    s.close(); proGate(S.bank.id, () => startReview(order, "Review", null));
+    s.close(); startReview(order, "Review", null);
   };
 }
 function resetDialog() {
@@ -1705,7 +1827,7 @@ function resetDialog() {
 /* ---------- Email opt-in card (floating, styled like the founder's letter) ----------
    Shown to signed-in users who have not said yes to emails, on every visit until they do.
    "Not now" just closes it for this visit. The founder's letter follows it. */
-let letterShown = false;
+let letterShown = false, greetingPending = false;
 function mailOptCard(next) {
   const u = Auth.user;
   const s = sheet(`<div class="welcome"> <div class="w-mail" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 6 12 13 2 6"/><rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="M18.5 2.5v4M16.5 4.5h4"/></svg></div> <div class="w-from">Stay in the loop</div> <h2>Can I email you when something new is added?</h2> <p>Whenever I add a new MCQ deck or notes, I'll send a short note to <b>${esc(u.email)}</b>. Nothing else, and you can unsubscribe any time.</p> <div class="mo-acts"><button class="btn btn-ghost press" data-no>Not now</button><button class="btn btn-lime press" data-yes autofocus>Yes, email me</button></div></div>`,
@@ -1716,6 +1838,10 @@ function mailOptCard(next) {
 }
 // On a visit (or right after signing in): email card first if needed, then the letter (once per visit).
 function greet() {
+  // On a direct link, give the deck plan priority and greet on return to the library.
+  const r = route();
+  if (r.name === "bank" && !deckAccess(r.id)) { greetingPending = true; return; }
+  greetingPending = false;
   const letter = () => { if (!letterShown) { letterShown = true; welcome(); } };
   if (Auth.user && Auth.emailOpt !== true) mailOptCard(letter); else letter();
 }
@@ -1967,6 +2093,7 @@ function drawQuestion(focusTop = true) {
       <span class="L">${LET[k]}</span><span>${esc(o)}</span><span class="mk">${mark}</span></button>${hap}</li>`;
   }).join("");
 
+  const report = revealed ? mistakeReport(q, i) : null;
   let verdict = "", ex = "";
   if (revealed) {
     if (st.chosen === undefined) verdict = `<div class="verdict skip">${ic("alert")}Not answered. The correct answer is ${LET[q.correctAnswerIndex]}.</div>`;
@@ -1976,7 +2103,7 @@ function drawQuestion(focusTop = true) {
     const exFig = exImg ? `<figure class="ex-fig"><img src="${exImg}" alt="Original figure for this question" data-zoom="${exImg}" data-cap="Original figure" loading="lazy">
       </figure>` : "";
     ex = q.explanation || exFig ? `<section class="expl" id="expl" aria-label="Explanation">${renderMd(q.explanation, ss.pos, exFig, k => imgUrl(q, k))}
-      ${q.tags.length ? `<div class="tags">${q.tags.map(t => `<span class="tag">${esc(t.replace(/-/g, " "))}</span>`).join("")}</div>` : ""}${notesLinkHtml(q)}${reportHtml(q, i)}</section>` : (revealed ? reportHtml(q, i) : "");
+      ${q.tags.length ? `<div class="tags">${q.tags.map(t => `<span class="tag">${esc(t.replace(/-/g, " "))}</span>`).join("")}</div>` : ""}${notesLinkHtml(q)}${reportHtml(report)}</section>` : reportHtml(report);
   }
 
   const canEdit = Auth.admin && b.id !== "mix" && ss.mode !== "timed";
@@ -1996,6 +2123,7 @@ function drawQuestion(focusTop = true) {
     li.classList.add("flash"); setTimeout(() => li.classList.remove("flash"), 900);
   });
   $("#qcard").querySelectorAll("[data-notes-q]").forEach(x => x.onclick = () => notesSheet(x.dataset.notesQ)); const rt = $("#retry"); if (rt) rt.onclick = () => { setAns(q, undefined); drawQuestion(false); };
+  if (report?.app) $("#qcard .report-link").onclick = () => gmailDialog(report);
   const dq = $("#delQ"); if (dq) dq.onclick = () => adminDeleteQuestion(q); const eq = $("#editQ"); if (eq) eq.onclick = () => adminEditQuestion(q);
 
   const last = ss.pos === n - 1;
@@ -2246,47 +2374,143 @@ document.addEventListener("keydown", e => {
   };
   draw();
 }
-async function adminToggleFree(deck) { const to = !deck.free; if (!(await confirmDialog(to ? "Make this deck free?" : "Make this deck paid?", to ? `Everyone will get all MCQs and notes of ${deck.title} without paying.` : `Learners will get 5 image-based MCQs and the first third of the notes of ${deck.title}; the rest needs the ₹49 unlock.`, to ? "Make free" : "Make paid", false))) return; try { await api(`/admin/decks/${encodeURIComponent(deck.id)}`, { method: "PATCH", json: { free: to } }); await loadDecks(); forgetDeck(deck.id); toast(to ? "Deck is now free for everyone." : "Deck now needs the ₹49 unlock."); renderBank(deck.id); } catch (e) { toast(e.message); } } const rupees = p => "₹" + (p % 100 ? (p / 100).toFixed(2) : p / 100); function openNotes(id) { const h = "#/notes/" + encodeURIComponent(id); const w = window.open(location.pathname + h, "_blank"); if (!w) location.hash = h; } async function refreshOwned() { try { const me = await api("/me"); Auth.owned = new Set(me.owned || []); Auth.emailOpt = me.emailOpt ?? null; } catch (e) {} } function loadScript(src) { return new Promise((res, rej) => { const s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = () => rej(new Error("The payment window could not load. Check your connection.")); document.head.appendChild(s); }); } async function buyNotes(id, done) { if (!Auth.user) { toast("Sign in with Google first, then unlock the deck."); signInDialog(); return; } const tp = toastPersistent("Starting payment…"); let o; try { o = await api(`/unlock/${encodeURIComponent(id)}/order`, { method: "POST" }); } catch (e) { tp.done(e.message); return; } if (o.owned) { Auth.owned.add(id); forgetDeck(id); tp.done("This deck is already unlocked on your account."); done && done(); return; } try { if (!window.Razorpay) await loadScript("https://checkout.razorpay.com/v1/checkout.js"); } catch (e) { tp.done(e.message); return; } tp.done("Complete the payment in the Razorpay window."); const rz = new window.Razorpay({ key: o.keyId, amount: o.amount, currency: o.currency, order_id: o.orderId, name: "SnazzySurgeon", image: "https://snazzysurgeon.com/ss-razorpay-logo.png", description: "MCQs + notes: " + o.title, prefill: { name: o.name || "", email: o.email || "" }, theme: { color: "#98C242" }, handler: async r => { const t2 = toastPersistent("Confirming your payment…"); try { await api(`/unlock/${encodeURIComponent(id)}/verify`, { method: "POST", json: { orderId: r.razorpay_order_id, paymentId: r.razorpay_payment_id, signature: r.razorpay_signature } }); Auth.owned.add(id); forgetDeck(id); t2.done("Payment received. All MCQs and notes of this deck are unlocked for life."); done && done(); } catch (e) { t2.done(e.message); } }, modal: { ondismiss: () => toast("Payment window closed. You have not been charged.") } }); if (rz.on) rz.on("payment.failed", r => toast("Payment failed: " + ((r && r.error && r.error.description) || "please try again."))); rz.open(); } /* Pro plan: before MCQs start in a deck that isn't unlocked, show Free vs Pro. "Continue free" starts the free questions. */
-function proGate(id, start) {
-  const d = deckById(id);
-  if (!d || deckAccess(id)) { start(); return; }
-  const nt = hasNotes(d), fp = notesPreview(d), free = Math.min(5, d.count);
-  const y = ic("check"), x = `<span class="no">${ic("x")}</span>`;
-  const row = (label, f, p) => `<li><span>${label}</span><span>${f}</span><span>${p}</span></li>`;
-  const s = sheet(`<button class="icon-btn press pro-x" data-x aria-label="Close">${ic("close")}</button>
+async function adminToggleFree(deck) { const to = !deck.free; if (!(await confirmDialog(to ? "Make this deck free?" : "Make this deck paid?", to ? `Everyone will get all MCQs and notes of ${deck.title} without paying.` : `Learners will get 5 image-based MCQs and the first third of the notes of ${deck.title}; the rest needs the ₹49 unlock.`, to ? "Make free" : "Make paid", false))) return; try { await api(`/admin/decks/${encodeURIComponent(deck.id)}`, { method: "PATCH", json: { free: to } }); await loadDecks(); forgetDeck(deck.id); toast(to ? "Deck is now free for everyone." : "Deck now needs the ₹49 unlock."); renderBank(deck.id); } catch (e) { toast(e.message); } } const rupees = p => "₹" + (p % 100 ? (p / 100).toFixed(2) : p / 100); function openNotes(id) { const h = "#/notes/" + encodeURIComponent(id); const w = window.open(location.pathname + h, "_blank"); if (!w) location.hash = h; } async function refreshOwned() { try { const me = await api("/me"); Auth.owned = new Set(me.owned || []); Auth.emailOpt = me.emailOpt ?? null; } catch (e) {} } function loadScript(src) { return new Promise((res, rej) => { const s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = () => rej(new Error("The payment window could not load. Check your connection.")); document.head.appendChild(s); }); } async function buyNotes(id, done) { if (!Auth.user) { toast("Sign in with Google first, then unlock the deck."); signInDialog(); return; } const tp = toastPersistent("Starting payment…"); let o; try { o = await api(`/unlock/${encodeURIComponent(id)}/order`, { method: "POST" }); } catch (e) { tp.done(e.message); return; } if (o.owned) { Auth.owned.add(id); forgetDeck(id); tp.done("This deck is already unlocked on your account."); done && done(); return; } try { if (!window.Razorpay) await loadScript("https://checkout.razorpay.com/v1/checkout.js"); } catch (e) { tp.done(e.message); return; } tp.done("Complete the payment in the Razorpay window."); const rz = new window.Razorpay({ key: o.keyId, amount: o.amount, currency: o.currency, order_id: o.orderId, name: "SnazzySurgeon", image: "https://snazzysurgeon.com/ss-razorpay-logo.png", description: "MCQs + notes: " + o.title, prefill: { name: o.name || "", email: o.email || "" }, theme: { color: "#98C242" }, handler: async r => { const t2 = toastPersistent("Confirming your payment…"); try { await api(`/unlock/${encodeURIComponent(id)}/verify`, { method: "POST", json: { orderId: r.razorpay_order_id, paymentId: r.razorpay_payment_id, signature: r.razorpay_signature } }); Auth.owned.add(id); forgetDeck(id); t2.done("Payment received. All MCQs and notes of this deck are unlocked for life."); done && done(); } catch (e) { t2.done(e.message); } }, modal: { ondismiss: () => toast("Payment window closed. You have not been charged.") } }); if (rz.on) rz.on("payment.failed", r => toast("Payment failed: " + ((r && r.error && r.error.description) || "please try again."))); rz.open(); }
+
+/* ---------- Deck plans ---------- */
+function planDialog(bank, startPreview) {
+  if ($(".sheet.pro:not([inert])")) return;
+  const d = bank.deck, nt = hasNotes(d), fp = notesPreview(d), free = bank.questions.length;
+  const yes = `${ic("check")}<span class="sr">Included</span>`;
+  const no = `<span class="no">${ic("x")}</span><span class="sr">Not included</span>`;
+  const row = (label, f, p) => `<tr><th scope="row">${label}</th><td>${f}</td><td>${p}</td></tr>`;
+  const s = sheet(`<button class="icon-btn press sheet-x" data-x aria-label="Close">${ic("close")}</button>
     <div class="pro-top"><span class="pro-eyebrow">${ic("crown")}SnazzySurgeon Pro</span>
       <h2>Unlock ${esc(d.title)}</h2>
-      <p>Free plan: ${free} questions. Go Pro for every question${nt ? " and the full notes" : ""}.</p></div>
+      <p>Try ${questionCount(free)} for free or unlock the full deck${nt ? " and notes" : ""}.</p></div>
     <div class="pro-body">
-      <div class="plans">
-        <div class="plan"><div class="pl-n">Free</div><div class="pl-p">₹0</div><div class="pl-s">${free} questions to try</div></div>
-        <div class="plan pro-p"><span class="pl-tag">Best value</span><div class="pl-n">${ic("crown")}Pro</div><div class="pl-p">${rupees(NOTES_PRICE)}<small>one time</small></div><div class="pl-s">Lifetime access to this deck</div></div>
+      <div class="plans" role="group" aria-label="Choose a plan">
+        <button type="button" class="plan press" data-plan="free">
+          <span class="pl-n">Free</span><span class="pl-p">₹0</span><span class="pl-s">${questionCount(free)} to try</span>
+        </button>
+        <button type="button" class="plan press" data-plan="pro" autofocus>
+          <span class="pl-tag">Best value</span><span class="pl-n">${ic("crown")}Pro</span>
+          <span class="pl-p">${rupees(NOTES_PRICE)}<small>one time</small></span><span class="pl-s">Lifetime access</span>
+        </button>
       </div>
-      <ul class="feat">
-        ${row("What you get", "Free", "Pro")}
-        ${row("MCQs in this deck", `${free} image-based`, `All ${d.count}`)}
-        ${row("Explanations with textbook references", y, y)}
-        ${row("PYC, bookmarks, timed tests and review", `${free} questions`, "Every question")}
-        ${nt ? row("Notes PDF", `First ${fp} pages`, `All ${d.notesPages} pages`) : ""}
-        ${nt ? row("Tap the contents to jump to a topic", x, y) : ""}
-        ${nt ? row("Notes without the watermark grid", x, y) : ""}
-        ${row("Progress synced across devices", y, y)}
-      </ul>
+      <table class="feat" aria-label="Free and Pro features">
+        <thead><tr><th scope="col">What you get</th><th scope="col">Free</th><th scope="col">Pro</th></tr></thead>
+        <tbody>
+          ${row("Practice questions", `${free} of ${bank.total}`, `All ${bank.total}`)}
+          ${row("Explanations with textbook references", yes, yes)}
+          ${row("Timed, Shuffle, Review and Reset", no, yes)}
+          ${nt ? row("Notes PDF pages", `First ${fp}`, `All ${d.notesPages}`) : ""}
+          ${nt ? row("Topic links in notes", no, yes) : ""}
+          ${nt ? row("No watermark grid", no, yes) : ""}
+          ${row("Bookmarks &amp; sync", yes, yes)}
+        </tbody>
+      </table>
     </div>
-    <div class="pro-cta"><button class="btn btn-lime press" data-buy autofocus>${ic("crown")}Unlock Pro for ${rupees(NOTES_PRICE)}</button>
-      <button class="btn-text press" data-free>Continue with ${free} free questions</button>
-      <p class="pro-fine">One-time payment for this deck via Razorpay. No renewals.</p></div>`);
+    <div class="pro-cta">
+      <button class="press" data-buy>${ic("crown")}Unlock Pro for ${rupees(NOTES_PRICE)}</button>
+      <button class="press" data-free ${free ? "" : "disabled"}>Continue with ${questionCount(free)}</button>
+      <p class="pro-fine" aria-live="polite"></p>
+    </div>`, { routeBound: true });
   s.el.classList.add("pro");
-  s.el.querySelector("[data-x]").onclick = () => s.close();
-  s.el.querySelector("[data-free]").onclick = () => { s.close(); start(); };
-  s.el.querySelector("[data-buy]").onclick = () => { s.close(); buyNotes(id, () => { forgetDeck(id); renderBank(id); }); };
+  const plans = s.el.querySelectorAll("[data-plan]");
+  const buy = $("[data-buy]", s.el), preview = $("[data-free]", s.el);
+  function select(plan) {
+    if (s.el.dataset.selected === plan) return;
+    s.el.dataset.selected = plan;
+    plans.forEach(button => button.setAttribute("aria-pressed", button.dataset.plan === plan));
+    const isFree = plan === "free", primary = isFree ? preview : buy, secondary = isFree ? buy : preview;
+    primary.className = "btn btn-lime press";
+    secondary.className = "btn-text press";
+    $(".pro-cta", s.el).prepend(primary);
+    $(".pro-fine", s.el).textContent = isFree ? "No payment required." : "Pay once with Razorpay. No renewals.";
+  }
+  plans.forEach(button => button.onclick = () => select(button.dataset.plan));
+  select("pro");
+  $("[data-x]", s.el).onclick = () => s.close();
+  preview.onclick = () => { s.close(); startPreview(); };
+  buy.onclick = () => { s.close(); buyNotes(d.id, () => {
+    if (route().name === "bank" && route().id === d.id) renderBank(d.id);
+  }); };
 }
 async function adminMoveBranch(deck) {
   const to = deckBranch(deck) === "plastic" ? "general" : "plastic";
   if (!(await confirmDialog(`Move to ${BRANCH[to].name}?`, `${deck.title} will be listed under ${BRANCH[to].name}. Learners keep their progress and purchases.`, "Move deck", false))) return;
   try { await api(`/admin/decks/${encodeURIComponent(deck.id)}`, { method: "PATCH", json: { branch: to } }); await loadDecks(); forgetDeck(deck.id); toast(`Moved to ${BRANCH[to].name}.`); renderBank(deck.id); } catch (e) { toast(e.message); }
 }
-function notesCardHtml(d) { if (!d) return ""; const nt = hasNotes(d), fp = notesPreview(d); if (d.free) return nt ? `<section class="sec"><div class="notes-card"> <span class="nc-ic">${ic("book")}</span> <div class="nc-t"><b>Free deck</b><small>All ${d.count} MCQs and the ${d.notesPages}-page notes are free for everyone.</small></div> <div class="nc-a"><button class="btn btn-ghost press" data-notes="open">Open notes</button></div> </div></section>` : ""; if (deckPaid(d.id)) return nt ? `<section class="sec"><div class="notes-card"> <span class="nc-ic">${ic("crown")}</span> <div class="nc-t"><b>Notes PDF</b><small>${d.notesPages} pages · ${Auth.admin ? "Admin access, no restrictions" : "Premium: unlocked for life"}</small></div> <div class="nc-a"><button class="btn btn-ghost press" data-notes="open">Open notes</button></div> </div></section>` : ""; return `<section class="sec"><div class="notes-card"> <span class="nc-ic">${ic("lock")}</span> <div class="nc-t"><b>Unlock the full deck</b><small>Try ${Math.min(5, d.count)} image-based questions${nt ? ` and the first ${fp} notes pages (a third)` : ""} free. One payment of ${rupees(NOTES_PRICE)} unlocks all ${d.count} MCQs${nt ? ` and the ${d.notesPages}-page notes` : ""}, for life.</small></div> <div class="nc-a">${nt ? `<button class="btn btn-ghost press" data-notes="open">Read free pages</button>` : ""}<button class="btn btn-lime press" data-notes="buy">Unlock for ${rupees(NOTES_PRICE)}</button></div> </div></section>`; } function bindNotesCard(root, d) { root.querySelectorAll("[data-notes]").forEach(b => b.onclick = () => { if (b.dataset.notes === "buy") return buyNotes(d.id, () => { forgetDeck(d.id); renderBank(d.id); }); if (!Auth.user) { toast("Sign in with Google to read the notes."); return signInDialog(); } openNotes(d.id); }); } function notesLinkHtml(q) { const d = deckById(q.deck); if (!hasNotes(d)) return ""; return `<button class="notes-link press" data-notes-q="${esc(d.id)}"><span class="nc-ic">${ic("book")}</span> <span class="nl-t"><b>Read the notes on this topic</b><small>${esc(d.title)} · ${d.notesPages} pages${notesOwned(d.id) ? "" : " · " + rupees(NOTES_PRICE)}</small></span>${ic("next")}</button>`; } function reportHtml(q, n) { const d = deckById(q.deck); const title = (d && d.title) || q.dt || (S.bank && S.bank.title) || "MCQ"; const num = (typeof q.dn === "number" ? q.dn : n) + 1; const stem = String(q.question || "").replace(/!\[[^\]]*\]\([^)]*\)/g, "").replace(/[*_#>`]/g, "").replace(/\s+/g, " ").trim(); const body = `In the ${title} question bank, the question ${num} has ` + "\n\n\n---\nQuestion " + num + ": " + (stem.length > 160 ? stem.slice(0, 160) + "…" : stem); const url = "https://mail.google.com/mail/?view=cm&fs=1&to=snazzysurgeon@gmail.com&su=" + encodeURIComponent(`Mistake in ${title}, question ${num}`) + "&body=" + encodeURIComponent(body); return `<a class="report-link press" href="${esc(url)}" target="_blank" rel="noopener">${ic("flag")}Report a mistake in this question</a>`; } function notesSheet(id) { const d = deckById(id); if (!hasNotes(d)) return; if (Auth.user && notesOwned(id)) { openNotes(id); return; } const free = notesPreview(d); const s = sheet(`<div class="nb-ic">${ic("book")}</div><h2>Notes: ${esc(d.title)}</h2> <p>${d.notesPages} pages of notes on this topic. One payment of <b>${rupees(NOTES_PRICE)}</b> unlocks every page and all ${d.count} MCQs of this deck, for life. The first ${free} pages are free to preview.</p> ${Auth.user ? "" : `<p class="hint">Sign in with Google to preview or buy the notes.</p>`} <div class="row"><button class="btn btn-ghost press" data-pv>Preview ${free} pages</button><button class="btn btn-lime press" data-buy autofocus>Buy for ${rupees(NOTES_PRICE)}</button></div>`); s.el.querySelector("[data-pv]").onclick = () => { s.close(); if (Auth.user) openNotes(id); else signInDialog(); }; s.el.querySelector("[data-buy]").onclick = () => { s.close(); buyNotes(id, () => { const s2 = sheet(`<div class="nb-ic">${ic("check")}</div><h2>Notes unlocked</h2><p>All ${d.notesPages} pages of ${esc(d.title)} are yours for life.</p> <div class="row"><button class="btn btn-ghost press" data-x>Later</button><button class="btn btn-lime press" data-o autofocus>Open notes</button></div>`); s2.el.querySelector("[data-x]").onclick = () => s2.close(); s2.el.querySelector("[data-o]").onclick = () => { s2.close(); openNotes(id); }; if (route().name === "quiz") drawQuestion(false); }); }; } /* Admin: the PDF is turned into page images in this browser, so the PDF file itself is never served to learners */ function adminNotesUpload(d) { const inp = document.createElement("input"); inp.type = "file"; inp.accept = "application/pdf,.pdf"; inp.onchange = () => { const f = inp.files[0]; if (f) adminNotesProcess(d, f); }; inp.click(); } // Link boxes of a PDF: internal links (e.g. the contents page) point at a page; web links keep their URL.
+function notesCardHtml(bank) {
+  const d = bank.deck, nt = hasNotes(d), fp = notesPreview(d);
+  if (!bank.limited && !nt) return "";
+  if (!bank.limited) {
+    const access = d.free ? `All ${d.count} MCQs and the ${d.notesPages}-page notes are free for everyone.`
+      : `${d.notesPages} pages · ${Auth.admin ? "Admin access, no restrictions" : "Premium: unlocked for life"}`;
+    return `<section class="sec"><div class="notes-card">
+      <span class="nc-ic">${ic(d.free ? "book" : "crown")}</span>
+      <div class="nc-t"><b>${d.free ? "Free deck" : "Notes PDF"}</b><small>${access}</small></div>
+      <div class="nc-a"><button class="btn btn-ghost press" data-notes="open">Open notes</button></div>
+    </div></section>`;
+  }
+  const pages = fp === 1 ? "the first page of notes" : `the first ${fp} pages of notes`;
+  return `<section class="sec"><div class="notes-card preview">
+    <span class="nc-ic">${ic("lock")}</span>
+    <div class="nc-t"><b>Unlock the full deck</b><small>Try ${questionCount(bank.questions.length)}${nt ? " and " + pages : ""} free. Pro includes all ${questionCount(bank.total)}${nt ? " and the full notes" : ""} for life.</small></div>
+    <div class="nc-a">${nt ? `<button class="btn btn-ghost press" data-notes="open">Read free pages</button>` : ""}
+      <button class="btn btn-lime press" data-notes="buy" aria-haspopup="dialog">Unlock for ${rupees(NOTES_PRICE)}</button></div>
+  </div></section>`;
+}
+function bindNotesCard(root, d, showPlans) {
+  root.querySelectorAll("[data-notes]").forEach(b => b.onclick = () => {
+    if (b.dataset.notes === "buy") return showPlans();
+    if (!Auth.user) { toast("Sign in with Google to read the notes."); return signInDialog(); }
+    openNotes(d.id);
+  });
+}
+function notesLinkHtml(q) { const d = deckById(q.deck); if (!hasNotes(d)) return ""; return `<button class="notes-link press" data-notes-q="${esc(d.id)}"><span class="nc-ic">${ic("book")}</span> <span class="nl-t"><b>Read the notes on this topic</b><small>${esc(d.title)} · ${d.notesPages} pages${notesOwned(d.id) ? "" : " · " + rupees(NOTES_PRICE)}</small></span>${ic("next")}</button>`; }
+
+/* ---------- Mistake reports ---------- */
+function mistakeReport(q, n) {
+  const title = deckById(q.deck)?.title || q.dt || S.bank?.title || "MCQ";
+  const num = (typeof q.dn === "number" ? q.dn : n) + 1;
+  const stem = String(q.question || "").replace(/!\[[^\]]*\]\([^)]*\)/g, "").replace(/[*_#>`]/g, "").replace(/\s+/g, " ").trim();
+  const excerpt = Array.from(stem);
+  const body = `In the ${title} question bank, the question ${num} has \n\n\n---\nQuestion ${num}: ` +
+    (excerpt.length > 160 ? excerpt.slice(0, 160).join("") + "…" : stem);
+  const to = "snazzysurgeon@gmail.com", subject = `Mistake in ${title}, question ${num}`;
+  const message = encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  const web = `https://mail.google.com/mail/?view=cm&fs=1&to=${to}&su=${message}`;
+  let app = "";
+  if (isIOS) app = `googlegmail:///co?to=${to}&subject=${message}`;
+  else if (/Android/i.test(navigator.userAgent)) {
+    app = `intent:${to}?subject=${message}#Intent;scheme=mailto;action=android.intent.action.SENDTO;` +
+      `package=com.google.android.gm;S.browser_fallback_url=${encodeURIComponent(web)};end`;
+  }
+  return { to, subject, web, app };
+}
+function reportHtml(report) {
+  const label = `${ic("flag")}Report a mistake in this question`;
+  return report.app
+    ? `<button class="report-link press" aria-haspopup="dialog">${label}</button>`
+    : `<a class="report-link press" href="${esc(report.web)}" target="_blank" rel="noopener">${label}</a>`;
+}
+function gmailDialog(report) {
+  // Keep the web link available if the OS declines the app link.
+  const s = sheet(`<button class="icon-btn press sheet-x" data-x aria-label="Close">${ic("close")}</button>
+    <div class="nb-ic">${ic("flag")}</div><h2>Open the Gmail app?</h2>
+    <p>We’ve filled in the question details. Add your correction before sending.</p>
+    <div class="draft"><small>To ${esc(report.to)}</small><b>${esc(report.subject)}</b></div>
+    <a class="btn btn-lime press" href="${esc(report.app)}">Open Gmail${ic("next")}</a>
+    <a class="btn-text press" href="${esc(report.web)}" target="_blank" rel="noopener">Use Gmail in your browser</a>`,
+    { routeBound: true, onClose: () => document.removeEventListener("visibilitychange", onHide) });
+  s.el.classList.add("gmail-prompt");
+  const onHide = () => { if (document.hidden) s.close(); };
+  document.addEventListener("visibilitychange", onHide);
+  $("[data-x]", s.el).onclick = () => s.close();
+}
+
+function notesSheet(id) { const d = deckById(id); if (!hasNotes(d)) return; if (Auth.user && notesOwned(id)) { openNotes(id); return; } const free = notesPreview(d); const s = sheet(`<div class="nb-ic">${ic("book")}</div><h2>Notes: ${esc(d.title)}</h2> <p>${d.notesPages} pages of notes on this topic. One payment of <b>${rupees(NOTES_PRICE)}</b> unlocks every page and all ${d.count} MCQs of this deck, for life. The first ${free} pages are free to preview.</p> ${Auth.user ? "" : `<p class="hint">Sign in with Google to preview or buy the notes.</p>`} <div class="row"><button class="btn btn-ghost press" data-pv>Preview ${free} pages</button><button class="btn btn-lime press" data-buy autofocus>Buy for ${rupees(NOTES_PRICE)}</button></div>`); s.el.querySelector("[data-pv]").onclick = () => { s.close(); if (Auth.user) openNotes(id); else signInDialog(); }; s.el.querySelector("[data-buy]").onclick = () => { s.close(); buyNotes(id, () => { const s2 = sheet(`<div class="nb-ic">${ic("check")}</div><h2>Notes unlocked</h2><p>All ${d.notesPages} pages of ${esc(d.title)} are yours for life.</p> <div class="row"><button class="btn btn-ghost press" data-x>Later</button><button class="btn btn-lime press" data-o autofocus>Open notes</button></div>`); s2.el.querySelector("[data-x]").onclick = () => s2.close(); s2.el.querySelector("[data-o]").onclick = () => { s2.close(); openNotes(id); }; if (route().name === "quiz") drawQuestion(false); }); }; } /* Admin: the PDF is turned into page images in this browser, so the PDF file itself is never served to learners */ function adminNotesUpload(d) { const inp = document.createElement("input"); inp.type = "file"; inp.accept = "application/pdf,.pdf"; inp.onchange = () => { const f = inp.files[0]; if (f) adminNotesProcess(d, f); }; inp.click(); } // Link boxes of a PDF: internal links (e.g. the contents page) point at a page; web links keep their URL.
 // Boxes are stored as fractions of the page, so they line up with the page images at any size.
 async function pdfLinks(pdf, onPage) {
   const n = pdf.numPages, vps = [], raw = [];
@@ -2376,6 +2600,7 @@ const nvMark = () => `${(Auth.user && Auth.user.name) || ""} · ${(Auth.user && 
   if (r.name === "quiz" && r.id) return renderQuiz(r.id);
   if (r.name === "results" && r.id) return renderResults(r.id); if (r.name === "notes" && r.id) return renderNotes(r.id);
   closeBank();
+  if (greetingPending) greet();
   if (r.name === "b" && BRANCH[r.id]) { S.branch = r.id; return renderHome(); }
   renderBranches();
 }
